@@ -1,0 +1,15 @@
+from dataclasses import dataclass
+
+@dataclass
+class IngredientTag:
+    id: str
+    name: str
+    description: str
+
+@dataclass
+class Ingredient:
+    id: str
+    name: str
+    description: str
+    tags: list[str]
+    is_fantasy: bool = False
