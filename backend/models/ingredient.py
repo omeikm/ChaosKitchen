@@ -4,6 +4,7 @@ from dataclasses import dataclass
 class IngredientTag:
     id: str
     name: str
+    category: str
     description: str
 
 @dataclass
