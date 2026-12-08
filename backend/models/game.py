@@ -1,8 +1,9 @@
 from dataclasses import dataclass, field
 from enum import Enum
 
-from models.ingredient import Ingredient
 from models.customer import CustomerRequest
+from models.ingredient_offer import IngredientOffer
+
 
 class GamePhase(Enum):
     DRAFT = "draft"
@@ -14,11 +15,23 @@ class GamePhase(Enum):
 class GameSession:
     id: str
     customer_request: CustomerRequest
+
     phase: GamePhase = GamePhase.DRAFT
-    selected_ingredients: list[Ingredient] = field(
+
+    selected_ingredients: list[IngredientOffer] = field(
         default_factory=list
     )
+
+    current_offer: IngredientOffer | None = None
+
     seen_ingredients: list[str] = field(
         default_factory=list
     )
+
     draft_remaining: int = 10
+
+    exchange_offers: list[IngredientOffer] = field(
+        default_factory=list
+    )
+
+    exchange_used: bool = False
