@@ -6,6 +6,7 @@ from models.game import GameSession, GamePhase
 from services.ingredient_collection import IngredientCollection
 from services.ingredient_generator import IngredientGenerator
 from services.ingredient_provider import IngredientProvider
+from services.dish_generator import DishGenerator
 
 
 class GameService:
@@ -13,6 +14,7 @@ class GameService:
 
     def __init__(self):
         self.generator = IngredientGenerator()
+        self.dish_generator = DishGenerator()
         self.sessions: dict[str, GameSession] = {}
         self.providers: dict[str, IngredientProvider] = {}
 
@@ -200,7 +202,7 @@ class GameService:
         session.selected_ingredients[selected_index] = new_offer
 
         session.exchange_used = True
-        session.phase = GamePhase.EVALUATION
+        session.phase = GamePhase.COOKING
 
         return session
 
@@ -212,6 +214,32 @@ class GameService:
         if session.phase != GamePhase.EXCHANGE:
             raise ValueError("Game is not in exchange phase")
 
+        session.phase = GamePhase.COOKING
+
+        return session
+
+    async def cook(self, session_id: str) -> GameSession:
+        """Generate a dish using the player's selected ingredients."""
+
+        session = self._get_session(session_id)
+
+        if session.phase != GamePhase.COOKING:
+            raise ValueError("Game is not in cooking phase")
+
+        if session.dish is not None:
+            raise ValueError("Dish has already been generated")
+
+        ingredients = [
+            offer.ingredient
+            for offer in session.selected_ingredients
+        ]
+
+        dish = await self.dish_generator.generate(
+            customer_request=session.customer_request,
+            ingredients=ingredients,
+        )
+
+        session.dish = dish
         session.phase = GamePhase.EVALUATION
 
         return session

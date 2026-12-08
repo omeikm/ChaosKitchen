@@ -3,11 +3,13 @@ from enum import Enum
 
 from models.customer import CustomerRequest
 from models.ingredient_offer import IngredientOffer
+from models.dish import Dish
 
 
 class GamePhase(Enum):
     DRAFT = "draft"
     EXCHANGE = "exchange"
+    COOKING = "cooking"
     EVALUATION = "evaluation"
     FINISHED = "finished"
 
@@ -35,3 +37,4 @@ class GameSession:
     )
 
     exchange_used: bool = False
+    dish: Dish | None = None
