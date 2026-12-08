@@ -4,6 +4,7 @@ from enum import Enum
 from models.customer import CustomerRequest
 from models.ingredient_offer import IngredientOffer
 from models.dish import Dish
+from models.evaluation_output import EvaluationOutput
 
 
 class GamePhase(Enum):
@@ -38,3 +39,5 @@ class GameSession:
 
     exchange_used: bool = False
     dish: Dish | None = None
+
+    evaluation: EvaluationOutput | None = None

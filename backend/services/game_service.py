@@ -7,7 +7,7 @@ from services.ingredient_collection import IngredientCollection
 from services.ingredient_generator import IngredientGenerator
 from services.ingredient_provider import IngredientProvider
 from services.dish_generator import DishGenerator
-
+from services.dish_evaluator import DishEvaluator
 
 class GameService:
     DRAFT_OFFER_COUNT = 10
@@ -15,6 +15,8 @@ class GameService:
     def __init__(self):
         self.generator = IngredientGenerator()
         self.dish_generator = DishGenerator()
+        self.dish_evaluator = DishEvaluator()
+
         self.sessions: dict[str, GameSession] = {}
         self.providers: dict[str, IngredientProvider] = {}
 
@@ -241,5 +243,32 @@ class GameService:
 
         session.dish = dish
         session.phase = GamePhase.EVALUATION
+
+        return session
+
+    async def evaluate(self, session_id: str) -> GameSession:
+        """Evaluate whether the generated dish satisfies the customer."""
+
+        session = self._get_session(session_id)
+
+        if session.phase != GamePhase.EVALUATION:
+            raise ValueError("Game is not in evaluation phase")
+
+        if session.dish is None:
+            raise ValueError("Dish has not been generated")
+
+        ingredients = [
+            offer.ingredient
+            for offer in session.selected_ingredients
+        ]
+
+        evaluation = await self.dish_evaluator.evaluate(
+            customer_request=session.customer_request,
+            dish=session.dish,
+            ingredients=ingredients,
+        )
+
+        session.evaluation = evaluation
+        session.phase = GamePhase.FINISHED
 
         return session
