@@ -1,6 +1,6 @@
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from api.routes.game import router as game_router
 
 app = FastAPI(
     title="Chaos Kitchen API",
@@ -16,6 +16,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(game_router)
 
 @app.get("/")
 def root():
