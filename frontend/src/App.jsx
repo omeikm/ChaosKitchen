@@ -10,11 +10,13 @@ import {
   skipExchange,
   cookGame,
   getGame,
+  evaluateGame,
 } from "./api/game";
 import HomePage from "./pages/HomePage";
 import DraftPage from "./pages/DraftPage";
 import ExchangePage from "./pages/ExchangePage";
 import CookingPage from "./pages/CookingPage";
+import EvaluationPage from "./pages/EvaluationPage";
 import GameHeader from "./components/GameHeader";
 import "./App.css";
 
@@ -24,7 +26,7 @@ function App() {
   const [error, setError] = useState("");
   const exchangeStartedFor = useRef(null);
   const cookingStartedFor = useRef(null);
-  const [showEvaluationNotice, setShowEvaluationNotice] = useState(false);
+  const evaluationStartedFor = useRef(null);
 
   async function handleAction(action) {
     setLoading(true);
@@ -100,6 +102,43 @@ function App() {
     await handleCook();
   }
 
+  async function handleEvaluate() {
+    if (evaluationStartedFor.current === game.id) return;
+    evaluationStartedFor.current = game.id;
+    const result = await handleAction(() => evaluateGame(game.id));
+    if (!result) {
+      evaluationStartedFor.current = null;
+    }
+  }
+
+  async function handleRetryEvaluation() {
+    if (loading) return;
+    const latestGame = await handleAction(() => getGame(game.id));
+    if (!latestGame) {
+      evaluationStartedFor.current = null;
+      return;
+    }
+
+    if (latestGame.evaluation || latestGame.phase === "finished") {
+      return;
+    }
+
+    if (latestGame.phase !== "evaluation") {
+      return;
+    }
+
+    evaluationStartedFor.current = null;
+    await handleEvaluate();
+  }
+
+  function handleReturnHome() {
+    setGame(null);
+    setError("");
+    exchangeStartedFor.current = null;
+    cookingStartedFor.current = null;
+    evaluationStartedFor.current = null;
+  }
+
   return (
     <main className="app">
       <GameHeader />
@@ -119,22 +158,22 @@ function App() {
           onExchange={handleExchange}
           onSkip={handleSkipExchange}
         />
-      ) : game.phase === "evaluation" && showEvaluationNotice ? (
-        <section className="setup-panel cooking-state">
-          <div className="section-label">THE NEXT RITUAL</div>
-          <h2>Evaluation</h2>
-          <p className="setup-description">
-            Your dish is ready for the customer&apos;s evaluation.
-          </p>
-        </section>
-      ) : game.phase === "cooking" || game.phase === "evaluation" ? (
+      ) : game.phase === "cooking" ? (
         <CookingPage
           game={game}
           loading={loading}
           error={error}
           onCook={handleCook}
           onRetry={handleRetryCook}
-          onContinue={() => setShowEvaluationNotice(true)}
+        />
+      ) : game.phase === "evaluation" || game.phase === "finished" ? (
+        <EvaluationPage
+          game={game}
+          loading={loading}
+          error={error}
+          onEvaluate={handleEvaluate}
+          onRetry={handleRetryEvaluation}
+          onReturnHome={handleReturnHome}
         />
       ) : (
         <DraftPage

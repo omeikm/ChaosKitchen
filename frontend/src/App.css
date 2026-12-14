@@ -530,6 +530,253 @@
   text-align: center;
 }
 
+.evaluation-layout {
+  align-items: start;
+}
+
+.evaluation-area {
+  min-width: 0;
+}
+
+.tasting-card,
+.verdict-card,
+.final-dish-card,
+.game-finished {
+  margin-bottom: 22px;
+  padding: clamp(22px, 4vw, 36px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.tasting-card {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(113, 54, 165, 0.18), transparent 68%),
+    var(--surface);
+}
+
+.tasting-request {
+  max-width: 680px;
+  margin: 0 auto 18px;
+  color: var(--text);
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 2.5vw, 23px);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.tasting-card h3 {
+  margin: 16px 0 8px;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+
+.tasting-status {
+  margin: 14px 0 0;
+  color: var(--purple-light);
+}
+
+.evaluation-pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 18px;
+  color: var(--text);
+  background: rgba(113, 54, 165, 0.12);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tasting-rune {
+  color: var(--gold);
+  animation: flame-flicker 1.8s ease-in-out infinite alternate;
+}
+
+.verdict-card {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(113, 54, 165, 0.2), transparent 62%),
+    var(--surface);
+}
+
+.verdict-success {
+  border-color: rgba(115, 190, 142, 0.8);
+  box-shadow: 0 0 30px rgba(115, 190, 142, 0.1);
+}
+
+.verdict-unsatisfied {
+  border-color: rgba(227, 107, 131, 0.8);
+  box-shadow: 0 0 30px rgba(227, 107, 131, 0.1);
+}
+
+.verdict-symbol {
+  margin-bottom: 6px;
+  color: var(--gold);
+  font-size: 36px;
+}
+
+.verdict-success .verdict-symbol {
+  color: #8ed3a4;
+}
+
+.verdict-unsatisfied .verdict-symbol {
+  color: var(--danger);
+}
+
+.verdict-card h3 {
+  margin: 8px 0 18px;
+  color: var(--text);
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 4vw, 32px);
+}
+
+.score-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+
+.score-value strong {
+  color: var(--gold);
+  font-size: clamp(46px, 8vw, 68px);
+  line-height: 1;
+}
+
+.score-value span {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.score-track {
+  max-width: 360px;
+  height: 8px;
+  margin: 18px auto 28px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.score-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--gold));
+  border-radius: inherit;
+  transition: width 0.5s ease;
+}
+
+.verdict-success .score-fill {
+  background: linear-gradient(90deg, #397b55, #a4dfa9);
+}
+
+.verdict-unsatisfied .score-fill {
+  background: linear-gradient(90deg, #8d364a, var(--danger));
+}
+
+.customer-words {
+  max-width: 660px;
+  margin: 0 auto 18px;
+  padding: 20px;
+  text-align: left;
+  background: rgba(9, 7, 15, 0.48);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.customer-words h4,
+.final-dish-card h4 {
+  margin: 0 0 10px;
+  color: var(--purple-light);
+  font-size: 11px;
+  letter-spacing: 1.8px;
+}
+
+.customer-words p {
+  margin: 0;
+  color: var(--text);
+}
+
+.customer-feedback {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 22px;
+  text-align: left;
+  background: rgba(214, 168, 95, 0.08);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+}
+
+.customer-feedback .section-label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.customer-feedback p {
+  margin: 0;
+  color: var(--text);
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.final-dish-card h3 {
+  margin: 4px 0 10px;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 26px;
+}
+
+.final-dish-card > p {
+  margin-bottom: 24px;
+  color: var(--text);
+}
+
+.final-dish-card ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 24px;
+  color: var(--text);
+}
+
+.final-dish-card li {
+  padding-left: 6px;
+  line-height: 1.5;
+}
+
+.final-dish-card li::marker {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.game-finished {
+  text-align: center;
+  border-color: var(--gold);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(214, 168, 95, 0.12), transparent 65%),
+    var(--surface);
+}
+
+.game-finished h3 {
+  margin: 4px 0 18px;
+  color: var(--text);
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+
+.new-game-button {
+  min-width: 240px;
+}
+
+.evaluation-error p {
+  color: var(--text);
+}
+
 .cooking-layout {
   align-items: start;
 }
@@ -706,11 +953,6 @@
 .cooking-error p {
   margin-bottom: 12px;
   color: var(--text);
-}
-
-.continue-button {
-  min-width: 220px;
-  margin-top: 24px;
 }
 
 @keyframes bubble-rise {

@@ -94,3 +94,9 @@ export function cookGame(gameId) {
     method: "POST",
   });
 }
+
+export function evaluateGame(gameId) {
+  return request(`/games/${gameId}/evaluate`, {
+    method: "POST",
+  });
+}
