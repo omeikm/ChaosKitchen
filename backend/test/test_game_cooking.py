@@ -52,8 +52,11 @@ class TestGameCooking(unittest.IsolatedAsyncioTestCase):
             description="A strange dish",
             required_ingredient_count=3,
         )
+        self.service.customer_request_generator.generate = AsyncMock(
+            return_value=request
+        )
 
-        self.session = await self.service.create_session(request)
+        self.session = await self.service.create_session()
 
         await self.service.start_draft(self.session.id)
 

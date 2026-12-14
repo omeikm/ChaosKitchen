@@ -27,12 +27,7 @@ function App() {
 
   async function handleCreateGame(event) {
     event?.preventDefault();
-    await handleAction(() =>
-      createGame(
-        "A spicy red meat dish that gives me incredible strength.",
-        3,
-      )
-    );
+    await handleAction(() => createGame());
   }
 
   async function handleStartDraft() {

@@ -45,10 +45,11 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
             description="A black seafood dish that induces sleep.",
             required_ingredient_count=3,
         )
-
-        self.session = await self.service.create_session(
-            self.request
+        self.service.customer_request_generator.generate = AsyncMock(
+            return_value=self.request
         )
+
+        self.session = await self.service.create_session()
 
         # Prepare 10 draft offers and 5 exchange offers
         all_offers = [

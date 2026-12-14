@@ -1,8 +1,6 @@
-from models.customer import CustomerRequest
 from fastapi import APIRouter, HTTPException
 
 from api.schemas.game import (
-    CreateGameRequest,
     GameResponse,
     to_game_response,
 )
@@ -17,14 +15,9 @@ router = APIRouter(
 game_service = GameService()
 
 @router.post("", response_model=GameResponse, status_code=201)
-async def create_game(request: CreateGameRequest):
+async def create_game():
     try:
-        session = await game_service.create_session(
-            customer_request=CustomerRequest(
-                description=request.customer_description,
-                required_ingredient_count=request.required_ingredient_count,
-            )
-        )
+        session = await game_service.create_session()
 
         return to_game_response(session)
 

@@ -42,8 +42,11 @@ class TestGameExchange(unittest.IsolatedAsyncioTestCase):
             description="A test dish",
             required_ingredient_count=3,
         )
+        self.service.customer_request_generator.generate = AsyncMock(
+            return_value=self.request
+        )
 
-        self.session = await self.service.create_session(self.request)
+        self.session = await self.service.create_session()
 
         # Complete Draft by taking 3 ingredients.
         await self.service.start_draft(self.session.id)

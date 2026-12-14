@@ -42,9 +42,12 @@ class TestGameService(unittest.IsolatedAsyncioTestCase):
             description="A test dish",
             required_ingredient_count=3,
         )
+        self.service.customer_request_generator.generate = AsyncMock(
+            return_value=self.request
+        )
 
     async def test_create_session(self):
-        session = await self.service.create_session(self.request)
+        session = await self.service.create_session()
 
         self.assertEqual(session.phase, GamePhase.DRAFT)
         self.assertEqual(session.draft_remaining, 10)
@@ -54,7 +57,7 @@ class TestGameService(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(provider.collection.ingredients), 5)
 
     async def test_start_draft(self):
-        session = await self.service.create_session(self.request)
+        session = await self.service.create_session()
         await self.service.start_draft(session.id)
 
         self.assertIsNotNone(session.current_offer)
@@ -62,7 +65,7 @@ class TestGameService(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(session.seen_ingredients), 1)
 
     async def test_take_offer(self):
-        session = await self.service.create_session(self.request)
+        session = await self.service.create_session()
         await self.service.start_draft(session.id)
 
         first_offer = session.current_offer
@@ -78,7 +81,7 @@ class TestGameService(unittest.IsolatedAsyncioTestCase):
         self.assertIsNotNone(session.current_offer)
 
     async def test_skip_offer(self):
-        session = await self.service.create_session(self.request)
+        session = await self.service.create_session()
         await self.service.start_draft(session.id)
 
         await self.service.skip_offer(session.id)
@@ -88,7 +91,7 @@ class TestGameService(unittest.IsolatedAsyncioTestCase):
         self.assertIsNotNone(session.current_offer)
 
     async def test_must_take(self):
-        session = await self.service.create_session(self.request)
+        session = await self.service.create_session()
 
         # Simulate a state where only 3 offers remain
         # and the player still needs 3 ingredients.
@@ -103,7 +106,7 @@ class TestGameService(unittest.IsolatedAsyncioTestCase):
             await self.service.skip_offer(session.id)
 
     async def test_draft_finishes_when_enough_ingredients_selected(self):
-        session = await self.service.create_session(self.request)
+        session = await self.service.create_session()
         await self.service.start_draft(session.id)
 
         await self.service.take_offer(session.id)
@@ -116,7 +119,7 @@ class TestGameService(unittest.IsolatedAsyncioTestCase):
 
 
     async def test_must_take_until_target_is_reached(self):
-        session = await self.service.create_session(self.request)
+        session = await self.service.create_session()
         await self.service.start_draft(session.id)
 
         # Simulate 2 selected ingredients and 2 remaining offers.

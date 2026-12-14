@@ -39,13 +39,9 @@ async function request(endpoint, options = {}) {
   return data;
 }
 
-export function createGame(customerDescription, requiredIngredientCount) {
+export function createGame() {
   return request("/games", {
     method: "POST",
-    body: JSON.stringify({
-      customer_description: customerDescription,
-      required_ingredient_count: requiredIngredientCount,
-    }),
   });
 }
 

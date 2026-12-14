@@ -8,30 +8,30 @@ from services.ingredient_generator import IngredientGenerator
 from services.ingredient_provider import IngredientProvider
 from services.dish_generator import DishGenerator
 from services.dish_evaluator import DishEvaluator
+from services.customer_request_generator import CustomerRequestGenerator
 
 class GameService:
     DRAFT_OFFER_COUNT = 10
 
     def __init__(self):
         self.generator = IngredientGenerator()
+        self.customer_request_generator = CustomerRequestGenerator()
         self.dish_generator = DishGenerator()
         self.dish_evaluator = DishEvaluator()
 
         self.sessions: dict[str, GameSession] = {}
         self.providers: dict[str, IngredientProvider] = {}
 
-    async def create_session(
-        self,
-        customer_request: CustomerRequest,
-    ) -> GameSession:
+    async def create_session(self) -> GameSession:
         """Create a new game session and initialize collection."""
 
+        customer_request = await self.customer_request_generator.generate()
         required_count = customer_request.required_ingredient_count
 
-        if not 1 <= required_count <= self.DRAFT_OFFER_COUNT:
+        if not 1 <= required_count <= 5:
             raise ValueError(
                 f"Required ingredient count must be between "
-                f"1 and {self.DRAFT_OFFER_COUNT}"
+                f"1 and 5"
             )
 
         # Initialize player's collection with 5 ingredients.
