@@ -133,3 +133,21 @@ async def cook_game(game_id: str):
             status_code=500,
             detail=str(e),
         )
+
+@router.post("/{game_id}/evaluate", response_model=GameResponse)
+async def evaluate_game(game_id: str):
+    try:
+        session = await game_service.evaluate(game_id)
+        return to_game_response(session)
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=400,
+            detail=str(e),
+        )
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=str(e),
+        )

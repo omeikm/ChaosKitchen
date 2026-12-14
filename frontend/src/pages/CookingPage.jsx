@@ -3,7 +3,7 @@ import CustomerRequest from "../components/CustomerRequest";
 import SelectedIngredients from "../components/SelectedIngredients";
 import LoadingOverlay from "../components/LoadingOverlay";
 
-function CookingPage({ game, loading, error, onCook, onRetry, onContinue }) {
+function CookingPage({ game, loading, error, onCook, onRetry }) {
   const autoCookedGame = useRef(null);
   const cooking = game.phase === "cooking";
   const dish = game.dish;
@@ -77,14 +77,6 @@ function CookingPage({ game, loading, error, onCook, onRetry, onContinue }) {
                 ))}
               </ol>
             </div>
-            <button
-              type="button"
-              className="primary-button continue-button"
-              onClick={onContinue}
-              disabled={loading}
-            >
-              CONTINUE
-            </button>
           </article>
         )}
       </section>
