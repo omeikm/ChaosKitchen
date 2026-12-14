@@ -46,11 +46,6 @@ class EvaluationResponse(BaseModel):
 # Request Schemas
 # ==========================================
 
-class CreateGameRequest(BaseModel):
-    customer_description: str = Field(min_length=1)
-    required_ingredient_count: int = Field(ge=1, le=5)
-
-
 class ExchangeRequest(BaseModel):
     offer_index: int = Field(ge=0, le=4)
     selected_index: int = Field(ge=0)

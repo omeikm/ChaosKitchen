@@ -42,8 +42,11 @@ class TestGameExchange(unittest.IsolatedAsyncioTestCase):
             description="A test dish",
             required_ingredient_count=3,
         )
+        self.service.customer_request_generator.generate = AsyncMock(
+            return_value=self.request
+        )
 
-        self.session = await self.service.create_session(self.request)
+        self.session = await self.service.create_session()
 
         # Complete Draft by taking 3 ingredients.
         await self.service.start_draft(self.session.id)
@@ -79,12 +82,12 @@ class TestGameExchange(unittest.IsolatedAsyncioTestCase):
             old_ingredient,
         )
         self.assertTrue(self.session.exchange_used)
-        self.assertEqual(self.session.phase, GamePhase.EVALUATION)
+        self.assertEqual(self.session.phase, GamePhase.COOKING)
 
     async def test_skip_exchange(self):
         self.service.skip_exchange(self.session.id)
 
-        self.assertEqual(self.session.phase, GamePhase.EVALUATION)
+        self.assertEqual(self.session.phase, GamePhase.COOKING)
         self.assertFalse(self.session.exchange_used)
 
     async def test_cannot_exchange_twice(self):

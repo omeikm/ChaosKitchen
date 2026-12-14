@@ -39,13 +39,9 @@ async function request(endpoint, options = {}) {
   return data;
 }
 
-export function createGame(customerDescription, requiredIngredientCount) {
+export function createGame() {
   return request("/games", {
     method: "POST",
-    body: JSON.stringify({
-      customer_description: customerDescription,
-      required_ingredient_count: requiredIngredientCount,
-    }),
   });
 }
 
@@ -67,6 +63,34 @@ export function takeOffer(gameId) {
 
 export function skipOffer(gameId) {
   return request(`/games/${gameId}/draft/skip`, {
+    method: "POST",
+  });
+}
+
+export function startExchange(gameId) {
+  return request(`/games/${gameId}/exchange/start`, {
+    method: "POST",
+  });
+}
+
+export function exchangeIngredient(gameId, offerIndex, selectedIndex) {
+  return request(`/games/${gameId}/exchange`, {
+    method: "POST",
+    body: JSON.stringify({
+      offer_index: offerIndex,
+      selected_index: selectedIndex,
+    }),
+  });
+}
+
+export function skipExchange(gameId) {
+  return request(`/games/${gameId}/exchange/skip`, {
+    method: "POST",
+  });
+}
+
+export function cookGame(gameId) {
+  return request(`/games/${gameId}/cook`, {
     method: "POST",
   });
 }
