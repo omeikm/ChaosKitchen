@@ -115,3 +115,21 @@ async def skip_exchange(game_id: str):
             status_code=400,
             detail=str(e),
         )
+
+@router.post("/{game_id}/cook", response_model=GameResponse)
+async def cook_game(game_id: str):
+    try:
+        session = await game_service.cook(game_id)
+        return to_game_response(session)
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=400,
+            detail=str(e),
+        )
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=str(e),
+        )

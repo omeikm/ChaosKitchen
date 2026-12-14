@@ -8,10 +8,13 @@ import {
   startExchange,
   exchangeIngredient,
   skipExchange,
+  cookGame,
+  getGame,
 } from "./api/game";
 import HomePage from "./pages/HomePage";
 import DraftPage from "./pages/DraftPage";
 import ExchangePage from "./pages/ExchangePage";
+import CookingPage from "./pages/CookingPage";
 import GameHeader from "./components/GameHeader";
 import "./App.css";
 
@@ -20,6 +23,8 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const exchangeStartedFor = useRef(null);
+  const cookingStartedFor = useRef(null);
+  const [showEvaluationNotice, setShowEvaluationNotice] = useState(false);
 
   async function handleAction(action) {
     setLoading(true);
@@ -28,8 +33,10 @@ function App() {
     try {
       const result = await action();
       setGame(result);
+      return result;
     } catch (err) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : "The ritual failed.");
+      return null;
     } finally {
       setLoading(false);
     }
@@ -68,6 +75,31 @@ function App() {
     await handleAction(() => skipExchange(game.id));
   }
 
+  async function handleCook() {
+    if (cookingStartedFor.current === game.id) return;
+    cookingStartedFor.current = game.id;
+    const result = await handleAction(() => cookGame(game.id));
+    if (!result) {
+      cookingStartedFor.current = null;
+    }
+  }
+
+  async function handleRetryCook() {
+    if (loading) return;
+    const latestGame = await handleAction(() => getGame(game.id));
+    if (!latestGame) {
+      cookingStartedFor.current = null;
+      return;
+    }
+
+    if (latestGame.dish || latestGame.phase !== "cooking") {
+      return;
+    }
+
+    cookingStartedFor.current = null;
+    await handleCook();
+  }
+
   return (
     <main className="app">
       <GameHeader />
@@ -87,14 +119,23 @@ function App() {
           onExchange={handleExchange}
           onSkip={handleSkipExchange}
         />
-      ) : game.phase === "cooking" ? (
+      ) : game.phase === "evaluation" && showEvaluationNotice ? (
         <section className="setup-panel cooking-state">
           <div className="section-label">THE NEXT RITUAL</div>
-          <h2>Cooking</h2>
+          <h2>Evaluation</h2>
           <p className="setup-description">
-            The Exchange is complete. Your final ingredients are ready.
+            Your dish is ready for the customer&apos;s evaluation.
           </p>
         </section>
+      ) : game.phase === "cooking" || game.phase === "evaluation" ? (
+        <CookingPage
+          game={game}
+          loading={loading}
+          error={error}
+          onCook={handleCook}
+          onRetry={handleRetryCook}
+          onContinue={() => setShowEvaluationNotice(true)}
+        />
       ) : (
         <DraftPage
           game={game}

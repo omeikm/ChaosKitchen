@@ -88,3 +88,9 @@ export function skipExchange(gameId) {
     method: "POST",
   });
 }
+
+export function cookGame(gameId) {
+  return request(`/games/${gameId}/cook`, {
+    method: "POST",
+  });
+}
