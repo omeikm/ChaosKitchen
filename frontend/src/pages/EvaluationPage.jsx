@@ -9,7 +9,7 @@ function EvaluationPage({
   error,
   onEvaluate,
   onRetry,
-  onNewGame,
+  onReturnHome,
 }) {
   const autoEvaluatedGame = useRef(null);
   const evaluation = game.evaluation;
@@ -140,10 +140,10 @@ function EvaluationPage({
             <button
               type="button"
               className="primary-button new-game-button"
-              onClick={onNewGame}
+              onClick={onReturnHome}
               disabled={loading}
             >
-              COOK ANOTHER DISH
+              RETURN TO MAIN MENU
             </button>
           </section>
         )}

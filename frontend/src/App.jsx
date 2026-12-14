@@ -131,13 +131,12 @@ function App() {
     await handleEvaluate();
   }
 
-  async function handleNewGame() {
+  function handleReturnHome() {
     setGame(null);
     setError("");
     exchangeStartedFor.current = null;
     cookingStartedFor.current = null;
     evaluationStartedFor.current = null;
-    await handleAction(() => createGame());
   }
 
   return (
@@ -174,7 +173,7 @@ function App() {
           error={error}
           onEvaluate={handleEvaluate}
           onRetry={handleRetryEvaluation}
-          onNewGame={handleNewGame}
+          onReturnHome={handleReturnHome}
         />
       ) : (
         <DraftPage
