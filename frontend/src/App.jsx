@@ -1,35 +1,73 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { createGame, startDraft, takeOffer, skipOffer } from "./api/game";
+import HomePage from "./pages/HomePage";
+import DraftPage from "./pages/DraftPage";
+import GameHeader from "./components/GameHeader";
 import "./App.css";
 
 function App() {
-  const [status, setStatus] = useState("Connecting...");
-  const [error, setError] = useState(null);
+  const [game, setGame] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    fetch("http://localhost:8000/health")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Backend response error");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        setStatus(data.status);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setStatus("Disconnected");
-      });
-  }, []);
+  async function handleAction(action) {
+    setLoading(true);
+    setError("");
+
+    try {
+      const result = await action();
+      setGame(result);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleCreateGame(event) {
+    event?.preventDefault();
+    await handleAction(() =>
+      createGame(
+        "A spicy red meat dish that gives me incredible strength.",
+        3,
+      )
+    );
+  }
+
+  async function handleStartDraft() {
+    await handleAction(() => startDraft(game.id));
+  }
+
+  async function handleTake() {
+    await handleAction(() => takeOffer(game.id));
+  }
+
+  async function handleSkip() {
+    await handleAction(() => skipOffer(game.id));
+  }
 
   return (
-    <div>
-      <h1>Chaos Kitchen</h1>
-      <h2>Backend Connection</h2>
-      <p>Status: {status}</p>
-      {error && <p>Error: {error}</p>}
-    </div>
+    <main className="app">
+      <GameHeader />
+
+      {!game ? (
+        <HomePage
+          onStart={handleCreateGame}
+          loading={loading}
+          error={error}
+        />
+      ) : (
+        <DraftPage
+          game={game}
+          loading={loading}
+          error={error}
+          onStart={handleStartDraft}
+          onTake={handleTake}
+          onSkip={handleSkip}
+        />
+      )}
+    </main>
   );
 }
 

@@ -58,7 +58,9 @@ INGREDIENT_SCHEMA = {
                         "items": {
                             "type": "string",
                             "enum": [tag.id for tag in TAGS]
-                        }
+                        },
+                        "minItems": 1,
+                        "maxItems": 2
                     }
                 },
                 "required": ["name", "description", "tags"],
