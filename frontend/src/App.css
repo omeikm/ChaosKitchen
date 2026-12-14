@@ -409,6 +409,127 @@
   font-size: 36px;
 }
 
+.exchange-area {
+  width: 100%;
+}
+
+.exchange-section {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: rgba(25, 17, 38, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.exchange-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.exchange-section-heading > span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.exchange-section-heading div,
+.exchange-card,
+.exchange-selected-card {
+  min-width: 0;
+}
+
+.exchange-section-heading strong,
+.exchange-section-heading small,
+.exchange-card strong,
+.exchange-card > span,
+.exchange-selected-card strong,
+.exchange-selected-card span {
+  display: block;
+}
+
+.exchange-section-heading small {
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.exchange-offers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.exchange-card,
+.exchange-selected-card {
+  text-align: left;
+  color: var(--text);
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.exchange-card {
+  min-height: 180px;
+  padding: 14px 12px;
+}
+
+.exchange-card-rune {
+  color: var(--purple-light);
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+
+.exchange-card strong,
+.exchange-selected-card strong {
+  color: var(--gold);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.exchange-card > span:last-child,
+.exchange-selected-card span {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.exchange-card.active,
+.exchange-selected-card.active {
+  border-color: var(--purple-light);
+  box-shadow: 0 0 22px rgba(193, 138, 255, 0.22);
+  transform: translateY(-3px);
+}
+
+.exchange-selected {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.exchange-selected-card {
+  min-height: 110px;
+  padding: 14px;
+}
+
+.exchange-actions {
+  margin-top: 10px;
+}
+
+.cooking-state {
+  text-align: center;
+}
+
 @media (max-width: 768px) {
   .app {
     padding: 20px;
@@ -434,6 +555,15 @@
 
   .draft-actions {
     flex-direction: column;
+  }
+
+  .exchange-offers,
+  .exchange-selected {
+    grid-template-columns: 1fr;
+  }
+
+  .exchange-card {
+    min-height: 120px;
   }
 }
 

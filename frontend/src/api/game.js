@@ -66,3 +66,25 @@ export function skipOffer(gameId) {
     method: "POST",
   });
 }
+
+export function startExchange(gameId) {
+  return request(`/games/${gameId}/exchange/start`, {
+    method: "POST",
+  });
+}
+
+export function exchangeIngredient(gameId, offerIndex, selectedIndex) {
+  return request(`/games/${gameId}/exchange`, {
+    method: "POST",
+    body: JSON.stringify({
+      offer_index: offerIndex,
+      selected_index: selectedIndex,
+    }),
+  });
+}
+
+export function skipExchange(gameId) {
+  return request(`/games/${gameId}/exchange/skip`, {
+    method: "POST",
+  });
+}

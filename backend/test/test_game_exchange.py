@@ -82,12 +82,12 @@ class TestGameExchange(unittest.IsolatedAsyncioTestCase):
             old_ingredient,
         )
         self.assertTrue(self.session.exchange_used)
-        self.assertEqual(self.session.phase, GamePhase.EVALUATION)
+        self.assertEqual(self.session.phase, GamePhase.COOKING)
 
     async def test_skip_exchange(self):
         self.service.skip_exchange(self.session.id)
 
-        self.assertEqual(self.session.phase, GamePhase.EVALUATION)
+        self.assertEqual(self.session.phase, GamePhase.COOKING)
         self.assertFalse(self.session.exchange_used)
 
     async def test_cannot_exchange_twice(self):

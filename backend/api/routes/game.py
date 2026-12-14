@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
 from api.schemas.game import (
+    ExchangeRequest,
     GameResponse,
     to_game_response,
 )
@@ -67,6 +68,46 @@ async def take_offer(game_id: str):
 async def skip_offer(game_id: str):
     try:
         session = await game_service.skip_offer(game_id)
+        return to_game_response(session)
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=400,
+            detail=str(e),
+        )
+
+@router.post("/{game_id}/exchange/start", response_model=GameResponse)
+async def start_exchange(game_id: str):
+    try:
+        session = await game_service.start_exchange(game_id)
+        return to_game_response(session)
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=400,
+            detail=str(e),
+        )
+
+@router.post("/{game_id}/exchange", response_model=GameResponse)
+async def exchange_ingredient(game_id: str, request: ExchangeRequest):
+    try:
+        session = game_service.exchange_ingredient(
+            game_id,
+            request.offer_index,
+            request.selected_index,
+        )
+        return to_game_response(session)
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=400,
+            detail=str(e),
+        )
+
+@router.post("/{game_id}/exchange/skip", response_model=GameResponse)
+async def skip_exchange(game_id: str):
+    try:
+        session = game_service.skip_exchange(game_id)
         return to_game_response(session)
 
     except ValueError as e:
