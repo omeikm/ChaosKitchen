@@ -5,9 +5,9 @@ function ingredientFromOffer(offer) {
 function SelectedIngredients({ ingredients = [] }) {
   return (
     <section className="side-panel">
-      <div className="section-label">YOUR COLLECTION</div>
+      <div className="section-label">我的材料庫</div>
       {ingredients.length === 0 ? (
-        <p className="empty-text">Your cauldron awaits...</p>
+        <p className="empty-text">鍋爐正等待材料注入……</p>
       ) : (
         <div className="selected-list">
           {ingredients.map((offer, index) => {

@@ -21,7 +21,7 @@ function CookingPage({ game, loading, error, onCook, onRetry }) {
 
   return (
     <div className="game-layout cooking-layout">
-      {loading && <LoadingOverlay label="The witch is stirring the cauldron..." />}
+      {loading && <LoadingOverlay label="魔女正在攪動鍋爐……" />}
 
       <aside className="sidebar">
         <CustomerRequest
@@ -33,8 +33,8 @@ function CookingPage({ game, loading, error, onCook, onRetry }) {
 
       <section className="draft-area cooking-area">
         <div className="draft-heading">
-          <div className="section-label">THE WITCH&apos;S CAULDRON</div>
-          <h2>{cooking ? "A new creation is taking shape..." : "The Dish Is Ready"}</h2>
+          <div className="section-label">魔女的鍋爐</div>
+          <h2>{cooking ? "新的料理正在成形……" : "料理已完成"}</h2>
         </div>
 
         {cooking && !dish && (
@@ -45,7 +45,7 @@ function CookingPage({ game, loading, error, onCook, onRetry }) {
               <span className="cauldron-bubble bubble-two" />
               <span className="cauldron-bubble bubble-three" />
             </div>
-            <p>The cauldron is weaving your ingredients into something extraordinary.</p>
+            <p>鍋爐正將你的材料編織成獨一無二的奇妙料理。</p>
           </div>
         )}
 
@@ -58,7 +58,7 @@ function CookingPage({ game, loading, error, onCook, onRetry }) {
               onClick={onRetry}
               disabled={loading}
             >
-              TRY AGAIN
+              再試一次
             </button>
           </div>
         )}
@@ -66,11 +66,11 @@ function CookingPage({ game, loading, error, onCook, onRetry }) {
         {dish && (
           <article className="dish-result">
             <div className="dish-rune" aria-hidden="true">✧</div>
-            <div className="section-label">A CREATION FROM THE CAULDRON</div>
+            <div className="section-label">鍋爐的作品</div>
             <h3>{dish.name}</h3>
             <p className="dish-description">{dish.description}</p>
             <div className="cooking-steps">
-              <h4>THE RECIPE</h4>
+              <h4>烹飪步驟</h4>
               <ol>
                 {dish.cooking_steps.map((step, index) => (
                   <li key={`${index}-${step}`}>{step}</li>

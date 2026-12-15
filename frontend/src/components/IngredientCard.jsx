@@ -2,8 +2,8 @@ const IngredientCard = ({ ingredient }) => {
   if (!ingredient) {
     return (
       <div className="phase-message">
-        <h3>No ingredient is offered</h3>
-        <p>The current ritual has not produced an ingredient yet.</p>
+        <h3>目前沒有獲得材料</h3>
+        <p>本輪儀式尚未生成可選材料。</p>
       </div>
     );
   }
@@ -12,7 +12,7 @@ const IngredientCard = ({ ingredient }) => {
     <article className="cauldron-card">
       <div className="card-decoration" aria-hidden="true">✧</div>
       <div className="ingredient-symbol" aria-hidden="true">✦</div>
-      <div className="section-label">A MYSTERIOUS INGREDIENT</div>
+      <div className="section-label">神秘材料</div>
       <h3>{ingredient.name}</h3>
       <p>{ingredient.description}</p>
     </article>

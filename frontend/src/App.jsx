@@ -37,7 +37,7 @@ function App() {
       setGame(result);
       return result;
     } catch (err) {
-      setError(err instanceof Error ? err.message : "The ritual failed.");
+      setError(err instanceof Error ? err.message : "儀式失敗了，請再試一次。");
       return null;
     } finally {
       setLoading(false);

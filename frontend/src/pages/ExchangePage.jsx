@@ -39,7 +39,7 @@ function ExchangePage({
 
   return (
     <div className="game-layout exchange-layout">
-      {loading && <LoadingOverlay label="The exchange is unfolding..." />}
+      {loading && <LoadingOverlay label="交換儀式正在展開……" />}
 
       <aside className="sidebar">
         <CustomerRequest
@@ -51,9 +51,9 @@ function ExchangePage({
 
       <section className="draft-area exchange-area">
         <div className="draft-heading">
-          <div className="section-label">THE FINAL CHOICE</div>
-          <h2>EXCHANGE RITUAL</h2>
-          <p>Choose one offer and one ingredient to replace.</p>
+          <div className="section-label">最終抉擇</div>
+          <h2>交換儀式</h2>
+          <p>選擇一道候選材料，再選擇一項要替換的材料。</p>
         </div>
 
         {error && <div className="error-message" role="alert">{error}</div>}
@@ -62,8 +62,8 @@ function ExchangePage({
           <div className="exchange-section-heading">
             <span>1</span>
             <div>
-              <strong>Choose a new ingredient</strong>
-              <small>Select one of the five offers.</small>
+              <strong>選擇新材料</strong>
+              <small>從五項候選中選擇一項。</small>
             </div>
           </div>
           <div className="exchange-offers">
@@ -92,8 +92,8 @@ function ExchangePage({
           <div className="exchange-section-heading">
             <span>2</span>
             <div>
-              <strong>Choose an ingredient to replace</strong>
-              <small>This material will leave your collection.</small>
+              <strong>選擇要替換的材料</strong>
+              <small>這項材料將離開你的材料庫。</small>
             </div>
           </div>
           <div className="exchange-selected">
@@ -124,7 +124,7 @@ function ExchangePage({
             disabled={!canConfirm}
             onClick={() => onExchange(offerIndex, selectedIndex)}
           >
-            {loading ? "EXCHANGING..." : "CONFIRM EXCHANGE"}
+            {loading ? "交換中……" : "確認交換"}
           </button>
           <button
             type="button"
@@ -132,7 +132,7 @@ function ExchangePage({
             disabled={loading}
             onClick={onSkip}
           >
-            SKIP EXCHANGE
+            放棄交換
           </button>
         </div>
       </section>

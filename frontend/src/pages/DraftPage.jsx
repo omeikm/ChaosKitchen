@@ -11,7 +11,7 @@ const DraftPage = ({ game, loading, error, onStart, onTake, onSkip }) => {
 
   return (
     <div className="game-layout">
-      {loading && <LoadingOverlay label="The cauldron is stirring..." />}
+      {loading && <LoadingOverlay label="鍋爐正在攪動……" />}
       <aside className="sidebar">
         <CustomerRequest
           request={game.customer_request}
@@ -22,9 +22,9 @@ const DraftPage = ({ game, loading, error, onStart, onTake, onSkip }) => {
 
       <section className="draft-area">
         <div className="draft-heading">
-          <div className="section-label">THE INGREDIENT RITUAL</div>
-          <h2>{draftComplete ? "Draft Complete" : "Choose Your Ingredients"}</h2>
-          <p>{draftComplete ? "Your collection is ready for the next ritual." : "Only the right ingredients can create the perfect chaos."}</p>
+          <div className="section-label">材料儀式</div>
+          <h2>{draftComplete ? "選材完成" : "選擇你的材料"}</h2>
+          <p>{draftComplete ? "你的材料庫已準備好進入下一個儀式。" : "只有合適的材料，才能創造完美的混沌。"}</p>
         </div>
 
         <DraftProgress
@@ -37,7 +37,7 @@ const DraftPage = ({ game, loading, error, onStart, onTake, onSkip }) => {
 
         {!draftComplete && !currentOffer && (
           <button onClick={onStart} disabled={loading} className="primary-button start-draft">
-            {loading ? "STARTING..." : "START DRAFT"}
+            {loading ? "準備中……" : "開始選材"}
           </button>
         )}
 
@@ -46,10 +46,10 @@ const DraftPage = ({ game, loading, error, onStart, onTake, onSkip }) => {
             <IngredientCard ingredient={currentOffer} />
             <div className="draft-actions">
               <button onClick={onTake} disabled={loading} className="take-button">
-                ✦ TAKE
+                ✦ 拿取
               </button>
               <button onClick={onSkip} disabled={loading} className="skip-button">
-                SKIP
+                跳過
               </button>
             </div>
           </>
@@ -58,8 +58,8 @@ const DraftPage = ({ game, loading, error, onStart, onTake, onSkip }) => {
         {draftComplete && (
           <div className="phase-message">
             <div className="completion-rune" aria-hidden="true">✦</div>
-            <h3>Draft Complete!</h3>
-            <p>The ingredients are ready for the Exchange phase.</p>
+            <h3>選材完成！</h3>
+            <p>材料已備妥，準備進入交換階段。</p>
           </div>
         )}
       </section>

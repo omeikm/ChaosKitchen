@@ -29,7 +29,7 @@ function EvaluationPage({
 
   return (
     <div className="game-layout evaluation-layout">
-      {loading && <LoadingOverlay label="The customer is considering the dish..." />}
+      {loading && <LoadingOverlay label="顧客正在品味料理……" />}
 
       <aside className="sidebar">
         <CustomerRequest
@@ -41,22 +41,22 @@ function EvaluationPage({
 
       <section className="draft-area evaluation-area">
         <div className="draft-heading">
-          <div className="section-label">THE FINAL RITUAL</div>
-          <h2>THE CUSTOMER&apos;S VERDICT</h2>
+          <div className="section-label">最後的儀式</div>
+          <h2>顧客的判定</h2>
           <p>
             {finished
-              ? "The tasting is complete. Here is the customer's verdict."
-              : "The customer lifts a spoon and takes a careful first taste..."}
+              ? "品嚐已結束，以下是顧客的評價。"
+              : "顧客舉起湯匙，小心地品嚐了第一口……"}
           </p>
         </div>
 
         <section className="tasting-card">
-          <div className="section-label">CUSTOMER TASTING</div>
+          <div className="section-label">顧客品嚐中</div>
           <p className="tasting-request">&ldquo;{game.customer_request}&rdquo;</p>
           {dish && <h3>{dish.name}</h3>}
           {!finished && (
             <p className="tasting-status" role="status" aria-live="polite">
-              A hush falls over the kitchen as the customer savors the creation.
+              顧客品味作品時，整間廚房陷入了寂靜。
             </p>
           )}
         </section>
@@ -70,7 +70,7 @@ function EvaluationPage({
               onClick={onRetry}
               disabled={loading}
             >
-              RETRY EVALUATION
+              重試評價
             </button>
           </div>
         )}
@@ -78,7 +78,7 @@ function EvaluationPage({
         {!finished && !evaluation && (
           <div className="evaluation-pending">
             <span className="tasting-rune" aria-hidden="true">✦</span>
-            <strong>The customer is weighing every bite...</strong>
+            <strong>顧客正在細細品味每一口……</strong>
           </div>
         )}
 
@@ -87,12 +87,12 @@ function EvaluationPage({
             <div className="verdict-symbol" aria-hidden="true">
               {evaluation.satisfied ? "✦" : "✧"}
             </div>
-            <div className="section-label">EVALUATION RESULT</div>
-            <h3>{evaluation.satisfied ? "The Customer Is Satisfied" : "The Customer Is Not Satisfied"}</h3>
+            <div className="section-label">評價結果</div>
+            <h3>{evaluation.satisfied ? "顧客滿意" : "顧客不滿意"}</h3>
             <div
               className="score-value"
               role="meter"
-              aria-label="Customer score"
+              aria-label="顧客評分"
               aria-valuemin="0"
               aria-valuemax="100"
               aria-valuenow={evaluation.score}
@@ -108,11 +108,11 @@ function EvaluationPage({
             </div>
 
             <section className="customer-words">
-              <h4>WHY THIS VERDICT</h4>
+              <h4>評價理由</h4>
               <p>{evaluation.reason}</p>
             </section>
             <blockquote className="customer-feedback">
-              <span className="section-label">THE CUSTOMER SAYS</span>
+              <span className="section-label">顧客回饋</span>
               <p>&ldquo;{evaluation.feedback}&rdquo;</p>
             </blockquote>
           </article>
@@ -120,10 +120,10 @@ function EvaluationPage({
 
         {dish && (
           <section className="final-dish-card">
-            <div className="section-label">YOUR FINAL DISH</div>
+            <div className="section-label">你的最終料理</div>
             <h3>{dish.name}</h3>
             <p>{dish.description}</p>
-            <h4>COOKING STEPS</h4>
+            <h4>烹飪步驟</h4>
             <ol>
               {dish.cooking_steps.map((step, index) => (
                 <li key={`${index}-${step}`}>{step}</li>
@@ -135,15 +135,15 @@ function EvaluationPage({
         {finished && evaluation && (
           <section className="game-finished">
             <div className="completion-rune" aria-hidden="true">✦</div>
-            <div className="section-label">GAME FINISHED</div>
-            <h3>Your culinary ritual is complete.</h3>
+            <div className="section-label">遊戲結束</div>
+            <h3>你的料理儀式已經完成。</h3>
             <button
               type="button"
               className="primary-button new-game-button"
               onClick={onReturnHome}
               disabled={loading}
             >
-              RETURN TO MAIN MENU
+              返回主選單
             </button>
           </section>
         )}
