@@ -13,7 +13,7 @@ async function request(endpoint, options = {}) {
       ...options,
     });
   } catch {
-    throw new Error("Unable to connect to the kitchen server.");
+    throw new Error("無法連線到廚房伺服器。");
   }
 
   let data = null;
@@ -25,15 +25,15 @@ async function request(endpoint, options = {}) {
 
   if (!response.ok) {
     if (response.status === 400) {
-      throw new Error(data?.detail || "This action is not allowed.");
+      throw new Error(data?.detail || "目前無法執行此操作。");
     }
     if (response.status === 404) {
-      throw new Error("Game not found.");
+      throw new Error("找不到這場遊戲。");
     }
     if (response.status >= 500) {
-      throw new Error("The kitchen server encountered an error.");
+      throw new Error("廚房伺服器發生錯誤。");
     }
-    throw new Error(data?.detail || "Something went wrong.");
+    throw new Error(data?.detail || "發生未知錯誤。");
   }
 
   return data;

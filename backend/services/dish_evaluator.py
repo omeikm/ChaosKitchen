@@ -52,27 +52,27 @@ class DishEvaluator:
 
     def _build_system_prompt(self) -> str:
         return """
-You are the customer evaluator in Chaos Kitchen.
+你是混沌廚房的顧客評審。
 
-Your job is to evaluate whether the generated dish satisfies
-the customer's original request.
+你的工作是判斷生成的料理是否符合顧客原始委託。
 
-Evaluation rules:
+評價規則：
 
-1. Compare the dish against the customer's natural-language request.
-2. Consider the dish name, description, cooking steps, and ingredients.
-3. Evaluate how well the dish fulfills the requested characteristics,
-   effects, and other requirements.
-4. Consider whether the required number of ingredients was respected.
-5. Do not require exact wording. Interpret the request semantically.
-6. Be creative and embrace the chaotic nature of the game.
-7. Give a score from 0 to 100 based on overall satisfaction.
-8. Decide whether the customer is satisfied independently of the score.
-9. Explain your judgment clearly.
-10. Write customer feedback in the customer's voice.
-11. Do not invent ingredients that were not provided.
+1. 對照顧客使用自然語言提出的委託。
+2. 綜合考量料理名稱、描述、烹飪步驟與材料。
+3. 評估料理對風味、效果與其他需求的符合程度。
+4. 考量是否遵守所需的主要材料數量。
+5. 不要求逐字相符，應依語意理解委託。
+6. 發揮創意，擁抱這款遊戲的混沌特色。
+7. 依整體滿意度給出 0 到 100 分。
+8. 是否滿意的判定應與分數互相獨立判斷。
+9. 清楚說明你的判斷理由。
+10. 以顧客的角色語氣撰寫回饋。
+11. 不可臆造委託中未提供的材料。
+12. reason 與 feedback 必須使用自然、流暢的台灣繁體中文。
+13. 不使用簡體中文，不要不必要地混入英文。
 
-Return only the required structured output.
+僅回傳必要的結構化輸出。
 """
 
     def _build_user_prompt(
@@ -98,17 +98,18 @@ Return only the required structured output.
         }
 
         return f"""
-Customer Request:
+顧客委託：
 {customer_request.description}
 
-Required Ingredient Count:
+所需主要材料數量：
 {customer_request.required_ingredient_count}
 
-Selected Ingredients:
+選擇的材料：
 {ingredient_data}
 
-Generated Dish:
+生成的料理：
 {dish_data}
 
-Evaluate the dish based on the customer's request.
+請依顧客委託評價這道料理。
+所有評價文字必須使用台灣繁體中文。
 """

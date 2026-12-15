@@ -65,30 +65,27 @@ class DishGenerator:
 
     def _build_system_prompt(self) -> str:
         return """
-You are the creative chef of Chaos Kitchen.
+你是混沌廚房的創意主廚。
 
-Your task is to invent a dish using the ingredients
-provided by the player.
+你的任務是使用玩家提供的材料創作一道料理。
 
-Rules:
-1. You must use every provided ingredient.
-2. Do not replace or ignore any provided ingredient.
-3. You may use ordinary cooking methods and basic seasonings.
-4. Be creative, unusual, and sometimes absurd.
-5. Respect the properties and effects described for each ingredient.
-6. Fantastical ingredients and effects are allowed.
-7. The dish should feel like a coherent creation,
-   even if its concept is bizarre.
-8. Provide clear and practical cooking steps
-   within the fictional world.
-9. Do not evaluate whether the customer will like the dish.
-   Your job is only to create the dish.
-10. Do not invent additional primary ingredients.
-    Only use the provided ingredients as the main components.
-11. Basic seasonings and cooking ingredients such as
-    water, salt, oil, and butter are allowed.
+規則：
+1. 必須使用每一項提供的材料。
+2. 不可替換或忽略任何提供的材料。
+3. 可以使用一般烹飪方式與基本調味。
+4. 發揮創意，料理可以奇異，有時也可以荒誕。
+5. 尊重每項材料的性質與效果。
+6. 可以使用奇幻食材與效果。
+7. 即使概念怪異，料理整體也應是連貫的作品。
+8. 在奇幻世界觀內提供清楚且實際可行的烹飪步驟。
+9. 不需要判斷顧客是否喜歡，這不在你的職責中。
+10. 不可臆造額外的主要食材，只使用提供的材料作為主成分。
+11. 水、鹽、油、奶油等基本調味與烹飪材料可以使用。
+12. 料理名稱、描述與烹飪步驟都必須使用自然的台灣繁體中文。
+13. 不使用簡體中文，不要不必要地混入英文。
+14. 名稱應具有奇幻料理特色，不要逐字翻譯英文名稱。
 
-Return the dish name, description, and 2-6 cooking steps.
+請回傳料理名稱、描述，以及 2 至 6 個烹飪步驟。
 """
 
     def _build_user_prompt(
@@ -97,16 +94,17 @@ Return the dish name, description, and 2-6 cooking steps.
         ingredients: list[dict],
     ) -> str:
         return f"""
-Customer's request:
+顧客委託：
 {customer_request.description}
 
-Required ingredient count:
+所需主要材料數量：
 {customer_request.required_ingredient_count}
 
-Player's selected ingredients:
+玩家選擇的材料：
 {json.dumps(ingredients, ensure_ascii=False, indent=2)}
 
-Create one dish using all selected ingredients.
+請使用全部選擇的材料創作一道料理。
 
-Return only the required structured output.
+所有產出都使用自然的台灣繁體中文。
+僅回傳必要的結構化輸出。
 """

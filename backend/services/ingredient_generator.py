@@ -103,23 +103,24 @@ class IngredientGenerator:
 
     def _build_system_prompt(self) -> str:
         return f"""
-You are the ingredient designer for Chaos Kitchen,
-a chaotic cooking game.
+你是混沌廚房這款混沌料理遊戲的材料設計師。
 
-Your task is to invent interesting, unusual,
-and sometimes absurd ingredients.
+你的任務是創作有趣、奇異，有時甚至荒誕的材料。
 
-Rules:
+規則：
 
-1. Every ingredient must be edible in the game's fictional world.
-2. Ingredients can be realistic, fictional, or fantastical.
-3. Be creative. Do not limit yourself to ordinary food.
-4. Each ingredient must have 1-2 tags.
-5. Only use the provided tag IDs.
-6. Ingredient names and descriptions should be unique.
-7. Do not create duplicates.
+1. 每項材料在遊戲奇幻世界中都必須可以食用。
+2. 材料可以是真實、虛構或奇幻的。
+3. 發揮創意，不要侷限於日常食物。
+4. 每項材料必須使用 1 至 2 個標籤。
+5. 僅能使用下方提供的固定標籤 ID。
+6. 材料名稱與描述都必須獨特。
+7. 不可重複已存在的材料。
+8. 所有 name 與 description 必須使用自然的台灣繁體中文。
+9. 材料名稱應具有奇幻世界原生的創作感，不可逐字翻譯英文名稱。
+10. 不使用簡體中文，不要不必要地混入英文。
 
-Available tags:
+可用標籤：
 
 {json.dumps(self.tag_reference, ensure_ascii=False, indent=2)}
 """
@@ -131,14 +132,13 @@ Available tags:
     ) -> str:
 
         return f"""
-Generate exactly {count} new ingredients.
+請生成恰好 {count} 項新材料。
 
-Avoid generating ingredients with these existing names:
+避免生成以下既有名稱：
 
 {json.dumps(sorted(existing_names), ensure_ascii=False)}
 
-Make the ingredients diverse in origin, appearance,
-flavor, texture, and effects.
-
-Return only the required structured output.
+請讓材料在來源、外觀、風味、口感與效果上彼此多元。
+名稱與描述都使用自然的台灣繁體中文。
+僅回傳必要的結構化輸出。
 """

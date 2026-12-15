@@ -45,6 +45,18 @@
   margin-bottom: 14px;
 }
 
+p,
+.section-label,
+.customer-request,
+.selected-item,
+.exchange-card,
+.exchange-selected-card,
+.verdict-card,
+.dish-result {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
 .setup-panel {
   width: min(560px, 100%);
   margin: 50px auto;
@@ -1020,7 +1032,6 @@
 body {
   background-color: #09070F;
   color: #E9E1F2;
-  font-family: Arial, sans-serif;
 }
 
 button {
