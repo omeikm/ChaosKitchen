@@ -3,6 +3,108 @@
   width: min(1200px, 100%);
   margin: 0 auto;
   padding: 30px 40px 60px;
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.workshop-background {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    linear-gradient(rgba(9, 7, 15, 0.35), rgba(9, 7, 15, 0.45)),
+    var(--workshop-background) center / cover no-repeat;
+  background-color: #09070f;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.workshop-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 76% 72%, rgba(193, 138, 255, 0.12), transparent 22%),
+    radial-gradient(circle at 18% 82%, rgba(214, 168, 95, 0.09), transparent 18%);
+  animation: magic-glow 12s ease-in-out infinite alternate;
+}
+
+.workshop-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(9, 7, 15, 0.38), transparent 25%, transparent 75%, rgba(9, 7, 15, 0.38)),
+    linear-gradient(180deg, rgba(9, 7, 15, 0.12), transparent 55%, rgba(9, 7, 15, 0.46));
+}
+
+.workshop-mist {
+  position: absolute;
+  width: 38%;
+  height: 22%;
+  border-radius: 50%;
+  background: rgba(171, 119, 219, 0.055);
+  filter: blur(28px);
+  pointer-events: none;
+  animation: mist-drift 18s ease-in-out infinite alternate;
+}
+
+.mist-one {
+  left: 4%;
+  bottom: 8%;
+}
+
+.mist-two {
+  right: 2%;
+  bottom: 18%;
+  animation-duration: 24s;
+  animation-direction: alternate-reverse;
+}
+
+.magic-particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0.7;
+}
+
+.magic-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #dcb7ff;
+  box-shadow: 0 0 8px #c18aff;
+  animation: particle-float 14s ease-in-out infinite;
+}
+
+.particle-1 { left: 12%; bottom: 18%; animation-delay: -2s; }
+.particle-2 { left: 25%; bottom: 34%; animation-delay: -7s; }
+.particle-3 { left: 43%; bottom: 12%; animation-delay: -10s; }
+.particle-4 { left: 58%; bottom: 28%; animation-delay: -4s; }
+.particle-5 { left: 71%; bottom: 16%; animation-delay: -9s; }
+.particle-6 { left: 82%; bottom: 42%; animation-delay: -1s; }
+.particle-7 { left: 91%; bottom: 22%; animation-delay: -12s; }
+.particle-8 { left: 34%; bottom: 48%; animation-delay: -6s; }
+
+.app > :not(.workshop-background) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes magic-glow {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes mist-drift {
+  from { transform: translate3d(-4%, 3%, 0) scale(0.95); }
+  to { transform: translate3d(9%, -6%, 0) scale(1.08); }
+}
+
+@keyframes particle-float {
+  0%, 100% { transform: translate3d(0, 12px, 0); opacity: 0.15; }
+  45% { transform: translate3d(8px, -38px, 0); opacity: 0.9; }
+  70% { transform: translate3d(-5px, -58px, 0); opacity: 0.35; }
 }
 
 .game-header {
@@ -997,6 +1099,19 @@ p,
     padding: 20px;
   }
 
+  .workshop-background {
+    background-position: 58% center;
+  }
+
+  .workshop-mist {
+    width: 55%;
+    filter: blur(20px);
+  }
+
+  .magic-particle:nth-of-type(n + 6) {
+    display: none;
+  }
+
   .game-layout {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1026,6 +1141,14 @@ p,
 
   .exchange-card {
     min-height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-background::before,
+  .workshop-mist,
+  .magic-particle {
+    animation: none;
   }
 }
 
