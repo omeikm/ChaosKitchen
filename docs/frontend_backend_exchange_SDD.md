@@ -122,7 +122,7 @@ Request：
 不要顯示：
 - source
 - tags
-- is_fantasy
+- is_rare
 - ingredient ID
 
 延續 Draft 的 UI 風格與色彩配置。

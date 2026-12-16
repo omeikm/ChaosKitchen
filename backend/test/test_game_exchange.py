@@ -16,7 +16,7 @@ def make_ingredients(count: int, prefix: str = "ingredient") -> list[Ingredient]
             name=f"{prefix.capitalize()} {i}",
             description=f"Test ingredient {i}",
             tags=["origin_vegetable"],
-            is_fantasy=False,
+            is_rare=False,
         )
         for i in range(count)
     ]

@@ -15,7 +15,7 @@ class IngredientResponse(BaseModel):
     name: str
     description: str
     tags: list[str]
-    is_fantasy: bool
+    is_rare: bool
 
 
 class IngredientOfferResponse(BaseModel):

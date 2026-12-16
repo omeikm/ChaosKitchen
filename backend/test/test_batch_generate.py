@@ -29,7 +29,7 @@ async def main():
         print(
             f"{ingredient.name} | "
             f"{ingredient.tags} | "
-            f"Fantasy={ingredient.is_fantasy}"
+            f"Fantasy={ingredient.is_rare}"
         )
 
 

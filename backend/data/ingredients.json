@@ -1,502 +1,802 @@
 [
   {
-    "id": "ingredient_2e6853371c4b4be78683c231b4a27df5",
-    "name": "夜光海藍螺",
-    "description": "深海螺殼散發柔藍光澤，肉質細膩帶鹹鮮，入口即化，食用後短暫提升視野清晰度。",
-    "tags": [
-      "appearance_glowing",
-      "origin_seafood"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_00c7f7f530b645fca06bcdb773b6eb4b",
-    "name": "黏稠星塵蘑",
-    "description": "來自星辰裂縫的菌絲，外觀半透明，口感黏滑且略帶甘甜，食用可引發短暫幻覺。",
-    "tags": [
-      "appearance_translucent",
-      "effect_hallucinogenic"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_22b932c74a4c4d719a8a4650a6a81c74",
-    "name": "炙燒金鱗魚",
-    "description": "魚身覆滿金屬光澤鱗片，肉質烤至酥脆，帶有濃郁煙燻味，吃下後可短暫提升耐熱能力。",
-    "tags": [
-      "appearance_golden",
-      "flavor_smoky"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_06f123b1380f4a68b3c84ee615c0203f",
-    "name": "冰霜藍莓雲",
-    "description": "由高山霜凍與野生藍莓交織而成的果凍，外觀藍色且發光，甜酸兼具，入口即化，能快速恢復體力。",
-    "tags": [
-      "appearance_blue",
-      "effect_healing"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_dd8ae3f80a2c4ac5a1b8530a85d2f0b9",
-    "name": "龍息鹹蛋",
-    "description": "巨龍巢穴中發現的巨型蛋，外殼呈深紅色，蛋白濃鹹如海，蛋黃柔軟帶有淡淡辛辣，食用後提升耐力。",
-    "tags": [
-      "appearance_red",
-      "origin_egg"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_5c72c4f029a649ffb5ab70ec01dacb5d",
-    "name": "靈草纖維絲",
-    "description": "生長於古老森林的草本植物，收割後纖維細長如絲，口感柔軟帶淡淡苦味，能在體內形成保護層防止毒素。",
+    "id": "ingredient_dce738c5b2894ed48e813dd390f6c0c4",
+    "name": "香草鹽漬蘆筍",
+    "description": "新鮮的綠蘆筍先以海鹽醃製，再拌入微量的野生香草，保留脆嫩口感，鹹味帶有淡淡的草本清香。",
     "tags": [
       "origin_vegetable",
-      "effect_healing"
+      "flavor_salty"
     ],
-    "is_fantasy": false
+    "is_rare": false
   },
   {
-    "id": "ingredient_960d5fb2f55f4d2eaae5265e71ce6d6d",
-    "name": "暗影黑巧",
-    "description": "由闇影之樹的樹脂與可可混合製成的黑色巧克力，外觀漆黑且帶有微光，苦甜交織，食用後暫時降低視覺範圍。",
+    "id": "ingredient_b0571d8d17814737a5a4b41b64e9aa78",
+    "name": "金針菇幼孢",
+    "description": "金針菇的初生孢子被採收後，以低溫乾燥保存，呈現柔軟的絲狀結構，入口即化，帶有淡淡的土壤甘甜。",
     "tags": [
-      "appearance_black",
-      "flavor_bitter"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_38980357ed214bff90765d12d10c2628",
-    "name": "風語鹹鵝胸",
-    "description": "來自高空飛鵝的胸肉，表面呈白色且微微發光，肉質彈牙且鹹香，吃下後能聽見遠處風聲的低語。",
-    "tags": [
-      "appearance_white",
-      "effect_time_manipulation"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_840e9622ce1740ebba195e2761b24099",
-    "name": "雲霧蜜酥",
-    "description": "取自漂浮雲層的糖漿與酥脆麥粉烘焙而成，外觀金色且半透明，甜味濃郁，入口即化，可提升精神集中度。",
-    "tags": [
-      "appearance_golden",
-      "effect_energy_boost"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_8a5c14d6e4304022b38d405dc4d347c9",
-    "name": "炎舞辣椒粉",
-    "description": "炎火山口中培育的火紅辣椒，乾燥後磨成粉末，外觀鮮紅且微微發光，辛辣刺激，食用後短暫使身體產生火焰護盾。",
-    "tags": [
-      "appearance_red",
-      "flavor_spicy"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_db39823abe404e3a926aeb7a5f027b8b",
-    "name": "星辰砂糖晶",
-    "description": "外觀金光閃閃，彷彿星塵凝成的砂糖，入口即化帶有濃郁甜味，食用後可瞬間提升精神與活力。",
-    "tags": [
-      "appearance_golden",
-      "flavor_sweet"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_e57c623298084d0cb45e5fd36659570a",
-    "name": "暮雲墨汁蘑",
-    "description": "外形烏黑如墨的奇幻蘑菇，帶有淡淡苦澀，嚐一口彷彿吞下夜晚的沉重，對不慎過量者可能引發不適。",
-    "tags": [
-      "appearance_black",
-      "flavor_bitter"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_ec2342315d7b4b54ada66bb1bcebb484",
-    "name": "翠羽鳳梨蝦",
-    "description": "鮮綠色的海蝦肉質彈牙，混合鳳梨的酸甜，食後令人口感清爽且充滿活力。",
-    "tags": [
-      "origin_seafood",
-      "flavor_sour"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_da88e41f18ca465fb69237b77fa7c213",
-    "name": "琉璃玻璃蛋",
-    "description": "半透明的蛋殼內包裹著如水晶般的蛋白與金黃蛋黃，口感柔軟滑順，帶有淡淡的自然甘甜。",
-    "tags": [
-      "appearance_translucent",
-      "origin_egg"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_572ac8cdaccc405f8c6e907a85d03221",
-    "name": "炭火炙麥粒",
-    "description": "烘烤至微焦的麥粒散發濃濃煙燻味，酥脆可口，適合添入炖湯或烘焙。",
-    "tags": [
-      "origin_grain",
-      "flavor_smoky"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_b0e1043788d24b8d98eedf58aad15fe0",
-    "name": "幻影薄荷葉",
-    "description": "綠色薄荷葉散發清涼薄荷香，食用後會引發幻覺般的彩色光影，令人感官錯亂。",
-    "tags": [
-      "flavor_minty",
-      "effect_hallucinogenic"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_9fc185ba022e40e2ac573e5b8d974a22",
-    "name": "血紅火鱗肉",
-    "description": "鮮紅的肉片如燃燒的火鱗，肉質厚實富有鮮味，食用後可加速傷口癒合。",
-    "tags": [
-      "origin_meat",
-      "appearance_red"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_29711594b3c5411e8d3a2ae497805d9a",
-    "name": "流光液態蜜",
-    "description": "如液體光澤的蜜汁，甜美且黏稠，滴落時會發出微弱光芒，入口即化。",
-    "tags": [
-      "texture_liquid",
-      "flavor_sweet"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_16b1124e6afb4fd9bcfdc509cb69c88d",
-    "name": "星屑酥脆粉",
-    "description": "細如粉末的酥脆碎屑混合微微發酵的風味，撒在料理上可增添星辰般的口感。",
-    "tags": [
-      "texture_powdery",
-      "flavor_fermented"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_f973c700999b46c0b9396a95c2078b06",
-    "name": "永恆時間鹽",
-    "description": "藍色微光閃爍的鹽粒，撒於料理時會暫緩時間流逝，讓品嚐者感受延長的味蕾瞬間。",
-    "tags": [
-      "appearance_blue",
-      "effect_time_manipulation"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_5beca78714b24b4cbe1f0d447de4fbf0",
-    "name": "炙金鳳羽蟹",
-    "description": "鮮紅的金屬光澤外殼，肉質柔軟且帶有淡淡的鹹味，入口後彷彿有微弱的提神效果，能讓食用者精神振奮。",
-    "tags": [
-      "appearance_golden",
-      "effect_energy_boost"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_c8490a92d4ab4faf87c30e0d327a8dbd",
-    "name": "靈雲紫蘑",
-    "description": "半透明的紫色真菌，口感黏滑，帶有淡淡的酸味，食用後會誘發短暫的幻覺，使人看到飄渺的雲海。",
-    "tags": [
-      "appearance_translucent",
-      "effect_hallucinogenic"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_b92e1a55834b484fad284aee47ab92c0",
-    "name": "霜火鹹魚卵",
-    "description": "藍色的魚卵表面覆蓋著細小的冰晶，吃下去先感受到鹹味再轉為微辣，並有輕微的治癒功效。",
-    "tags": [
-      "appearance_blue",
-      "effect_healing"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_fdc05f4678fa4a42967fec8b91d91691",
-    "name": "夜光琥珀果",
-    "description": "金黃色的果實散發柔和的光芒，肉質酥脆，甜味濃郁，食用後能暫時延緩時間感知。",
-    "tags": [
-      "appearance_glowing",
-      "effect_time_manipulation"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_26bc030e400e4b8ea98a191c21c8d8a6",
-    "name": "銀絲黏液麥",
-    "description": "細緻的麥粒被黏滑的汁液包覆，口感柔軟且帶有淡淡的苦味，能在體內產生再生效應。",
-    "tags": [
-      "appearance_white",
-      "effect_regeneration"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_fdc199bc90844b4eb96640a358c8a90d",
-    "name": "螢火螺旋蔥",
-    "description": "綠色的蔥葉呈螺旋狀且會自行微微移動，味道辛辣且帶有薄荷清新感，食用後會提升警覺。",
-    "tags": [
-      "appearance_green",
-      "effect_energy_boost"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_424be15633f0472ca2797aebdb7ffe4d",
-    "name": "炎舞血肉粉",
-    "description": "紅色的細粉由稀有的火焰肉碎磨成，口感酥脆，鹹辣兼具，食用後會在短時間內使皮膚呈現炙熱的光澤。",
-    "tags": [
-      "appearance_red",
-      "effect_explosive"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_a880d9ed201d470e93f946d3fdd0067a",
-    "name": "潮汐黑珍珠",
-    "description": "黑色的海珠散發出淡淡的鹹味，表面光滑如鏡，入口即化成液態，帶有微微的海藻鮮味，能讓人暫時忘記疼痛。",
-    "tags": [
-      "appearance_black",
-      "effect_healing"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_78bed99778d74a589caee61aafde0967",
-    "name": "風吟酥脆麥芽",
-    "description": "黃金色的麥芽片在風中輕輕顫動，酥脆可口，帶有淡淡的甜味與煙燻味，食用後會引發短暫的記憶改變。",
-    "tags": [
-      "appearance_yellow",
-      "effect_memory_altering"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_f67c3d64c3754123b30cfc25a6cde259",
-    "name": "星塵黏稠糖",
-    "description": "半透明的糖漿混合了星塵，質地黏稠且帶有微苦的發酵味，吃下去會使舌尖產生微光，並有輕微的催眠效果。",
-    "tags": [
-      "appearance_translucent",
-      "effect_sleep_inducing"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_40737faa9b5943c9b6abcd00e5706abd",
-    "name": "炙金蝸牛刺",
-    "description": "取自炙熱火山湖底的金色蝸牛外殼，碎裂如薄片，入口即散發鹹鮮的滋味，食用後會在短時間內提升體力與警覺，彷彿燃起內在火焰。",
-    "tags": [
-      "appearance_golden",
-      "effect_energy_boost"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_ef1d44c472cb4059b176729bba4327db",
-    "name": "靈藍星塵果",
-    "description": "生長於高空漂浮的藍色星塵樹，果實如夜空般深藍，酸甜交織的味道讓舌尖泛起星光，適合作為冒險者的提神零嘴。",
-    "tags": [
-      "appearance_blue",
-      "flavor_sour"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_4b5b4e631e5b409f8d09adfbe2d2080c",
-    "name": "暗影黏滑苔",
-    "description": "在永夜洞穴壁面上蔓延的黑色黏苔，觸感黏滑且帶有淡淡的腐葉味，少量食用會引發幻覺，使人看見過去的影子。",
-    "tags": [
-      "appearance_black",
-      "effect_hallucinogenic"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_5b898970a1a64389a8dcb5cf1bbf094f",
-    "name": "銀光晶鹽",
-    "description": "結晶如銀色小珠的鹽礦，光澤閃爍，鹹味純正且含有微量治癒礦物，撒於料理可快速止血與恢復小量生命。",
-    "tags": [
-      "appearance_white",
-      "effect_healing"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_67aeea4186514d0db5ad9f9633d208be",
-    "name": "煙燻翠葉苔",
-    "description": "生長於蒸汽山谷的綠色苔蘚，葉片被自然煙燻，帶有濃郁的木炭香氣與微苦的草本味，適合添入燉湯提升層次。",
-    "tags": [
-      "appearance_green",
-      "flavor_smoky"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_a423b5f826d747a899602f6f4809a78f",
-    "name": "暖紅血肉花",
-    "description": "稀有的血紅肉瓣形花朵，外觀鮮紅且表層酥脆，內裡肉汁豐沛，食之帶有微微的甘甜與血氣之熱。",
-    "tags": [
-      "appearance_red",
-      "texture_crispy"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_356891eeabc54f1bbfe7f2353d2b8abc",
-    "name": "霜藍液態蜜",
-    "description": "源自凍結瀑布下的藍色液體蜜糖，半透明且寒冷，入口即化成清涼的液態甜味，能暫時降低體溫。",
-    "tags": [
-      "appearance_blue",
-      "texture_liquid"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_047bfa91ec5a4464b2761f935b5d228b",
-    "name": "星辰粉末糖",
-    "description": "細緻的金色粉末，散發著淡淡星光，甜味如同童話中的糖果，撒於麵團可讓烘焙品表面呈現星河光澤。",
-    "tags": [
-      "appearance_golden",
-      "flavor_sweet"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_3b87472f5582436db652e0171bf96982",
-    "name": "雲霧柔軟奶酪",
-    "description": "在高山雲層中凝結的白色奶酪，質地柔軟如雲，入口即化，帶有淡淡的乳香與微甜，適合作為甜點基底。",
-    "tags": [
-      "origin_dairy",
+      "origin_fungi",
       "texture_soft"
     ],
-    "is_fantasy": false
+    "is_rare": false
   },
   {
-    "id": "ingredient_55ba1d7552cf4b09b283661e29b349bd",
-    "name": "幽暮蛙卵",
-    "description": "來自暮色沼澤的奇幻蛙卵，外殼呈幽綠，食用後會在體內釋放緩慢的毒素，使對手短暫失去行動力。",
+    "id": "ingredient_3cf6f2b659cc4283b175823b4e67d6bd",
+    "name": "藍莓酵母膏",
+    "description": "將熟透的野生藍莓壓榨後加入自發酵的酵母菌，形成濃稠的深紫膏體，甜味濃郁且帶有微酸的水果餘韻。",
+    "tags": [
+      "origin_fruit",
+      "flavor_sweet"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_03c0070327014836b1dc1de1db2b802d",
+    "name": "山羊奶酪塊",
+    "description": "來自高山牧場的山羊奶經低溫凝固後切塊，外層微微結痂，內裡綿滑如絲，奶香濃郁且略帶酸味。",
+    "tags": [
+      "origin_dairy",
+      "texture_creamy"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_b67439fa88c8427eb2051d01b9a09740",
+    "name": "黑蒜瓣",
+    "description": "普通大蒜經長時間發酵變成全黑，外觀烏亮，入口柔軟且帶有濃郁的焦糖苦味，常被用來提味或作藥膳。",
+    "tags": [
+      "appearance_black",
+      "flavor_bitter"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_2ce21dad470644a3b830bc926bb66bf6",
+    "name": "霧影蘚滴",
+    "description": "在永恆霧氣繚繞的古林底部，透明的苔蘚會分泌出滴狀的液體，入口後會讓人產生短暫的恍惚與輕度催眠。",
+    "tags": [
+      "origin_fantasy",
+      "effect_sleep_inducing"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_20fc09e690d44fe78cf45c7c42762756",
+    "name": "鳴潮貝殼碎",
+    "description": "深海潮汐之聲會使貝殼內部形成微小的藍色結晶，碎裂後可作為調味料，食用者會瞬間感到精神振奮，警覺提升。",
+    "tags": [
+      "origin_fantasy",
+      "effect_energy_boost"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_dbda6f7c6f874fd5b1ab7cfbe5652094",
+    "name": "時間苔根",
+    "description": "生長於被遺忘的時鐘塔根部的苔藓，其根部能微弱扭曲時間流速，少量食用可讓料理的烹調時間延長或縮短。",
+    "tags": [
+      "origin_fantasy",
+      "effect_time_manipulation"
+    ],
+    "is_rare": true
+  },
+  {
+    "id": "ingredient_96b5fa8b57214fdbb5b4543ea9111621",
+    "name": "血珊瑚核",
+    "description": "取自血色珊瑚深層的硬核，外觀血紅且富有金屬光澤，少量烹入菜肴會使食用者感到劇毒的灼燒感，適合製作危險藥膳。",
     "tags": [
       "origin_fantasy",
       "effect_poisonous"
     ],
-    "is_fantasy": true
+    "is_rare": false
   },
   {
-    "id": "ingredient_8262d017d4754d4094c11a83bc04ee61",
-    "name": "炙金蟹殼碎",
-    "description": "被火焰烤灼至金光閃爍的螃蟹外殼碎屑，酥脆且帶有海鹹的鮮味。",
+    "id": "ingredient_3004d35ba98341f1920d301bca4044e9",
+    "name": "夢魘藤絲",
+    "description": "夜幕降臨時，夢魘藤會釋放細長的紫色纖維，纖維內蘊含幻覺成分，入菜後可讓食用者看見短暫的幻象。",
     "tags": [
-      "appearance_golden",
-      "origin_seafood"
+      "origin_fantasy",
+      "effect_hallucinogenic"
     ],
-    "is_fantasy": false
+    "is_rare": false
   },
   {
-    "id": "ingredient_b588a96ae7e0459faf6a031402edccc0",
-    "name": "暮光黏液蘑",
-    "description": "在暮色中生長的藍色黏滑蘑菇，表面覆蓋細膩的黏液，吃下後有微微的鹹鮮。",
+    "id": "ingredient_0b89d98b8ea24ea68c93c990f5b52d73",
+    "name": "柚子花瓣",
+    "description": "取自成熟柚樹的白色花瓣，薄如紙，入口先帶微酸，隨即釋放淡淡的柑橘香。常用於甜點點綴或製作清爽的花茶。",
+    "tags": [
+      "appearance_white",
+      "flavor_sour"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_f645154722ab4e6dadf4b0176a7b0b6e",
+    "name": "雲霧菇",
+    "description": "野生雲霧菇生長於高山霧氣繚繞的林間，菌蓋呈淡灰藍色，肉質細緻帶有淡淡的海苔味，烹煮後釋放濃郁的鮮味。",
+    "tags": [
+      "origin_fungi",
+      "flavor_umami"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_860a490d115d47fca2b66a6cb8bf3067",
+    "name": "紅寶石葡萄",
+    "description": "這種葡萄果皮如寶石般透紅，果肉多汁且帶有微微的蜜甜，適合直接食用或製作濃縮果醬。",
+    "tags": [
+      "appearance_red",
+      "origin_fruit"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_28a05687490f421ea02d17efa4adbff6",
+    "name": "金絲燕麥",
+    "description": "金絲燕麥是高山燕麥的變種，麥粒外覆金黃色細絲，烘烤後酥脆且帶有淡淡的蜂蜜甜味。",
+    "tags": [
+      "origin_grain",
+      "flavor_sweet"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_0f7d729ea3ff43e298204cc540a97818",
+    "name": "煙葉薄荷",
+    "description": "將薄荷葉以低溫煙燻，葉片呈淡棕色，保留薄荷的清涼感，同時增添淡淡的木炭煙味，常用於調味醬或飲品。",
+    "tags": [
+      "flavor_minty",
+      "flavor_smoky"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_a281bcf9c8e24dd1ba2c79bf8667872c",
+    "name": "銀光藤芽",
+    "description": "銀光藤在清晨露水中抽出的嫩芽，表面呈半透明的銀藍光澤，入口柔軟且略帶清涼，能在料理中提供微光效果。",
+    "tags": [
+      "appearance_translucent",
+      "origin_fantasy"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_2bd0aec1c69645f8818d801f8c3909ba",
+    "name": "夜語蘑帽",
+    "description": "夜間只會開放的蘑菇，帽部呈深紫色且表面覆滿細小的螢光斑點，輕輕觸碰會發出低語聲，食用後能促使人快速入睡。",
+    "tags": [
+      "origin_fantasy",
+      "effect_sleep_inducing"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_598e30c366fc408a99605a3011f8ab08",
+    "name": "靈根星子",
+    "description": "形如小星的種子，內部儲存著過往的回憶碎片，煮沸後會釋放出帶有懷舊甜味的湯汁，食用者會感受到模糊的舊時光。",
+    "tags": [
+      "origin_fantasy",
+      "effect_memory_altering"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_f636a1433f5d48dba309c53b52c4a8f8",
+    "name": "炎砂果",
+    "description": "炎砂果外殼如紅色小球，內含細小的熱砂晶體，咬下時會先感受到果肉的甘甜，隨即爆發出辛辣的灼熱感，適合製作刺激的醬汁。",
+    "tags": [
+      "origin_fantasy",
+      "flavor_spicy"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_b64c3cb44dd746219ee2660a4ba7c995",
+    "name": "靈泉晶滴",
+    "description": "從深谷隱蔽的靈泉心脈中採集的透明晶體液滴，呈金屬光澤的液態，少量即可加速傷口癒合，被視為醫療珍寶。",
+    "tags": [
+      "texture_liquid",
+      "effect_healing"
+    ],
+    "is_rare": true
+  },
+  {
+    "id": "ingredient_f2b46f5f80624075812aecc1491fd402",
+    "name": "龍蝦腦醬",
+    "description": "取自深海巨型龍蝦的腦部，呈淡黃色糊狀，口感細緻柔滑，濃郁的海味與微鹹的鮮味交織。烹調時加入湯底可提升整體鮮度。",
+    "tags": [
+      "origin_seafood",
+      "flavor_umami"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_98d2bb778d494f4f8ea704631e137403",
+    "name": "山羌心脈",
+    "description": "山羌的心臟血管組織，呈深紅色且富含彈性纖維，切薄片後烤製會散發淡淡的野味與微苦的土壤氣息。適合作為高湯的基礎。",
+    "tags": [
+      "origin_meat",
+      "texture_fibrous"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_3daeaa15ced54a03b0307667358717af",
+    "name": "蜂巢蜜露",
+    "description": "取自巨型野蜂巢的天然蜜露，金黃黏稠，甜味純淨且帶有淡淡的花草芬芳，直接滴在烤麵包上即可感受自然的甘甜。",
+    "tags": [
+      "flavor_sweet",
+      "texture_liquid"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_861e3fc43b684985986283578b1205ed",
+    "name": "鳳梨鹽鯖魚",
+    "description": "新鮮鯖魚腌製於鳳梨汁與海鹽混合液中，肉質鮮亮，酸鹹交織，烤至表皮微焦後肉香更為突出。",
+    "tags": [
+      "origin_seafood",
+      "flavor_salty"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_c14f9ee0881841c0a3eb1663fe914721",
+    "name": "雞胸筋膜",
+    "description": "雞胸肉外層的筋膜組織，薄如紙，口感有嚼勁，烹煮前需輕輕拍打以軟化，常用於製作彈牙的肉卷。",
+    "tags": [
+      "origin_poultry",
+      "texture_chewy"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_8011c384ca2748928c8130f5de2a30bf",
+    "name": "碧海蛟鰭",
+    "description": "來自深藍海域的蛟龍鰭，表面呈螢光藍色鱗片，乾燥後可磨成細粉，加入湯中能賦予淡淡的海風清爽感。",
+    "tags": [
+      "origin_fantasy",
+      "appearance_blue"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_637e633368f74c9cbe88b0d9629b12f1",
+    "name": "星痕鹿角粉",
+    "description": "從星光灑落的幻影鹿角磨成的金屬粉末，呈金色微光，撒入烤餅可提升食用者的細胞再生速率。",
+    "tags": [
+      "origin_fantasy",
+      "effect_regeneration"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_19ce9282467347f0b50be18c2735583e",
+    "name": "暗潮蛤殼碎",
+    "description": "棲息於無光海溝的暗潮蛤殼碎片，表面黝黑且略帶螢光，磨成細粉後烹入湯品會誘發輕度催眠，使人沉沉入夢。",
+    "tags": [
+      "origin_fantasy",
+      "effect_sleep_inducing"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_66783718f148401d8fadf43ba217fbe0",
+    "name": "炙焰蝙蝠血珠",
+    "description": "稀有的炙焰蝙蝠在夜火祭典中釋放的血珠，晶紅如寶石，內含高壓化學能量，烹煮時若不慎破裂會瞬間產生小型爆炸，需特別小心。",
+    "tags": [
+      "origin_fantasy",
+      "effect_explosive"
+    ],
+    "is_rare": true
+  },
+  {
+    "id": "ingredient_dd7353d846564ec5a0d4c45231b5a4f0",
+    "name": "風吟螢光蛹",
+    "description": "風之林中發光的螢蛾蛹，外殼半透明且微微顫動，提取其內部凝膠可製成提神飲品，飲下後精神提升，感覺如同微風拂面。",
+    "tags": [
+      "appearance_translucent",
+      "effect_energy_boost"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_970017b448384ff8883f4fb60c1eb216",
+    "name": "鹽晶岩碎",
+    "description": "取自千年鹽洞的透明鹽晶碎屑，入口即化，帶有純粹的鹹味與微微的礦物清甜。",
+    "tags": [
+      "appearance_translucent",
+      "flavor_salty"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_02620d75405944cbaba4745690aee602",
+    "name": "炭火岩粉",
+    "description": "由火山灰烘焙而成的細黑粉末，散發炭火的煙燻氣息，撒於料理上會增添濃郁的煙燻味。",
+    "tags": [
+      "appearance_black",
+      "flavor_smoky"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_859d047dfcb94380bfe3a983edc06f88",
+    "name": "碧藍泉水",
+    "description": "流自碧藍洞窟的清澈泉水，略帶礦物鹼味，飲用後令人精神為之一振。",
     "tags": [
       "appearance_blue",
-      "origin_fungi"
+      "texture_liquid"
     ],
-    "is_fantasy": false
+    "is_rare": false
   },
   {
-    "id": "ingredient_d2e1c7e1f2d74c0b8bd2644926d835cd",
-    "name": "螢光薄荷芽",
-    "description": "小小的薄荷芽發出幽幽綠光，清新的薄荷香氣讓人精神振奮。",
-    "tags": [
-      "appearance_glowing",
-      "flavor_minty"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_7d82ee3ca89646149ef8a7de09caed9f",
-    "name": "琥珀血液糖",
-    "description": "濃稠如血的琥珀糖液凝固成金黃色塊狀，甜味濃郁且帶有淡淡的金屬光澤。",
+    "id": "ingredient_18a404f63c244afa8b9a7b4add0534dc",
+    "name": "琥珀蜜露",
+    "description": "將成熟的琥珀樹脂與野生蜂蜜慢火熬製，形成金黃黏稠的蜜露，甜味濃郁且帶有淡淡的樹脂香。",
     "tags": [
       "appearance_golden",
       "flavor_sweet"
     ],
-    "is_fantasy": false
+    "is_rare": false
   },
   {
-    "id": "ingredient_1f623623804c41c5974c53efac7d2444",
-    "name": "風暴鹹鱗片",
-    "description": "來自風暴海域的鱗片，呈綠色且鹹味十足，烤至酥脆後口感如風切。",
+    "id": "ingredient_b3b8732f55e346d8951da862d9ae79c8",
+    "name": "岩鹽蝦",
+    "description": "棲息於鹽岩洞穴的淡粉色小蝦，外殼覆蓋細小鹽晶，肉質彈牙，鹹鮮兼具微微的礦物甘味。",
     "tags": [
-      "appearance_green",
-      "origin_seafood"
+      "origin_seafood",
+      "flavor_umami"
     ],
-    "is_fantasy": false
+    "is_rare": false
   },
   {
-    "id": "ingredient_2c2501246f1d4cefa9d5a2a856b757d3",
-    "name": "星塵酥脆麥",
-    "description": "混入星塵的麥芽經低溫烘焙，酥脆可口，帶有淡淡的宇宙甘甜。",
-    "tags": [
-      "texture_crispy",
-      "origin_grain"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_c70de5e53bac4d91a3d1733be391e55e",
-    "name": "幻影液態蜜",
-    "description": "透明的液態蜜汁散發微光，入口即引發幻覺般的彩色光影。",
-    "tags": [
-      "texture_liquid",
-      "effect_hallucinogenic"
-    ],
-    "is_fantasy": false
-  },
-  {
-    "id": "ingredient_c5e7958fa5164d28bc6e52a2d7f45287",
-    "name": "冰霜苦葉",
-    "description": "雪白的葉片覆蓋薄霜，苦味濃烈，常被用作藥材。",
+    "id": "ingredient_d05c428a289e40789267a1ac35d7d11f",
+    "name": "鏡影結晶",
+    "description": "由古代鏡湖底部的結晶體裂成的白色碎片，能在研磨後釋放出淡淡金屬味，且食用者會短暫回憶起過去的畫面。",
     "tags": [
       "appearance_white",
-      "flavor_bitter"
+      "effect_memory_altering"
     ],
-    "is_fantasy": false
+    "is_rare": false
   },
   {
-    "id": "ingredient_9be469aef9d246ca9b1f9420bba5c935",
-    "name": "雷鳴炸彈果",
-    "description": "外表如小型雷球的果實，內含爆炸性辣味，一咬即彈出火熱刺激。",
+    "id": "ingredient_31c2794aa09f43b5ae5f240fbd8e7f44",
+    "name": "星痕熔岩油",
+    "description": "從隕石撞擊後的熔岩池中採集的黏稠油脂，油色如星塵流動，帶有微弱的辛辣與暖熱感。",
     "tags": [
-      "effect_explosive",
-      "flavor_spicy"
+      "appearance_glowing",
+      "texture_liquid"
     ],
-    "is_fantasy": false
+    "is_rare": false
   },
   {
-    "id": "ingredient_d64044c0259a41ccbec810636087d950",
-    "name": "時間回溯鹽",
-    "description": "半透明的細鹽粒帶有時間流動的微光，撒入料理可稍微回溯食材的熟成時間。",
+    "id": "ingredient_385518f993eb4ae0b78ff162ddae27e6",
+    "name": "幽靈鹽礦",
+    "description": "漂浮在暗潮洞穴中的半透明鹽晶，入口即化後會讓人感到輕度嗜睡，適合作為安神前菜。",
     "tags": [
-      "effect_time_manipulation",
+      "appearance_translucent",
+      "effect_sleep_inducing"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_d50d63f7819c4915b41afee931bcbf8a",
+    "name": "裂隙鐵砂",
+    "description": "來自裂隙山脈的紅鐵砂顆粒，觸感粗糙，受熱時會發出輕微噼啪，若未控制好可能引發小規模爆裂。",
+    "tags": [
+      "appearance_red",
+      "effect_explosive"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_40b428273c644dcdb98a826b64a5735b",
+    "name": "永恆冰霜結晶",
+    "description": "極北凍原深層僅存的藍白色晶體，表面永凍不化，吞下後可緩慢流逝個人體感時間，短暫提升反應速度。",
+    "tags": [
+      "appearance_blue",
+      "effect_time_manipulation"
+    ],
+    "is_rare": true
+  },
+  {
+    "id": "ingredient_5d3457f27e0d4695af6babb6a620cd98",
+    "name": "雲霧鹽麴",
+    "description": "由高山雲霧中自然結晶的鹽粒與發酵的糙米麴混合而成，呈淡灰白色，入口帶有微鹹的麴香與淡淡的甘草味，質地柔軟卻略帶彈性，可作為湯底提味。",
+    "tags": [
+      "origin_grain",
+      "flavor_umami"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_eb28514fd8b642349d33daa6c8b23452",
+    "name": "暮光柚子皮糖",
+    "description": "將柚子皮在暮色時分曬乾後浸泡於甘甜的蜂蜜中，糖衣呈橘黃半透明，入口先是清新的酸香，隨即化為柔和的甜味，適合製作甜點裝飾。",
+    "tags": [
+      "origin_fruit",
+      "flavor_sweet"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_7f85254cf3944bf8b9bf07f679381d25",
+    "name": "鹽漬海帶絲",
+    "description": "深海海帶在潮汐滿潮時捕撈，切成細絲後以海鹽醃製，呈深綠帶有微光，口感彈牙且帶有海水的鹹味，常被用作涼拌或壽司卷的增味料。",
+    "tags": [
+      "origin_seafood",
+      "flavor_salty"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_4cbdff352f1143389f1eac263b148a07",
+    "name": "檸檬葉茶",
+    "description": "採自山谷中野生的檸檬樹嫩葉，曬乾後以熱水沖泡，茶湯清澈淡黃，帶有檸檬的酸爽與葉片的草本清香，適合作為提神飲品。",
+    "tags": [
+      "origin_vegetable",
+      "texture_liquid"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_93be8b638ba34a9cba5db717460ad7c5",
+    "name": "奶油蘑菇酥",
+    "description": "選用深林中的白菌菇，切塊後裹上奶油與少量麵粉，烘烤至表面金黃酥脆，內裡保留菇的鮮嫩，帶有濃郁的鮮味與奶香。",
+    "tags": [
+      "origin_fungi",
+      "texture_crispy"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_10b21abbe8e44389a98bbfc2226e1ba5",
+    "name": "回聲岩心碎片",
+    "description": "在回聲洞窟的岩壁深處採集的黑曜石碎屑，能吸收周圍的聲波並在食用時釋放出斷斷續續的低語，產生輕微的幻覺效果。",
+    "tags": [
+      "origin_fantasy",
+      "effect_hallucinogenic"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_ee38b38bb77c47e29c1405135a6abc13",
+    "name": "流鏡水滴",
+    "description": "從鏡面湖的表層滴落的透明水珠，裡面映射出過去的瞬間，飲用後可短暫感受到時間流逝的扭曲感。",
+    "tags": [
+      "origin_fantasy",
+      "effect_time_manipulation"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_83a649f673e440e08d7278844d6c7be7",
+    "name": "噬心藤蔓絲",
+    "description": "生長於忘卻林的紫色藤蔓，纖細的絲狀組織能吸取觸碰者的情緒記憶，烹入料理後會讓食用者的過往回憶模糊或被重寫。",
+    "tags": [
+      "origin_fantasy",
+      "effect_memory_altering"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_a184865e7e374c308a564dfdb2d65c96",
+    "name": "銀霧螢光鹽",
+    "description": "在夜霧中結晶的鹽粒，外觀銀白且自帶微弱光澤，加入料理能提升食用者的精神集中度，使人感到清醒且略帶活力提升。",
+    "tags": [
+      "appearance_glowing",
+      "effect_energy_boost"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_09b8fbfe3900482ea66a3369402db286",
+    "name": "星痕潮汐珍珠",
+    "description": "每十年於月潮交匯的海灣形成的藍白相間珍珠，內部蘊含海潮與星光的精華，少量服用即可緩解傷痛並促進細胞再生。",
+    "tags": [
+      "origin_fantasy",
+      "effect_healing"
+    ],
+    "is_rare": true
+  },
+  {
+    "id": "ingredient_2c147b40e9e945e789b6d6b426074d7c",
+    "name": "炭烤岩鹽蟹",
+    "description": "取自火山口附近的岩鹽蟹，蟹殼被炭火烤得微焦，鹽晶覆蓋其表面，肉質在高熱下保持彈牙，入口帶有淡淡的礦物鹹味與炭香。",
+    "tags": [
+      "origin_seafood",
+      "texture_crispy"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_a1641be85b3e4ee59d5da047359e41d1",
+    "name": "晨露蘆薈葉",
+    "description": "清晨的蘆薈葉沾滿透明的露珠，葉肉柔軟多汁，露珠在光線下呈半透明光澤，略帶草本甘甜，適合製作清爽的飲品或涼拌。",
+    "tags": [
+      "origin_vegetable",
       "appearance_translucent"
     ],
-    "is_fantasy": false
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_9d9d260a84794459869874cebc55869e",
+    "name": "幻鏡鴨血凝膠",
+    "description": "將鴨血與稀有的鏡面草精華混合冷凝，凝固成光滑的淡紅凝膠，切開後會映出周遭景象，食用後會引發短暫的幻覺景象。",
+    "tags": [
+      "origin_poultry",
+      "effect_hallucinogenic"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_c645c24107cf45a1a80b40fcbe6504e8",
+    "name": "銀絲麥芽粉",
+    "description": "以月光螢蛾的銀色絲線編織入麥芽中，烘乾後研磨成細粉，粉末帶有金屬光澤，甜味中夾雜微微的金屬清香，適合烘焙或調味。",
+    "tags": [
+      "origin_grain",
+      "appearance_golden"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_dc75f162d9224805bbeff5f8d2eb6bad",
+    "name": "血色山椒籽",
+    "description": "稀有的血色山椒成熟於赤紅山谷，果實呈深紅色，乾燥後的種子辣味濃烈且帶有微微的甜味，能瞬間提升食用者的精神與活力。",
+    "tags": [
+      "flavor_spicy",
+      "effect_energy_boost"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_f80fe71ecd974a7bace360313c80e7bb",
+    "name": "時間凍結藍莓",
+    "description": "在時間裂縫邊緣生長的藍莓，表皮藍光閃爍，果肉內部彷彿被凍結於瞬間，食用後會讓感官的時間流速暫緩，給予短暫的時間操控感受。",
+    "tags": [
+      "appearance_blue",
+      "effect_time_manipulation"
+    ],
+    "is_rare": true
+  },
+  {
+    "id": "ingredient_c9a307d3bb114a2b97512f1b99c79d99",
+    "name": "腐蝕岩鹽礦鹽",
+    "description": "從腐蝕岩脈中結晶的鹽粒呈黑曜石色，觸感微粒粗糙，鹽味極鹹且含有輕微的腐蝕性，若過量食用會產生劇毒效果。",
+    "tags": [
+      "origin_fantasy",
+      "effect_poisonous"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_49b84331e3854639b887ee8a22767407",
+    "name": "柔光奶油酪",
+    "description": "以深山牧場的鮮奶製成的奶油酪，內部含有微弱的螢光微粒，切開時會散發柔和的光芒，口感綿滑帶有淡淡的奶香，適合作為甜點基底。",
+    "tags": [
+      "origin_dairy",
+      "appearance_glowing"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_06804871ca7745b387fe728fb50421fd",
+    "name": "風語蘑菇芽",
+    "description": "生長於高山風口的蘑菇幼芽，外形細長且表面覆蓋細小的紋路，觸碰時會發出低語般的風聲，食用後能提升體內的活力與警覺。",
+    "tags": [
+      "origin_fungi",
+      "effect_energy_boost"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_a6e8ac502b084ddea2376812af3e24b1",
+    "name": "星塵蜂巢糖",
+    "description": "由山谷中罕見的星塵蜂採集的蜜糖混入細砂糖製成，顆粒帶有金屬光澤，甜味醇厚且帶有微微的星光餘韻，可用於製作高級糖果或點心。",
+    "tags": [
+      "origin_fantasy",
+      "flavor_sweet"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_55f01aec6b4542f2b715f745d899fa43",
+    "name": "碧蓮藥根",
+    "description": "取自沼澤中碧色蓮花的根莖，外形如節狀竹筍，切片後略帶脆感，烹煮後釋放淡淡的鮮甜與微鹹，常用於清湯增添口感。",
+    "tags": [
+      "origin_vegetable",
+      "texture_crispy"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_4093fb47178749999f0c232901fb43c9",
+    "name": "雲莓",
+    "description": "生長在高海拔雲霧林的野生莓果，呈深藍紫色，果肉細膩多汁，入口即帶有微酸的清爽感，是製作果醬與甜點的佳選。",
+    "tags": [
+      "origin_fruit",
+      "flavor_sour"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_9cfe2f42d15c4939a2bcc3e2c973f664",
+    "name": "靈蘚茶葉",
+    "description": "取自山谷岩壁上稀有的可食用苔蘚，葉片呈淡綠色，乾燥後沖泡出帶有輕微發酵香氣的茶湯，常被用作提神與助消化。",
+    "tags": [
+      "origin_fungi",
+      "flavor_fermented"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_00afb84c424a4002b16fb9d5dd8837ad",
+    "name": "煙熏松子",
+    "description": "松樹的成熟種子經低溫木炭緩燻，表面呈淡棕色，帶有濃郁的煙燻味，口感酥脆，適合撒在沙拉或烤肉上提升層次。",
+    "tags": [
+      "origin_vegetable",
+      "flavor_smoky"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_9fc9a5fadbf04ca29ffb5ef2567d8f75",
+    "name": "薑黃根",
+    "description": "黃耆科植物的地下莖部，切片後呈金黃，略帶苦澀且富含土壤芳香，常用於咖哩與染色料理。",
+    "tags": [
+      "origin_vegetable",
+      "flavor_bitter"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_869367f3cb1e49f09bddaf831e206aec",
+    "name": "影光苔",
+    "description": "生長於陰暗洞窟的苔蘚，夜間會散發微弱藍綠光芒，食用後能引發短暫的幻視，使人感受到飄渺的光影變化。",
+    "tags": [
+      "appearance_glowing",
+      "effect_hallucinogenic"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_b9d2d995466f49b98e258e909dfa8ba8",
+    "name": "星砂蘑",
+    "description": "這種蘑菇的菌蓋覆蓋著細小的金屬砂粒，口感柔軟且帶有輕微的金屬回甘，食用後可提升體內的活力與警覺性。",
+    "tags": [
+      "origin_fungi",
+      "effect_energy_boost"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_fd44cf90acd74baab0fa8d72f2357240",
+    "name": "銀鳞蕨",
+    "description": "葉片如同細小銀鱗，半透明且帶有清涼的水潤感，切碎後可作為涼拌或湯品的點綴，帶來柔和的口感。",
+    "tags": [
+      "origin_vegetable",
+      "appearance_translucent"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_ab9ce41c78cf42fda6cea3147aa0daff",
+    "name": "時流果核",
+    "description": "取自罕見的時間之果的堅硬核殼，外觀呈深灰色，研磨成粉加入料理可略微延緩食物的熟成速度，使味道更持久。",
+    "tags": [
+      "origin_fantasy",
+      "effect_time_manipulation"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_8eb2f978f2704beaab8409d3d0cade50",
+    "name": "炎血漿",
+    "description": "來自炙熱火焰樹的紅色樹液，黏稠如血，沾上食材後能在加熱時自行凝固並釋放溫和的再生能量，少量即可在受傷時加速傷口癒合。",
+    "tags": [
+      "origin_fantasy",
+      "effect_regeneration"
+    ],
+    "is_rare": true
+  },
+  {
+    "id": "ingredient_eb8b1c189ba24216b3e35f0b3819a637",
+    "name": "金龜螺血露",
+    "description": "取自深海金龜螺的血液，凝成淡藍色的半透明液體。入口即化後會在血管裡散發溫暖的甜潤感，短時間內能加速傷口癒合。",
+    "tags": [
+      "origin_seafood",
+      "effect_healing"
+    ],
+    "is_rare": true
+  },
+  {
+    "id": "ingredient_5ef24073357d432cb24b25cb8cc16da0",
+    "name": "炭烤鹿腎",
+    "description": "新鮮鹿腎切片後以炭火烤炙，外層形成酥脆的焦痂，內裡保留肉質的彈牙與微鹹風味，適合入鍋或作為佐菜。",
+    "tags": [
+      "origin_meat",
+      "texture_crispy"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_50668a6b5d914fee824ef9fe38b9908a",
+    "name": "琥珀海星粉",
+    "description": "從古老的琥珀色海星殼中研磨而成的細粉，呈金黃砂狀。加入湯頭可讓液體帶有淡淡的礦物甘甜，並在口中留下微微的砂礫感。",
+    "tags": [
+      "origin_fantasy",
+      "texture_powdery"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_4321fc78feb44ae58b967ebc1ba273ea",
+    "name": "琉璃蟹甲碎",
+    "description": "透明如水晶的蟹殼碎片，經過特殊的鹽醃與乾燥工藝，光線穿透時會映出彩虹光澤，入口即化帶有鹹鮮的海味。",
+    "tags": [
+      "origin_seafood",
+      "appearance_translucent"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_092266d9394c4481b42b9fda7d59c23d",
+    "name": "潮汐鯊鰭油",
+    "description": "從深海巨鯊的鰭部萃取的濃稠油脂，呈深藍色液態，具濃郁的海藻香氣，烹調時能讓料理表層形成光亮的油膜。",
+    "tags": [
+      "origin_seafood",
+      "texture_liquid"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_9c584290772b4bd880e23787f60ab692",
+    "name": "蒼藍鴨肝醬",
+    "description": "使用被藍色蘑菇滲透的鴨肝製成的醬料，色澤深藍，味道濃郁且帶有獨特的鮮味，抹在烤麵包上即成高級開胃小品。",
+    "tags": [
+      "origin_poultry",
+      "flavor_umami"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_345ea5ee4b684fcd94bd45153ab30cfa",
+    "name": "靈光蝸牛黏液",
+    "description": "稀有靈光蝸牛分泌的黏液呈螢光綠，觸感如膠狀，加入甜點可賦予微微的清涼感，且在暗處會自行發光。",
+    "tags": [
+      "origin_fantasy",
+      "appearance_glowing"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_44c3d95c40854e398f58fd8d5f3f5fc3",
+    "name": "熾火蜥蜴肉條",
+    "description": "烤製自火山地帶的熱帶蜥蜴肉條，肉質緊實且帶有自然的辛辣，入口時會有輕微的灼熱感，適合作為刺激味蕾的配菜。",
+    "tags": [
+      "origin_meat",
+      "flavor_spicy"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_bd827913a3b6408c824bf2867e6e4c64",
+    "name": "潮汐蟹膠囊",
+    "description": "將新鮮蟹肉與海藻膠凝固形成的可食用膠囊，外層透明，內含鹹甜的蟹肉精華，咬開即釋放出濃郁的海味。",
+    "tags": [
+      "origin_seafood",
+      "texture_gelatinous"
+    ],
+    "is_rare": false
+  },
+  {
+    "id": "ingredient_8ac3bf887b0143c795a2b51e911e6c9c",
+    "name": "月影鯨骨碎片",
+    "description": "從傳說中沐浴月光的巨鯨骨骼中斷裂的碎片，表面帶有淡淡的銀色光澤，研磨少量加入湯中可讓時間感覺稍稍放慢。",
+    "tags": [
+      "origin_fantasy",
+      "effect_time_manipulation"
+    ],
+    "is_rare": false
   }
 ]

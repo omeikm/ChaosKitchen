@@ -19,7 +19,7 @@ class TestGameSchema(unittest.TestCase):
             name="Glowing Cinderfish",
             description="A glowing fish.",
             tags=["origin_seafood"],
-            is_fantasy=False,
+            is_rare=False,
         )
 
         self.offer = IngredientOffer(

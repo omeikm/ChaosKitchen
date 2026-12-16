@@ -24,7 +24,7 @@ class DishGenerator:
                 "name": ingredient.name,
                 "description": ingredient.description,
                 "tags": ingredient.tags,
-                "is_fantasy": ingredient.is_fantasy,
+                "is_rare": ingredient.is_rare,
             }
             for ingredient in ingredients
         ]

@@ -16,16 +16,18 @@ DATA_PATH = (
 )
 
 BATCH_SIZE = 10
+RARE_RATE = 0.1
+
 BATCH_SLEEP = 5
 RETRY_SLEEP = 15
 MAX_RETRIES = 3
 
 BATCH_THEMES = [
-    "基礎食材與日常食材，但帶有奇幻世界特色",
-    "奇幻植物、花草、果實與菌類",
-    "奇幻動物、肉類、魚類與海鮮",
+    "基礎食材與日常食材，以及它們在奇幻世界中的特殊變體",
+    "植物、花草、果實、種子與菌類",
+    "動物、器官、分泌物、肉類與海鮮",
     "礦物、結晶、液體與特殊天然材料",
-    "具有特殊性質、奇異效果或難以分類的混沌食材",
+    "超自然現象、抽象概念與難以分類的混沌食材",
 ]
 
 
@@ -48,7 +50,7 @@ def save_ingredients(ingredients: list[Ingredient]):
             "name": item.name,
             "description": item.description,
             "tags": item.tags,
-            "is_fantasy": item.is_fantasy,
+            "is_rare": item.is_rare,
         }
         for item in ingredients
     ]
@@ -61,9 +63,31 @@ def save_ingredients(ingredients: list[Ingredient]):
     temp_path.replace(DATA_PATH)
 
 
+def calculate_rare_quota(
+    batch_count: int,
+    previous_count: int,
+) -> int:
+    """
+    根據累積生成數量計算稀有材料名額。
+
+    每 10 個材料分配 1 個稀有名額。
+    使用整數除法，避免浮點數與四捨五入誤差。
+    """
+    previous_quota = (
+        previous_count * 1 // 10
+    )
+
+    current_quota = (
+        (previous_count + batch_count) * 1 // 10
+    )
+
+    return current_quota - previous_quota
+
+
 async def generate_batch(
     generator: IngredientGenerator,
     count: int,
+    rare_count: int,
     existing: list[Ingredient],
     theme: str,
 ) -> list[Ingredient]:
@@ -72,13 +96,22 @@ async def generate_batch(
         try:
             print(f"\nGenerating {count} ingredients...")
             print(f"Theme: {theme}")
+            print(f"Rare quota: {rare_count}/{count}")
 
             batch = await generator.generate(
                 count=count,
                 existing_ingredients=existing,
+                theme=theme,
+                rare_count=rare_count,
+            )
+
+            actual_rare = sum(
+                1 for item in batch if item.is_rare
             )
 
             print(f"Generated: {len(batch)}")
+            print(f"Rare: {actual_rare}/{len(batch)}")
+
             return batch
 
         except Exception as e:
@@ -90,6 +123,7 @@ async def generate_batch(
                 raise
 
             wait_time = RETRY_SLEEP * attempt
+
             print(f"Waiting {wait_time}s before retry...")
             await asyncio.sleep(wait_time)
 
@@ -109,17 +143,26 @@ async def generate_ingredients(
         for i in range(0, count, BATCH_SIZE)
     ]
 
+    previous_count = 0
+
     for index, batch_count in enumerate(batches):
         theme = BATCH_THEMES[index % len(BATCH_THEMES)]
+
+        rare_count = calculate_rare_quota(
+            batch_count=batch_count,
+            previous_count=previous_count,
+        )
 
         batch = await generate_batch(
             generator=generator,
             count=batch_count,
+            rare_count=rare_count,
             existing=existing + generated,
             theme=theme,
         )
 
         generated.extend(batch)
+        previous_count += batch_count
 
         print(
             f"\nProgress: {len(generated)}/{count}"
@@ -133,7 +176,21 @@ async def generate_ingredients(
 
 
 def show_ingredients(ingredients: list[Ingredient]):
-    print(f"\nTotal ingredients: {len(ingredients)}")
+    total = len(ingredients)
+
+    rare_count = sum(
+        1 for item in ingredients if item.is_rare
+    )
+
+    print(f"\nTotal ingredients: {total}")
+
+    if total > 0:
+        print(
+            f"Rare ingredients: {rare_count}/{total} "
+            f"({rare_count / total:.1%})"
+        )
+    else:
+        print("Rare ingredients: 0")
 
     tag_counts = Counter(
         tag
@@ -142,14 +199,18 @@ def show_ingredients(ingredients: list[Ingredient]):
     )
 
     print("\n=== Tag Distribution ===")
+
     for tag, count in tag_counts.most_common():
         print(f"{tag}: {count}")
 
     print("\n=== Ingredients ===")
+
     for item in ingredients:
+        rarity = "Rare" if item.is_rare else "Common"
+
         print(
             f"{item.id} | {item.name} | "
-            f"{item.tags} | Fantasy={item.is_fantasy}"
+            f"{item.tags} | {rarity}"
         )
 
 
@@ -188,6 +249,7 @@ async def main():
 
     print(f"Existing ingredients: {len(existing)}")
     print(f"Target generation: {args.count}")
+    print(f"Target rare rate: {RARE_RATE:.0%}")
 
     new_ingredients = await generate_ingredients(
         count=args.count,
@@ -196,6 +258,7 @@ async def main():
 
     # 只有全部生成成功才寫入資料庫
     final_ingredients = existing + new_ingredients
+
     save_ingredients(final_ingredients)
 
     print("\nDatabase updated successfully.")

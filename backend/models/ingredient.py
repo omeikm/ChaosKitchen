@@ -13,4 +13,4 @@ class Ingredient:
     name: str
     description: str
     tags: list[str]
-    is_fantasy: bool = False
+    is_rare: bool = False
