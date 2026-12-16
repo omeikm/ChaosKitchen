@@ -164,11 +164,11 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
         self.assertIsNotNone(session.dish)
         self.assertIsNotNone(session.evaluation)
 
-        # All 15 offers should have been consumed:
-        # 10 for Draft + 5 for Exchange
+        # Three Draft offers were consumed; Exchange uses the database
+        # directly and produces five candidates.
         self.assertEqual(
             self.service.providers[self.session.id].provide.await_count,
-            8,
+            3,
         )
 
 

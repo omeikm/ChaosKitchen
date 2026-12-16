@@ -2,58 +2,66 @@
 import random
 
 from models.ingredient import Ingredient
-from services.ingredient_generator import IngredientGenerator
+from services.ingredient_database import IngredientDatabase
 
 
 class IngredientPool:
-    POOL_SIZE = 20
-    RETAIN_SIZE = 10
-    NEW_SIZE = 10
+    MAX_CAPACITY = 20
+    INITIAL_SIZE = 5
+    POOL_SIZE = MAX_CAPACITY
 
-    def __init__(
-        self,
-        generator: IngredientGenerator | None = None,
-    ):
-        self.generator = generator or IngredientGenerator()
+    def __init__(self, database: IngredientDatabase):
+        self.database = database
         self.ingredients: list[Ingredient] = []
 
-    async def initialize(self) -> list[Ingredient]:
-        """Generate the initial pool."""
-        self.ingredients = await self.generator.generate(
-            count=self.POOL_SIZE
-        )
-        return self.ingredients.copy()
+    def initialize(self) -> list[Ingredient]:
+        if self.ingredients:
+            return self.ingredients.copy()
 
-    async def refresh(self) -> list[Ingredient]:
-        """
-        Retain half of the current pool and generate
-        new ingredients for the other half.
-        """
-        if not self.ingredients:
-            raise RuntimeError(
-                "IngredientPool has not been initialized"
-            )
+        selected = self.database.get_random(self.INITIAL_SIZE)
+        self.ingredients = selected
+        return selected.copy()
 
-        retained = random.sample(
-            self.ingredients,
-            self.RETAIN_SIZE,
-        )
+    def initialize_from_ids(self, ingredient_ids: list[str]) -> None:
+        ingredients: list[Ingredient] = []
+        seen: set[str] = set()
+        for ingredient_id in ingredient_ids:
+            if ingredient_id in seen:
+                continue
+            ingredient = self.database.get_by_id(ingredient_id)
+            if ingredient is not None:
+                ingredients.append(ingredient)
+                seen.add(ingredient_id)
+        if len(ingredients) > self.MAX_CAPACITY:
+            raise RuntimeError("Saved Pool exceeds maximum capacity")
+        self.ingredients = ingredients
 
-        new_ingredients = await self.generator.generate(
-            count=self.NEW_SIZE,
-            existing_ingredients=self.ingredients,
-        )
+    def add(self, ingredient: Ingredient) -> None:
+        if len(self.ingredients) >= self.MAX_CAPACITY:
+            raise ValueError("Player Pool is already at maximum capacity")
+        if any(item.id == ingredient.id for item in self.ingredients):
+            raise ValueError("Ingredient is already in Player Pool")
+        self.ingredients.append(ingredient)
 
-        self.ingredients = retained + new_ingredients
+    def remove(self, ingredient_id: str) -> None:
+        if not self.contains(ingredient_id):
+            raise ValueError("Cannot remove unknown ingredient")
+        self.ingredients = [
+            ingredient
+            for ingredient in self.ingredients
+            if ingredient.id != ingredient_id
+        ]
 
-        return self.ingredients.copy()
+    def contains(self, ingredient_id: str) -> bool:
+        return any(item.id == ingredient_id for item in self.ingredients)
 
-    def get_random_ingredients(
-        self,
-        count: int,
-    ) -> list[Ingredient]:
-        """Draw random ingredients without replacement."""
+    def get_all(self) -> list[Ingredient]:
+        return list(self.ingredients)
+
+    def get_random(self, count: int = 1) -> list[Ingredient]:
         if count < 0 or count > len(self.ingredients):
             raise ValueError("Invalid ingredient count")
-
         return random.sample(self.ingredients, count)
+
+    def get_random_ingredients(self, count: int) -> list[Ingredient]:
+        return self.get_random(count)
