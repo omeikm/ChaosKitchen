@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "http://localhost:8000";
+const API_BASE_URL = "http://localhost:8001";
 
 async function request(endpoint, options = {}) {
   let response;
@@ -99,4 +99,18 @@ export function evaluateGame(gameId) {
   return request(`/games/${gameId}/evaluate`, {
     method: "POST",
   });
+}
+
+export function getPlayerPool() {
+  return request("/api/pool");
+}
+
+export function removePoolIngredient(ingredientId) {
+  return request(`/api/pool/${encodeURIComponent(ingredientId)}`, {
+    method: "DELETE",
+  });
+}
+
+export function getPedia() {
+  return request("/api/pedia");
 }

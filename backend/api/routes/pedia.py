@@ -19,7 +19,10 @@ def get_pedia():
                     discovered_at=entry.discovered_at.isoformat(),
                 )
             )
-    return PediaResponse(entries=entries)
+    return PediaResponse(
+        entries=entries,
+        total_count=len(game_service.database.get_all()),
+    )
 
 
 @router.get("/{ingredient_id}", response_model=PediaEntryResponse)

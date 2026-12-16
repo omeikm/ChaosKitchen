@@ -14,3 +14,4 @@ class PediaResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     entries: list[PediaEntryResponse]
+    total_count: int

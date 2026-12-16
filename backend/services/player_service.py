@@ -37,14 +37,6 @@ class PlayerService:
                 self.pedia.discover(ingredient.id)
             self.profile.pedia = self.pedia.get_all_discovered()
             self._save_profile()
-        else:
-            changed = False
-            for ingredient in self.pool.get_all():
-                if not self.pedia.is_discovered(ingredient.id):
-                    self.pedia.discover(ingredient.id)
-                    changed = True
-            if changed:
-                self._save_profile()
 
     def _load_profile(self) -> PlayerProfile:
         if not self.file_path.exists():
