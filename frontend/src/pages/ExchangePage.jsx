@@ -128,7 +128,7 @@ function ExchangePage({
           </button>
           <button
             type="button"
-            className="skip-button"
+            className="skip-button danger-button"
             disabled={loading}
             onClick={onSkip}
           >

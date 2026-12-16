@@ -8,6 +8,12 @@
   isolation: isolate;
 }
 
+:root {
+  --panel-bg: rgba(25, 17, 38, 0.88);
+  --panel-bg-light: rgba(36, 24, 50, 0.86);
+  --panel-shadow: 0 18px 38px rgba(9, 7, 15, 0.34);
+}
+
 .workshop-background {
   position: fixed;
   inset: 0;
@@ -110,9 +116,12 @@
 .game-header {
   display: flex;
   justify-content: center;
-  padding: 20px 0 40px;
-  border-bottom: 1px solid var(--border);
+  padding: 18px 24px 32px;
+  border: 1px solid transparent;
+  border-bottom-color: rgba(214, 168, 95, 0.28);
   margin-bottom: 40px;
+  background:
+    linear-gradient(90deg, transparent, rgba(113, 54, 165, 0.08), transparent);
 }
 
 .brand {
@@ -122,9 +131,9 @@
 .brand h1 {
   color: var(--gold);
   font-size: 36px;
-  letter-spacing: 5px;
+  letter-spacing: 4px;
   margin: 8px 0;
-  text-shadow: 0 0 20px rgba(193, 138, 255, 0.4);
+  text-shadow: 0 0 16px rgba(193, 138, 255, 0.32);
 }
 
 .brand-icon {
@@ -135,16 +144,16 @@
 .brand-subtitle {
   display: block;
   font-size: 10px;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
   color: var(--text-muted);
 }
 
 .section-label {
   color: var(--purple-light);
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 12px;
+  letter-spacing: 1.6px;
   font-weight: 700;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 p,
@@ -163,10 +172,13 @@ p,
   width: min(560px, 100%);
   margin: 50px auto;
   padding: 40px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(193, 138, 255, 0.09), transparent 42%),
+    var(--panel-bg);
+  border: 1px solid rgba(193, 138, 255, 0.34);
   border-radius: 16px;
-  box-shadow: 0 0 50px rgba(113, 54, 165, 0.12);
+  box-shadow: var(--panel-shadow), inset 0 1px rgba(233, 225, 242, 0.025);
+  animation: panel-enter 0.35s ease-out both;
 }
 
 .setup-panel h2 {
@@ -216,24 +228,72 @@ p,
 .primary-button,
 .take-button,
 .skip-button {
-  padding: 14px 24px;
-  border-radius: 8px;
+  min-height: 48px;
+  padding: 13px 24px;
+  border-radius: 6px;
   font-weight: 700;
-  letter-spacing: 1px;
-  transition: 0.2s;
+  letter-spacing: 0.5px;
+  transition:
+    0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .primary-button {
   margin-top: 20px;
   color: white;
   background: linear-gradient(135deg, #7136A5, #49216E);
-  border: 1px solid var(--purple-light);
+  border: 1px solid rgba(193, 138, 255, 0.88);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 8px 20px rgba(73, 33, 110, 0.24);
 }
 
 .primary-button:hover,
-.take-button:hover {
+.take-button:hover,
+.primary-button:focus-visible,
+.take-button:focus-visible {
   box-shadow: 0 0 22px rgba(193, 138, 255, 0.35);
   transform: translateY(-2px);
+}
+
+.primary-button:active,
+.take-button:active,
+.skip-button:active {
+  transform: translateY(0);
+  filter: brightness(0.92);
+}
+
+.primary-button:disabled,
+.take-button:disabled,
+.skip-button:disabled {
+  opacity: 0.42;
+  filter: saturate(0.55);
+  box-shadow: none;
+  transform: none;
+}
+
+.skip-button {
+  color: var(--text);
+  background: rgba(25, 17, 38, 0.72);
+  border: 1px solid rgba(193, 138, 255, 0.38);
+}
+
+.skip-button:hover {
+  border-color: var(--purple-light);
+  color: var(--text);
+  background: rgba(36, 24, 50, 0.9);
+}
+
+.danger-button {
+  color: #f3bac6;
+  background: rgba(98, 38, 52, 0.38);
+  border-color: rgba(227, 107, 131, 0.72);
+}
+
+.danger-button:hover {
+  color: #fff;
+  background: rgba(141, 54, 74, 0.48);
+  border-color: var(--danger);
+  box-shadow: 0 0 18px rgba(227, 107, 131, 0.16);
 }
 
 .game-layout {
@@ -250,9 +310,13 @@ p,
 
 .side-panel {
   padding: 22px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background:
+    linear-gradient(145deg, rgba(193, 138, 255, 0.035), transparent 42%),
+    var(--panel-bg);
+  border: 1px solid rgba(193, 138, 255, 0.24);
   border-radius: 12px;
+  box-shadow: var(--panel-shadow), inset 0 1px rgba(233, 225, 242, 0.025);
+  animation: panel-enter 0.35s ease-out both;
 }
 
 .customer-request {
@@ -316,6 +380,10 @@ p,
 
 .draft-progress {
   margin-bottom: 35px;
+  padding: 14px 16px 16px;
+  background: rgba(25, 17, 38, 0.72);
+  border: 1px solid rgba(73, 52, 93, 0.78);
+  border-radius: 10px;
 }
 
 .progress-stat {
@@ -348,15 +416,17 @@ p,
 }
 
 .progress-track {
-  height: 6px;
-  background: var(--surface-light);
+  height: 8px;
+  background: rgba(9, 7, 15, 0.82);
+  border: 1px solid rgba(73, 52, 93, 0.9);
   border-radius: 10px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #7136A5, #C18AFF);
+  background: linear-gradient(90deg, #7136A5, #C18AFF 72%, #D6A85F);
+  box-shadow: 0 0 12px rgba(193, 138, 255, 0.42);
   transition: width 0.3s;
 }
 
@@ -370,13 +440,15 @@ p,
   justify-content: center;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(113, 54, 165, 0.2), transparent 65%),
-    var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+    radial-gradient(ellipse at 50% 40%, rgba(113, 54, 165, 0.22), transparent 65%),
+    var(--panel-bg);
+  border: 1px solid rgba(193, 138, 255, 0.38);
+  border-radius: 14px;
   box-shadow:
-    0 0 30px rgba(113, 54, 165, 0.12),
-    inset 0 0 30px rgba(113, 54, 165, 0.06);
+    var(--panel-shadow),
+    inset 0 0 30px rgba(113, 54, 165, 0.06),
+    inset 0 1px rgba(233, 225, 242, 0.035);
+  animation: panel-enter 0.35s ease-out both;
 }
 
 .card-decoration {
@@ -530,9 +602,13 @@ p,
 .exchange-section {
   margin-bottom: 24px;
   padding: 20px;
-  background: rgba(25, 17, 38, 0.72);
-  border: 1px solid var(--border);
+  background:
+    linear-gradient(145deg, rgba(193, 138, 255, 0.035), transparent 45%),
+    rgba(25, 17, 38, 0.82);
+  border: 1px solid rgba(193, 138, 255, 0.22);
   border-radius: 12px;
+  box-shadow: var(--panel-shadow);
+  animation: panel-enter 0.35s ease-out both;
 }
 
 .exchange-section-heading {
@@ -582,15 +658,25 @@ p,
 
 .exchange-card,
 .exchange-selected-card {
+  position: relative;
   text-align: left;
   color: var(--text);
-  background: var(--surface-light);
-  border: 1px solid var(--border);
-  border-radius: 9px;
+  background:
+    linear-gradient(145deg, rgba(193, 138, 255, 0.045), transparent 55%),
+    var(--panel-bg-light);
+  border: 1px solid rgba(193, 138, 255, 0.25);
+  border-radius: 10px;
   transition:
     border-color 0.2s,
     transform 0.2s,
     box-shadow 0.2s;
+}
+
+.exchange-card:hover:not(:disabled),
+.exchange-selected-card:hover:not(:disabled) {
+  border-color: var(--purple-light);
+  box-shadow: 0 8px 22px rgba(113, 54, 165, 0.18);
+  transform: translateY(-2px);
 }
 
 .exchange-card {
@@ -620,9 +706,35 @@ p,
 
 .exchange-card.active,
 .exchange-selected-card.active {
-  border-color: var(--purple-light);
-  box-shadow: 0 0 22px rgba(193, 138, 255, 0.22);
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 1px rgba(214, 168, 95, 0.35),
+    0 0 24px rgba(193, 138, 255, 0.24);
   transform: translateY(-3px);
+}
+
+.exchange-card.active::after,
+.exchange-selected-card.active::after {
+  content: "已選取";
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 7px;
+  color: var(--gold);
+  background: rgba(9, 7, 15, 0.82);
+  border: 1px solid rgba(214, 168, 95, 0.48);
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.exchange-card:disabled,
+.exchange-selected-card:disabled {
+  opacity: 0.42;
+  filter: saturate(0.55);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .exchange-selected {
@@ -658,9 +770,11 @@ p,
 .game-finished {
   margin-bottom: 22px;
   padding: clamp(22px, 4vw, 36px);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--panel-bg);
+  border: 1px solid rgba(193, 138, 255, 0.25);
   border-radius: 14px;
+  box-shadow: var(--panel-shadow), inset 0 1px rgba(233, 225, 242, 0.025);
+  animation: panel-enter 0.35s ease-out both;
 }
 
 .tasting-card {
@@ -910,10 +1024,11 @@ p,
   text-align: center;
   background:
     radial-gradient(ellipse at 50% 70%, rgba(113, 54, 165, 0.3), transparent 55%),
-    var(--surface);
-  border: 1px solid var(--border);
+    var(--panel-bg);
+  border: 1px solid rgba(193, 138, 255, 0.28);
   border-radius: 18px;
-  box-shadow: inset 0 0 45px rgba(113, 54, 165, 0.08);
+  box-shadow: var(--panel-shadow), inset 0 0 45px rgba(113, 54, 165, 0.08);
+  animation: panel-enter 0.35s ease-out both;
 }
 
 .cooking-cauldron p {
@@ -999,12 +1114,14 @@ p,
   text-align: center;
   background:
     radial-gradient(ellipse at 50% 0%, rgba(113, 54, 165, 0.27), transparent 60%),
-    var(--surface);
+    var(--panel-bg);
   border: 1px solid var(--gold);
   border-radius: 18px;
   box-shadow:
+    var(--panel-shadow),
     0 0 36px rgba(113, 54, 165, 0.2),
     inset 0 0 40px rgba(113, 54, 165, 0.05);
+  animation: panel-enter 0.35s ease-out both;
 }
 
 .dish-rune {
@@ -1094,6 +1211,17 @@ p,
   }
 }
 
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 768px) {
   .app {
     padding: 20px;
@@ -1147,29 +1275,23 @@ p,
 @media (prefers-reduced-motion: reduce) {
   .workshop-background::before,
   .workshop-mist,
-  .magic-particle {
+  .magic-particle,
+  .cauldron-flame,
+  .cauldron-bubble,
+  .tasting-rune {
     animation: none;
   }
-}
 
-body {
-  background-color: #09070F;
-  color: #E9E1F2;
-}
-
-button {
-  background-color: #7136A5;
-  color: #E9E1F2;
-  border: none;
-  padding: 10px 20px;
-  cursor: pointer;
-}
-
-button:disabled {
-  background-color: #49345D;
-  cursor: not-allowed;
-}
-
-.error {
-  color: #E36B83;
+  .setup-panel,
+  .side-panel,
+  .cauldron-card,
+  .exchange-section,
+  .tasting-card,
+  .verdict-card,
+  .final-dish-card,
+  .game-finished,
+  .cooking-cauldron,
+  .dish-result {
+    animation: none;
+  }
 }
