@@ -28,13 +28,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(113, 54, 165, 0.2),
-      transparent 55%
-    ),
-    var(--bg);
+  background: #09070f;
 }
 
 button,

@@ -18,6 +18,7 @@ import ExchangePage from "./pages/ExchangePage";
 import CookingPage from "./pages/CookingPage";
 import EvaluationPage from "./pages/EvaluationPage";
 import GameHeader from "./components/GameHeader";
+import SharedBackground from "./components/SharedBackground";
 import "./App.css";
 
 function App() {
@@ -141,6 +142,7 @@ function App() {
 
   return (
     <main className="app">
+      <SharedBackground />
       <GameHeader />
 
       {!game ? (

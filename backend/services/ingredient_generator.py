@@ -129,13 +129,15 @@ class IngredientGenerator:
         self,
         count: int,
         existing_names: set[str],
+        theme: str | None = None,
     ) -> str:
-
         return f"""
 請生成恰好 {count} 項新材料。
 
-避免生成以下既有名稱：
+本批次創作方向：
+{theme or "自由發揮，保持多樣性"}
 
+避免生成以下既有名稱：
 {json.dumps(sorted(existing_names), ensure_ascii=False)}
 
 請讓材料在來源、外觀、風味、口感與效果上彼此多元。
