@@ -45,6 +45,7 @@ class TestGameSchema(unittest.TestCase):
                 name="Chaos Soup",
                 description="A strange soup.",
                 cooking_steps=["Prepare.", "Cook."],
+                image_path="/assets/dishes/chaos-soup.png",
             ),
             evaluation=EvaluationOutput(
                 satisfied=True,
@@ -77,6 +78,10 @@ class TestGameSchema(unittest.TestCase):
         )
 
         self.assertEqual(response.dish.name, "Chaos Soup")
+        self.assertEqual(
+            response.dish.image_path,
+            "/assets/dishes/chaos-soup.png",
+        )
         self.assertEqual(response.evaluation.score, 95)
 
     def test_optional_fields(self):

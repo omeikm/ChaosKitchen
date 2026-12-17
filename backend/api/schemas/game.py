@@ -32,6 +32,7 @@ class DishResponse(BaseModel):
     name: str
     description: str
     cooking_steps: list[str]
+    image_path: str | None = None
 
 
 class EvaluationResponse(BaseModel):

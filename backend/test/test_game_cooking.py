@@ -47,6 +47,9 @@ class TestGameCooking(unittest.IsolatedAsyncioTestCase):
                 ],
             )
         )
+        self.service.dish_image_generator.generate = AsyncMock(
+            return_value="/assets/dishes/test-dish.png"
+        )
 
         request = CustomerRequest(
             description="A strange dish",
@@ -70,9 +73,29 @@ class TestGameCooking(unittest.IsolatedAsyncioTestCase):
 
         self.assertIsNotNone(session.dish)
         self.assertEqual(session.dish.name, "Chaos Soup")
+        self.assertEqual(
+            session.dish.image_path,
+            "/assets/dishes/test-dish.png",
+        )
         self.assertEqual(session.phase, GamePhase.EVALUATION)
 
         self.service.dish_generator.generate.assert_awaited_once()
+        self.service.dish_image_generator.generate.assert_awaited_once_with(
+            dish=session.dish,
+            ingredients=[
+                offer.ingredient
+                for offer in session.selected_ingredients
+            ],
+        )
+
+    async def test_cook_finishes_when_image_is_unavailable(self):
+        self.service.dish_image_generator.generate.return_value = None
+
+        session = await self.service.cook(self.session.id)
+
+        self.assertIsNotNone(session.dish)
+        self.assertIsNone(session.dish.image_path)
+        self.assertEqual(session.phase, GamePhase.EVALUATION)
 
     async def test_cannot_cook_before_cooking_phase(self):
         self.session.phase = GamePhase.DRAFT

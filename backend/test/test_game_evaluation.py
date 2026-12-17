@@ -27,6 +27,9 @@ class TestGameEvaluation(unittest.IsolatedAsyncioTestCase):
 
     async def asyncSetUp(self):
         self.service = GameService()
+        self.service.dish_image_generator.generate = AsyncMock(
+            return_value=None
+        )
 
         self.service.generator.generate = AsyncMock(
             side_effect=[

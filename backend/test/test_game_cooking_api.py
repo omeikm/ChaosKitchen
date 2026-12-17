@@ -24,6 +24,7 @@ class TestGameCookingApi(unittest.TestCase):
                 name="Moonlit Pie",
                 description="A shimmering savory pie.",
                 cooking_steps=["Prepare the filling.", "Bake until glowing."],
+                image_path="/assets/dishes/moonlit-pie.png",
             ),
         )
 
@@ -38,6 +39,10 @@ class TestGameCookingApi(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["phase"], "evaluation")
         self.assertEqual(response.json()["dish"]["name"], "Moonlit Pie")
+        self.assertEqual(
+            response.json()["dish"]["image_path"],
+            "/assets/dishes/moonlit-pie.png",
+        )
         cook.assert_awaited_once_with("game_cooking_api")
 
     def test_invalid_cooking_phase_returns_bad_request(self):

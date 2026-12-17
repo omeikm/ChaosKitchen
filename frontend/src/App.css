@@ -1041,6 +1041,12 @@ p,
   font-size: 26px;
 }
 
+.final-dish-artwork {
+  max-width: 460px;
+  margin: 0 auto 20px;
+  border-color: rgba(214, 168, 95, 0.4);
+}
+
 .final-dish-card > p {
   margin-bottom: 24px;
   color: var(--text);

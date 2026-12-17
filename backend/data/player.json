@@ -1,13 +1,20 @@
 {
-    "player_id":  "single_player",
-    "pool":  [
-                 "ingredient_c645c24107cf45a1a80b40fcbe6504e8",
-                 "ingredient_b9d2d995466f49b98e258e909dfa8ba8",
-                 "ingredient_092266d9394c4481b42b9fda7d59c23d",
-                 "ingredient_f636a1433f5d48dba309c53b52c4a8f8",
-                 "ingredient_0b89d98b8ea24ea68c93c990f5b52d73"
-             ],
-    "pedia":  [
-
-              ]
+  "player_id": "single_player",
+  "pool": [
+    "ingredient_c645c24107cf45a1a80b40fcbe6504e8",
+    "ingredient_b9d2d995466f49b98e258e909dfa8ba8",
+    "ingredient_092266d9394c4481b42b9fda7d59c23d",
+    "ingredient_f636a1433f5d48dba309c53b52c4a8f8",
+    "ingredient_0b89d98b8ea24ea68c93c990f5b52d73"
+  ],
+  "pedia": [
+    {
+      "ingredient_id": "ingredient_4321fc78feb44ae58b967ebc1ba273ea",
+      "discovered_at": "2026-12-17T18:23:29.742361+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_06804871ca7745b387fe728fb50421fd",
+      "discovered_at": "2026-12-17T18:23:30.805192+00:00"
+    }
+  ]
 }

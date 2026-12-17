@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import CustomerRequest from "../components/CustomerRequest";
 import SelectedIngredients from "../components/SelectedIngredients";
 import LoadingOverlay from "../components/LoadingOverlay";
+import IngredientArtwork from "../components/IngredientArtwork";
 
 function EvaluationPage({
   game,
@@ -121,6 +122,11 @@ function EvaluationPage({
         {dish && (
           <section className="final-dish-card">
             <div className="section-label">你的最終料理</div>
+            <IngredientArtwork
+              imagePath={dish.image_path}
+              name={dish.name}
+              className="final-dish-artwork"
+            />
             <h3>{dish.name}</h3>
             <p>{dish.description}</p>
             <h4>烹飪步驟</h4>

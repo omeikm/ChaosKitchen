@@ -10,6 +10,7 @@ from services.ingredient_database import IngredientDatabase
 from services.ingredient_provider import IngredientProvider
 from services.player_service import PlayerService
 from services.dish_generator import DishGenerator
+from services.dish_image_generator import DishImageGenerator
 from services.dish_evaluator import DishEvaluator
 from services.customer_request_generator import CustomerRequestGenerator
 
@@ -42,6 +43,7 @@ class GameService:
         )()
         self.customer_request_generator = CustomerRequestGenerator()
         self.dish_generator = DishGenerator()
+        self.dish_image_generator = DishImageGenerator()
         self.dish_evaluator = DishEvaluator()
 
         self.sessions: dict[str, GameSession] = {}
@@ -274,6 +276,10 @@ class GameService:
 
         dish = await self.dish_generator.generate(
             customer_request=session.customer_request,
+            ingredients=ingredients,
+        )
+        dish.image_path = await self.dish_image_generator.generate(
+            dish=dish,
             ingredients=ingredients,
         )
 

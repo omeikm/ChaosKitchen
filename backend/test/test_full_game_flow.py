@@ -74,6 +74,9 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
         self.service.dish_generator.generate = AsyncMock(
             return_value=self.expected_dish
         )
+        self.service.dish_image_generator.generate = AsyncMock(
+            return_value="/assets/dishes/full-game.png"
+        )
 
         # Mock Evaluation
         self.expected_evaluation = EvaluationOutput(
@@ -138,6 +141,10 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(session.phase, GamePhase.EVALUATION)
         self.assertEqual(session.dish, self.expected_dish)
+        self.assertEqual(
+            session.dish.image_path,
+            "/assets/dishes/full-game.png",
+        )
 
         self.service.dish_generator.generate.assert_awaited_once_with(
             customer_request=self.request,
