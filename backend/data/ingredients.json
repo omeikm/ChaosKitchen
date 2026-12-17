@@ -7,7 +7,8 @@
       "origin_vegetable",
       "flavor_salty"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_dce738c5b2894ed48e813dd390f6c0c4.png"
   },
   {
     "id": "ingredient_b0571d8d17814737a5a4b41b64e9aa78",
@@ -17,7 +18,8 @@
       "origin_fungi",
       "texture_soft"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_b0571d8d17814737a5a4b41b64e9aa78.png"
   },
   {
     "id": "ingredient_3cf6f2b659cc4283b175823b4e67d6bd",
@@ -27,7 +29,8 @@
       "origin_fruit",
       "flavor_sweet"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_3cf6f2b659cc4283b175823b4e67d6bd.png"
   },
   {
     "id": "ingredient_03c0070327014836b1dc1de1db2b802d",
@@ -37,7 +40,8 @@
       "origin_dairy",
       "texture_creamy"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_03c0070327014836b1dc1de1db2b802d.png"
   },
   {
     "id": "ingredient_b67439fa88c8427eb2051d01b9a09740",
@@ -47,7 +51,8 @@
       "appearance_black",
       "flavor_bitter"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_b67439fa88c8427eb2051d01b9a09740.png"
   },
   {
     "id": "ingredient_2ce21dad470644a3b830bc926bb66bf6",
@@ -57,7 +62,8 @@
       "origin_fantasy",
       "effect_sleep_inducing"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_2ce21dad470644a3b830bc926bb66bf6.png"
   },
   {
     "id": "ingredient_20fc09e690d44fe78cf45c7c42762756",
@@ -67,7 +73,8 @@
       "origin_fantasy",
       "effect_energy_boost"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_20fc09e690d44fe78cf45c7c42762756.png"
   },
   {
     "id": "ingredient_dbda6f7c6f874fd5b1ab7cfbe5652094",
@@ -77,7 +84,8 @@
       "origin_fantasy",
       "effect_time_manipulation"
     ],
-    "is_rare": true
+    "is_rare": true,
+    "image_path": "/assets/ingredients/ingredient_dbda6f7c6f874fd5b1ab7cfbe5652094.png"
   },
   {
     "id": "ingredient_96b5fa8b57214fdbb5b4543ea9111621",
@@ -87,7 +95,8 @@
       "origin_fantasy",
       "effect_poisonous"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_96b5fa8b57214fdbb5b4543ea9111621.png"
   },
   {
     "id": "ingredient_3004d35ba98341f1920d301bca4044e9",
@@ -97,7 +106,8 @@
       "origin_fantasy",
       "effect_hallucinogenic"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_3004d35ba98341f1920d301bca4044e9.png"
   },
   {
     "id": "ingredient_0b89d98b8ea24ea68c93c990f5b52d73",
@@ -107,7 +117,8 @@
       "appearance_white",
       "flavor_sour"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_0b89d98b8ea24ea68c93c990f5b52d73.png"
   },
   {
     "id": "ingredient_f645154722ab4e6dadf4b0176a7b0b6e",
@@ -117,7 +128,8 @@
       "origin_fungi",
       "flavor_umami"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_f645154722ab4e6dadf4b0176a7b0b6e.png"
   },
   {
     "id": "ingredient_860a490d115d47fca2b66a6cb8bf3067",
@@ -127,7 +139,8 @@
       "appearance_red",
       "origin_fruit"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_860a490d115d47fca2b66a6cb8bf3067.png"
   },
   {
     "id": "ingredient_28a05687490f421ea02d17efa4adbff6",
@@ -137,7 +150,8 @@
       "origin_grain",
       "flavor_sweet"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_28a05687490f421ea02d17efa4adbff6.png"
   },
   {
     "id": "ingredient_0f7d729ea3ff43e298204cc540a97818",
@@ -147,7 +161,8 @@
       "flavor_minty",
       "flavor_smoky"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_0f7d729ea3ff43e298204cc540a97818.png"
   },
   {
     "id": "ingredient_a281bcf9c8e24dd1ba2c79bf8667872c",
@@ -157,7 +172,8 @@
       "appearance_translucent",
       "origin_fantasy"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_a281bcf9c8e24dd1ba2c79bf8667872c.png"
   },
   {
     "id": "ingredient_2bd0aec1c69645f8818d801f8c3909ba",
@@ -167,7 +183,8 @@
       "origin_fantasy",
       "effect_sleep_inducing"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_2bd0aec1c69645f8818d801f8c3909ba.png"
   },
   {
     "id": "ingredient_598e30c366fc408a99605a3011f8ab08",
@@ -177,7 +194,8 @@
       "origin_fantasy",
       "effect_memory_altering"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_598e30c366fc408a99605a3011f8ab08.png"
   },
   {
     "id": "ingredient_f636a1433f5d48dba309c53b52c4a8f8",
@@ -187,7 +205,8 @@
       "origin_fantasy",
       "flavor_spicy"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_f636a1433f5d48dba309c53b52c4a8f8.png"
   },
   {
     "id": "ingredient_b64c3cb44dd746219ee2660a4ba7c995",
@@ -197,7 +216,8 @@
       "texture_liquid",
       "effect_healing"
     ],
-    "is_rare": true
+    "is_rare": true,
+    "image_path": "/assets/ingredients/ingredient_b64c3cb44dd746219ee2660a4ba7c995.png"
   },
   {
     "id": "ingredient_f2b46f5f80624075812aecc1491fd402",
@@ -207,7 +227,8 @@
       "origin_seafood",
       "flavor_umami"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_f2b46f5f80624075812aecc1491fd402.png"
   },
   {
     "id": "ingredient_98d2bb778d494f4f8ea704631e137403",
@@ -217,7 +238,8 @@
       "origin_meat",
       "texture_fibrous"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_98d2bb778d494f4f8ea704631e137403.png"
   },
   {
     "id": "ingredient_3daeaa15ced54a03b0307667358717af",
@@ -227,7 +249,8 @@
       "flavor_sweet",
       "texture_liquid"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_3daeaa15ced54a03b0307667358717af.png"
   },
   {
     "id": "ingredient_861e3fc43b684985986283578b1205ed",
@@ -237,7 +260,8 @@
       "origin_seafood",
       "flavor_salty"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_861e3fc43b684985986283578b1205ed.png"
   },
   {
     "id": "ingredient_c14f9ee0881841c0a3eb1663fe914721",
@@ -247,7 +271,8 @@
       "origin_poultry",
       "texture_chewy"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_c14f9ee0881841c0a3eb1663fe914721.png"
   },
   {
     "id": "ingredient_8011c384ca2748928c8130f5de2a30bf",
@@ -257,7 +282,8 @@
       "origin_fantasy",
       "appearance_blue"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_8011c384ca2748928c8130f5de2a30bf.png"
   },
   {
     "id": "ingredient_637e633368f74c9cbe88b0d9629b12f1",
@@ -267,7 +293,8 @@
       "origin_fantasy",
       "effect_regeneration"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_637e633368f74c9cbe88b0d9629b12f1.png"
   },
   {
     "id": "ingredient_19ce9282467347f0b50be18c2735583e",
@@ -277,7 +304,8 @@
       "origin_fantasy",
       "effect_sleep_inducing"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_19ce9282467347f0b50be18c2735583e.png"
   },
   {
     "id": "ingredient_66783718f148401d8fadf43ba217fbe0",
@@ -287,7 +315,8 @@
       "origin_fantasy",
       "effect_explosive"
     ],
-    "is_rare": true
+    "is_rare": true,
+    "image_path": "/assets/ingredients/ingredient_66783718f148401d8fadf43ba217fbe0.png"
   },
   {
     "id": "ingredient_dd7353d846564ec5a0d4c45231b5a4f0",
@@ -297,7 +326,8 @@
       "appearance_translucent",
       "effect_energy_boost"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_dd7353d846564ec5a0d4c45231b5a4f0.png"
   },
   {
     "id": "ingredient_970017b448384ff8883f4fb60c1eb216",
@@ -307,7 +337,8 @@
       "appearance_translucent",
       "flavor_salty"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_970017b448384ff8883f4fb60c1eb216.png"
   },
   {
     "id": "ingredient_02620d75405944cbaba4745690aee602",
@@ -317,7 +348,8 @@
       "appearance_black",
       "flavor_smoky"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_02620d75405944cbaba4745690aee602.png"
   },
   {
     "id": "ingredient_859d047dfcb94380bfe3a983edc06f88",
@@ -327,7 +359,8 @@
       "appearance_blue",
       "texture_liquid"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_859d047dfcb94380bfe3a983edc06f88.png"
   },
   {
     "id": "ingredient_18a404f63c244afa8b9a7b4add0534dc",
@@ -337,7 +370,8 @@
       "appearance_golden",
       "flavor_sweet"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_18a404f63c244afa8b9a7b4add0534dc.png"
   },
   {
     "id": "ingredient_b3b8732f55e346d8951da862d9ae79c8",
@@ -347,7 +381,8 @@
       "origin_seafood",
       "flavor_umami"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_b3b8732f55e346d8951da862d9ae79c8.png"
   },
   {
     "id": "ingredient_d05c428a289e40789267a1ac35d7d11f",
@@ -357,7 +392,8 @@
       "appearance_white",
       "effect_memory_altering"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_d05c428a289e40789267a1ac35d7d11f.png"
   },
   {
     "id": "ingredient_31c2794aa09f43b5ae5f240fbd8e7f44",
@@ -367,7 +403,8 @@
       "appearance_glowing",
       "texture_liquid"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_31c2794aa09f43b5ae5f240fbd8e7f44.png"
   },
   {
     "id": "ingredient_385518f993eb4ae0b78ff162ddae27e6",
@@ -377,7 +414,8 @@
       "appearance_translucent",
       "effect_sleep_inducing"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_385518f993eb4ae0b78ff162ddae27e6.png"
   },
   {
     "id": "ingredient_d50d63f7819c4915b41afee931bcbf8a",
@@ -387,7 +425,8 @@
       "appearance_red",
       "effect_explosive"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_d50d63f7819c4915b41afee931bcbf8a.png"
   },
   {
     "id": "ingredient_40b428273c644dcdb98a826b64a5735b",
@@ -397,7 +436,8 @@
       "appearance_blue",
       "effect_time_manipulation"
     ],
-    "is_rare": true
+    "is_rare": true,
+    "image_path": "/assets/ingredients/ingredient_40b428273c644dcdb98a826b64a5735b.png"
   },
   {
     "id": "ingredient_5d3457f27e0d4695af6babb6a620cd98",
@@ -407,7 +447,8 @@
       "origin_grain",
       "flavor_umami"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_5d3457f27e0d4695af6babb6a620cd98.png"
   },
   {
     "id": "ingredient_eb28514fd8b642349d33daa6c8b23452",
@@ -417,7 +458,8 @@
       "origin_fruit",
       "flavor_sweet"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_eb28514fd8b642349d33daa6c8b23452.png"
   },
   {
     "id": "ingredient_7f85254cf3944bf8b9bf07f679381d25",
@@ -427,7 +469,8 @@
       "origin_seafood",
       "flavor_salty"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_7f85254cf3944bf8b9bf07f679381d25.png"
   },
   {
     "id": "ingredient_4cbdff352f1143389f1eac263b148a07",
@@ -437,7 +480,8 @@
       "origin_vegetable",
       "texture_liquid"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_4cbdff352f1143389f1eac263b148a07.png"
   },
   {
     "id": "ingredient_93be8b638ba34a9cba5db717460ad7c5",
@@ -447,7 +491,8 @@
       "origin_fungi",
       "texture_crispy"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_93be8b638ba34a9cba5db717460ad7c5.png"
   },
   {
     "id": "ingredient_10b21abbe8e44389a98bbfc2226e1ba5",
@@ -457,7 +502,8 @@
       "origin_fantasy",
       "effect_hallucinogenic"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_10b21abbe8e44389a98bbfc2226e1ba5.png"
   },
   {
     "id": "ingredient_ee38b38bb77c47e29c1405135a6abc13",
@@ -467,7 +513,8 @@
       "origin_fantasy",
       "effect_time_manipulation"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_ee38b38bb77c47e29c1405135a6abc13.png"
   },
   {
     "id": "ingredient_83a649f673e440e08d7278844d6c7be7",
@@ -477,7 +524,8 @@
       "origin_fantasy",
       "effect_memory_altering"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_83a649f673e440e08d7278844d6c7be7.png"
   },
   {
     "id": "ingredient_a184865e7e374c308a564dfdb2d65c96",
@@ -487,7 +535,8 @@
       "appearance_glowing",
       "effect_energy_boost"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_a184865e7e374c308a564dfdb2d65c96.png"
   },
   {
     "id": "ingredient_09b8fbfe3900482ea66a3369402db286",
@@ -497,7 +546,8 @@
       "origin_fantasy",
       "effect_healing"
     ],
-    "is_rare": true
+    "is_rare": true,
+    "image_path": "/assets/ingredients/ingredient_09b8fbfe3900482ea66a3369402db286.png"
   },
   {
     "id": "ingredient_2c147b40e9e945e789b6d6b426074d7c",
@@ -507,7 +557,8 @@
       "origin_seafood",
       "texture_crispy"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_2c147b40e9e945e789b6d6b426074d7c.png"
   },
   {
     "id": "ingredient_a1641be85b3e4ee59d5da047359e41d1",
@@ -517,7 +568,8 @@
       "origin_vegetable",
       "appearance_translucent"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_a1641be85b3e4ee59d5da047359e41d1.png"
   },
   {
     "id": "ingredient_9d9d260a84794459869874cebc55869e",
@@ -527,7 +579,8 @@
       "origin_poultry",
       "effect_hallucinogenic"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_9d9d260a84794459869874cebc55869e.png"
   },
   {
     "id": "ingredient_c645c24107cf45a1a80b40fcbe6504e8",
@@ -537,7 +590,8 @@
       "origin_grain",
       "appearance_golden"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_c645c24107cf45a1a80b40fcbe6504e8.png"
   },
   {
     "id": "ingredient_dc75f162d9224805bbeff5f8d2eb6bad",
@@ -547,7 +601,8 @@
       "flavor_spicy",
       "effect_energy_boost"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_dc75f162d9224805bbeff5f8d2eb6bad.png"
   },
   {
     "id": "ingredient_f80fe71ecd974a7bace360313c80e7bb",
@@ -557,7 +612,8 @@
       "appearance_blue",
       "effect_time_manipulation"
     ],
-    "is_rare": true
+    "is_rare": true,
+    "image_path": "/assets/ingredients/ingredient_f80fe71ecd974a7bace360313c80e7bb.png"
   },
   {
     "id": "ingredient_c9a307d3bb114a2b97512f1b99c79d99",
@@ -567,7 +623,8 @@
       "origin_fantasy",
       "effect_poisonous"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_c9a307d3bb114a2b97512f1b99c79d99.png"
   },
   {
     "id": "ingredient_49b84331e3854639b887ee8a22767407",
@@ -577,7 +634,8 @@
       "origin_dairy",
       "appearance_glowing"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_49b84331e3854639b887ee8a22767407.png"
   },
   {
     "id": "ingredient_06804871ca7745b387fe728fb50421fd",
@@ -587,7 +645,8 @@
       "origin_fungi",
       "effect_energy_boost"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_06804871ca7745b387fe728fb50421fd.png"
   },
   {
     "id": "ingredient_a6e8ac502b084ddea2376812af3e24b1",
@@ -597,7 +656,8 @@
       "origin_fantasy",
       "flavor_sweet"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_a6e8ac502b084ddea2376812af3e24b1.png"
   },
   {
     "id": "ingredient_55f01aec6b4542f2b715f745d899fa43",
@@ -607,7 +667,8 @@
       "origin_vegetable",
       "texture_crispy"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_55f01aec6b4542f2b715f745d899fa43.png"
   },
   {
     "id": "ingredient_4093fb47178749999f0c232901fb43c9",
@@ -617,7 +678,8 @@
       "origin_fruit",
       "flavor_sour"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_4093fb47178749999f0c232901fb43c9.png"
   },
   {
     "id": "ingredient_9cfe2f42d15c4939a2bcc3e2c973f664",
@@ -627,7 +689,8 @@
       "origin_fungi",
       "flavor_fermented"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_9cfe2f42d15c4939a2bcc3e2c973f664.png"
   },
   {
     "id": "ingredient_00afb84c424a4002b16fb9d5dd8837ad",
@@ -637,7 +700,8 @@
       "origin_vegetable",
       "flavor_smoky"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_00afb84c424a4002b16fb9d5dd8837ad.png"
   },
   {
     "id": "ingredient_9fc9a5fadbf04ca29ffb5ef2567d8f75",
@@ -647,7 +711,8 @@
       "origin_vegetable",
       "flavor_bitter"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_9fc9a5fadbf04ca29ffb5ef2567d8f75.png"
   },
   {
     "id": "ingredient_869367f3cb1e49f09bddaf831e206aec",
@@ -657,7 +722,8 @@
       "appearance_glowing",
       "effect_hallucinogenic"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_869367f3cb1e49f09bddaf831e206aec.png"
   },
   {
     "id": "ingredient_b9d2d995466f49b98e258e909dfa8ba8",
@@ -667,7 +733,8 @@
       "origin_fungi",
       "effect_energy_boost"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_b9d2d995466f49b98e258e909dfa8ba8.png"
   },
   {
     "id": "ingredient_fd44cf90acd74baab0fa8d72f2357240",
@@ -677,7 +744,8 @@
       "origin_vegetable",
       "appearance_translucent"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_fd44cf90acd74baab0fa8d72f2357240.png"
   },
   {
     "id": "ingredient_ab9ce41c78cf42fda6cea3147aa0daff",
@@ -687,7 +755,8 @@
       "origin_fantasy",
       "effect_time_manipulation"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_ab9ce41c78cf42fda6cea3147aa0daff.png"
   },
   {
     "id": "ingredient_8eb2f978f2704beaab8409d3d0cade50",
@@ -697,7 +766,8 @@
       "origin_fantasy",
       "effect_regeneration"
     ],
-    "is_rare": true
+    "is_rare": true,
+    "image_path": "/assets/ingredients/ingredient_8eb2f978f2704beaab8409d3d0cade50.png"
   },
   {
     "id": "ingredient_eb8b1c189ba24216b3e35f0b3819a637",
@@ -707,7 +777,8 @@
       "origin_seafood",
       "effect_healing"
     ],
-    "is_rare": true
+    "is_rare": true,
+    "image_path": "/assets/ingredients/ingredient_eb8b1c189ba24216b3e35f0b3819a637.png"
   },
   {
     "id": "ingredient_5ef24073357d432cb24b25cb8cc16da0",
@@ -717,7 +788,8 @@
       "origin_meat",
       "texture_crispy"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_5ef24073357d432cb24b25cb8cc16da0.png"
   },
   {
     "id": "ingredient_50668a6b5d914fee824ef9fe38b9908a",
@@ -727,7 +799,8 @@
       "origin_fantasy",
       "texture_powdery"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_50668a6b5d914fee824ef9fe38b9908a.png"
   },
   {
     "id": "ingredient_4321fc78feb44ae58b967ebc1ba273ea",
@@ -737,7 +810,8 @@
       "origin_seafood",
       "appearance_translucent"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_4321fc78feb44ae58b967ebc1ba273ea.png"
   },
   {
     "id": "ingredient_092266d9394c4481b42b9fda7d59c23d",
@@ -747,7 +821,8 @@
       "origin_seafood",
       "texture_liquid"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_092266d9394c4481b42b9fda7d59c23d.png"
   },
   {
     "id": "ingredient_9c584290772b4bd880e23787f60ab692",
@@ -757,7 +832,8 @@
       "origin_poultry",
       "flavor_umami"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_9c584290772b4bd880e23787f60ab692.png"
   },
   {
     "id": "ingredient_345ea5ee4b684fcd94bd45153ab30cfa",
@@ -767,7 +843,8 @@
       "origin_fantasy",
       "appearance_glowing"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_345ea5ee4b684fcd94bd45153ab30cfa.png"
   },
   {
     "id": "ingredient_44c3d95c40854e398f58fd8d5f3f5fc3",
@@ -777,7 +854,8 @@
       "origin_meat",
       "flavor_spicy"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_44c3d95c40854e398f58fd8d5f3f5fc3.png"
   },
   {
     "id": "ingredient_bd827913a3b6408c824bf2867e6e4c64",
@@ -787,7 +865,8 @@
       "origin_seafood",
       "texture_gelatinous"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_bd827913a3b6408c824bf2867e6e4c64.png"
   },
   {
     "id": "ingredient_8ac3bf887b0143c795a2b51e911e6c9c",
@@ -797,6 +876,7 @@
       "origin_fantasy",
       "effect_time_manipulation"
     ],
-    "is_rare": false
+    "is_rare": false,
+    "image_path": "/assets/ingredients/ingredient_8ac3bf887b0143c795a2b51e911e6c9c.png"
   }
 ]
