@@ -20,6 +20,7 @@ class TestGameSchema(unittest.TestCase):
             description="A glowing fish.",
             tags=["origin_seafood"],
             is_rare=False,
+            image_path="/assets/ingredients/glowing-cinderfish.png",
         )
 
         self.offer = IngredientOffer(
@@ -69,6 +70,10 @@ class TestGameSchema(unittest.TestCase):
         self.assertEqual(
             response.selected_ingredients[0].source,
             IngredientSource.AI,
+        )
+        self.assertEqual(
+            response.selected_ingredients[0].ingredient.image_path,
+            "/assets/ingredients/glowing-cinderfish.png",
         )
 
         self.assertEqual(response.dish.name, "Chaos Soup")

@@ -35,7 +35,14 @@ class IngredientDatabase:
                 if not isinstance(record, dict):
                     raise ValueError("record must be an object")
 
-                allowed = {"id", "name", "description", "tags", "is_rare"}
+                allowed = {
+                    "id",
+                    "name",
+                    "description",
+                    "tags",
+                    "is_rare",
+                    "image_path",
+                }
                 if set(record) - allowed:
                     raise ValueError(
                         f"unknown fields: {sorted(set(record) - allowed)}"
@@ -46,6 +53,7 @@ class IngredientDatabase:
                 description = record["description"]
                 tags = record["tags"]
                 is_rare = record["is_rare"]
+                image_path = record.get("image_path")
 
                 if not isinstance(ingredient_id, str) or not ingredient_id.strip():
                     raise ValueError("id must be a non-empty string")
@@ -64,6 +72,12 @@ class IngredientDatabase:
                     raise ValueError(f"invalid tag IDs: {invalid_tags}")
                 if not isinstance(is_rare, bool):
                     raise ValueError("is_rare must be a boolean")
+                if image_path is not None and (
+                    not isinstance(image_path, str) or not image_path.strip()
+                ):
+                    raise ValueError(
+                        "image_path must be a non-empty string when provided"
+                    )
 
                 ingredients.append(
                     Ingredient(
@@ -72,6 +86,7 @@ class IngredientDatabase:
                         description=description.strip(),
                         tags=list(tags),
                         is_rare=is_rare,
+                        image_path=image_path.strip() if image_path else None,
                     )
                 )
                 ids.add(ingredient_id)

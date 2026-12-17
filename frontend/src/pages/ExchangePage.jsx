@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import CustomerRequest from "../components/CustomerRequest";
 import SelectedIngredients from "../components/SelectedIngredients";
 import LoadingOverlay from "../components/LoadingOverlay";
+import IngredientArtwork from "../components/IngredientArtwork";
 
 function offerIngredient(offer) {
   return offer?.ingredient ?? offer;
@@ -79,7 +80,11 @@ function ExchangePage({
                   disabled={loading}
                   aria-pressed={active}
                 >
-                  <span className="exchange-card-rune" aria-hidden="true">✦</span>
+                  <IngredientArtwork
+                    imagePath={ingredient?.image_path}
+                    name={ingredient?.name || "候選材料"}
+                    className="exchange-ingredient-artwork"
+                  />
                   <strong>{ingredient?.name}</strong>
                   <span>{ingredient?.description}</span>
                 </button>
@@ -109,6 +114,11 @@ function ExchangePage({
                   disabled={loading}
                   aria-pressed={active}
                 >
+                  <IngredientArtwork
+                    imagePath={ingredient?.image_path}
+                    name={ingredient?.name || "已選材料"}
+                    className="exchange-selected-artwork"
+                  />
                   <strong>{ingredient?.name}</strong>
                   <span>{ingredient?.description}</span>
                 </button>

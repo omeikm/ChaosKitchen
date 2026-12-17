@@ -12,6 +12,7 @@ VALID_RECORD = {
     "description": "測試用奇幻材料。",
     "tags": ["origin_fantasy", "effect_healing"],
     "is_rare": True,
+    "image_path": "/assets/ingredients/ingredient_test.png",
 }
 
 
@@ -30,6 +31,10 @@ class TestIngredientDatabase(unittest.TestCase):
         database = IngredientDatabase(self.write_json([VALID_RECORD]))
         self.assertEqual(len(database.get_all()), 1)
         self.assertEqual(database.get_by_id("ingredient_test").name, "測試材料")
+        self.assertEqual(
+            database.get_by_id("ingredient_test").image_path,
+            "/assets/ingredients/ingredient_test.png",
+        )
 
     def test_missing_file(self):
         with self.assertRaises(RuntimeError):

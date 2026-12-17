@@ -14,3 +14,4 @@ class Ingredient:
     description: str
     tags: list[str]
     is_rare: bool = False
+    image_path: str | None = None

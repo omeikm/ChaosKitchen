@@ -1,3 +1,5 @@
+import IngredientArtwork from "./IngredientArtwork";
+
 function CollectionIngredientCard({
   ingredient,
   onRemove,
@@ -8,9 +10,11 @@ function CollectionIngredientCard({
       className={`collection-ingredient-card${ingredient.is_rare ? " rare" : " common"}`}
       aria-label={`${ingredient.name}${ingredient.is_rare ? "，稀有材料" : "，普通材料"}`}
     >
-      <div className="collection-card-rune" aria-hidden="true">
-        {ingredient.is_rare ? "◆" : "✦"}
-      </div>
+      <IngredientArtwork
+        imagePath={ingredient.image_path}
+        name={ingredient.name}
+        className="collection-ingredient-artwork"
+      />
       <div className="collection-card-content">
         <div className="collection-card-heading">
           <h3>{ingredient.name}</h3>

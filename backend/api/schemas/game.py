@@ -16,6 +16,7 @@ class IngredientResponse(BaseModel):
     description: str
     tags: list[str]
     is_rare: bool
+    image_path: str | None = None
 
 
 class IngredientOfferResponse(BaseModel):

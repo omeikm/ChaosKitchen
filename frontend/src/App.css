@@ -455,6 +455,55 @@ p,
   transition: width 0.3s;
 }
 
+.ingredient-artwork {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(113, 54, 165, 0.16), transparent 68%),
+    rgba(9, 7, 15, 0.58);
+  border: 1px solid rgba(193, 138, 255, 0.22);
+  border-radius: 9px;
+}
+
+.ingredient-artwork img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.ingredient-artwork-fallback {
+  align-content: center;
+  gap: 5px;
+  color: var(--purple-light);
+  text-align: center;
+}
+
+.ingredient-artwork-fallback > span {
+  font-size: 30px;
+  line-height: 1;
+  text-shadow: 0 0 16px var(--purple);
+}
+
+.ingredient-artwork-fallback small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.draft-ingredient-artwork {
+  width: min(100%, 440px);
+  margin: 0 auto 22px;
+  aspect-ratio: 1 / 1;
+  border-color: rgba(214, 168, 95, 0.32);
+  box-shadow: 0 10px 24px rgba(9, 7, 15, 0.28);
+}
+
 .cauldron-card {
   position: relative;
   min-height: 300px;
@@ -709,6 +758,10 @@ p,
   padding: 14px 12px;
 }
 
+.exchange-ingredient-artwork {
+  margin-bottom: 12px;
+}
+
 .exchange-card-rune {
   color: var(--purple-light);
   margin-bottom: 14px;
@@ -771,6 +824,10 @@ p,
 .exchange-selected-card {
   min-height: 110px;
   padding: 14px;
+}
+
+.exchange-selected-artwork {
+  margin-bottom: 10px;
 }
 
 .exchange-actions {
@@ -1477,6 +1534,16 @@ p,
     gap: 10px;
   }
 
+  .collection-ingredient-artwork {
+    flex: 0 0 auto;
+    margin-bottom: 14px;
+  }
+
+  .collection-ingredient-card.rare .collection-ingredient-artwork {
+    border-color: rgba(214, 168, 95, 0.48);
+    box-shadow: inset 0 0 20px rgba(214, 168, 95, 0.06);
+  }
+
   .collection-card-heading h3 {
     margin: 0;
     color: var(--gold);
@@ -1602,6 +1669,13 @@ p,
 
   .exchange-card {
     min-height: 120px;
+  }
+}
+
+@media (max-width: 540px) {
+  .collection-grid,
+  .pedia-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
