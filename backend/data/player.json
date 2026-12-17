@@ -15,6 +15,14 @@
     {
       "ingredient_id": "ingredient_06804871ca7745b387fe728fb50421fd",
       "discovered_at": "2026-12-17T18:23:30.805192+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_9c584290772b4bd880e23787f60ab692",
+      "discovered_at": "2026-12-17T18:26:06.061584+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_859d047dfcb94380bfe3a983edc06f88",
+      "discovered_at": "2026-12-17T18:26:18.265307+00:00"
     }
   ]
 }
