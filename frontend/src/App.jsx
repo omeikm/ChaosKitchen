@@ -12,6 +12,7 @@ import {
   getGame,
   evaluateGame,
   getPlayerPool,
+  addPoolIngredient,
   removePoolIngredient,
   getPedia,
 } from "./api/game";
@@ -174,6 +175,7 @@ function App() {
         <CollectionPage
           initialTab={collectionView === "pedia" ? "pedia" : "pool"}
           getPlayerPool={getPlayerPool}
+          addPoolIngredient={addPoolIngredient}
           removePoolIngredient={removePoolIngredient}
           getPedia={getPedia}
           onReturn={() => setCollectionView(null)}

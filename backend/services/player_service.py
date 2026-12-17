@@ -1,4 +1,5 @@
 import json
+import logging
 from datetime import datetime
 from pathlib import Path
 
@@ -6,6 +7,9 @@ from models.player import PediaEntry, PlayerProfile
 from services.ingredient_database import IngredientDatabase
 from services.ingredient_pool import IngredientPool
 from services.pedia_service import PediaService
+
+
+logger = logging.getLogger(__name__)
 
 
 class PlayerService:
@@ -22,6 +26,9 @@ class PlayerService:
         self.pool = IngredientPool(database)
         self.pedia = PediaService(database)
 
+        saved_pool_exceeded_capacity = (
+            len(self.profile.pool) > self.pool.MAX_CAPACITY
+        )
         self.pool.initialize_from_ids(self.profile.pool)
         self.pedia.initialize_from_entries(self.profile.pedia)
 
@@ -36,6 +43,13 @@ class PlayerService:
             for ingredient in self.pool.get_all():
                 self.pedia.discover(ingredient.id)
             self.profile.pedia = self.pedia.get_all_discovered()
+            self._save_profile()
+        elif saved_pool_exceeded_capacity:
+            logger.warning(
+                "Saved Pool exceeded capacity; retaining the first %s "
+                "valid ingredients.",
+                self.pool.MAX_CAPACITY,
+            )
             self._save_profile()
 
     def _load_profile(self) -> PlayerProfile:
@@ -118,11 +132,11 @@ class PlayerService:
         temporary.replace(self.file_path)
 
     def add_to_pool(self, ingredient_id: str) -> None:
-        if not self.pedia.is_discovered(ingredient_id):
-            raise ValueError("Ingredient is not discovered")
         ingredient = self.database.get_by_id(ingredient_id)
         if ingredient is None:
             raise ValueError("Unknown ingredient")
+        if not self.pedia.is_discovered(ingredient_id):
+            raise ValueError("Ingredient is not discovered")
         self.pool.add(ingredient)
         self._save_profile()
 

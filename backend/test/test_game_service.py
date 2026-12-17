@@ -56,6 +56,27 @@ class TestGameService(unittest.IsolatedAsyncioTestCase):
         provider = self.service.providers[session.id]
         self.assertEqual(len(provider.collection.ingredients), 5)
 
+    async def test_pool_changes_do_not_reset_active_session_inventory(self):
+        session = await self.service.create_session()
+        provider = self.service.providers[session.id]
+        original_ingredients = provider.collection.ingredients.copy()
+        additional = next(
+            ingredient
+            for ingredient in self.service.database.get_all()
+            if not self.service.player.pool.contains(ingredient.id)
+        )
+
+        self.service.player.discover(additional.id)
+        self.service.player.add_to_pool(additional.id)
+        self.service.player.remove_from_pool(additional.id)
+
+        self.assertEqual(
+            provider.collection.ingredients,
+            original_ingredients,
+        )
+        self.assertIs(self.service._get_session(session.id), session)
+        self.assertEqual(session.phase, GamePhase.DRAFT)
+
     async def test_start_draft(self):
         session = await self.service.create_session()
         await self.service.start_draft(session.id)

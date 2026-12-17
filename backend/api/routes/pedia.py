@@ -17,6 +17,9 @@ def get_pedia():
                 PediaEntryResponse(
                     ingredient=ingredient,
                     discovered_at=entry.discovered_at.isoformat(),
+                    in_pool=game_service.player.pool.contains(
+                        ingredient.id
+                    ),
                 )
             )
     return PediaResponse(
@@ -39,4 +42,5 @@ def get_pedia_entry(ingredient_id: str):
     return PediaEntryResponse(
         ingredient=ingredient,
         discovered_at=entry.discovered_at.isoformat(),
+        in_pool=game_service.player.pool.contains(ingredient_id),
     )

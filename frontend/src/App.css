@@ -1594,6 +1594,50 @@ p,
     font-weight: 700;
   }
 
+  .collection-pool-action {
+    width: 100%;
+    min-height: 42px;
+    margin-top: auto;
+    border-radius: 7px;
+    font-weight: 700;
+  }
+
+  .collection-add-button {
+    color: var(--gold);
+    background: rgba(113, 54, 165, 0.18);
+    border: 1px solid rgba(193, 138, 255, 0.55);
+  }
+
+  .collection-add-button:hover:not(:disabled) {
+    background: rgba(113, 54, 165, 0.3);
+    border-color: var(--purple-light);
+  }
+
+  .collection-add-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+  }
+
+  .collection-pool-status {
+    margin-top: auto;
+    padding: 11px 12px;
+    color: #bce3c4;
+    background: rgba(57, 123, 85, 0.14);
+    border: 1px solid rgba(142, 211, 164, 0.44);
+    border-radius: 7px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .collection-pool-full-message {
+    margin: 8px 0 0 !important;
+    color: var(--text-muted) !important;
+    font-size: 12px !important;
+    line-height: 1.45;
+    text-align: center;
+  }
+
 @media (max-width: 768px) {
   .app {
     padding: 20px;

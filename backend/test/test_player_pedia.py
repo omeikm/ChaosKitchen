@@ -14,7 +14,7 @@ class TestPlayerPoolAndPedia(unittest.TestCase):
         self.directory = Path(directory.name)
 
         records = []
-        for index in range(6):
+        for index in range(12):
             records.append({
                 "id": f"ingredient_{index}",
                 "name": f"材料{index}",
@@ -60,18 +60,101 @@ class TestPlayerPoolAndPedia(unittest.TestCase):
         )
         self.assertTrue(reloaded.pedia.is_discovered(ids[0]))
 
-    def test_duplicate_and_capacity_rules(self):
+    def test_duplicate_addition_is_rejected(self):
         player = PlayerService(
             self.database,
             str(self.player_path),
         )
         first = player.pool.get_all()[0]
-        with self.assertRaises(ValueError):
-            player.pool.add(first)
+        with self.assertRaisesRegex(ValueError, "already in Player Pool"):
+            player.add_to_pool(first.id)
 
-        sixth = self.database.get_by_id("ingredient_5")
-        with self.assertRaises(ValueError):
-            player.add_to_pool("ingredient_5")
+    def test_undiscovered_and_unknown_ingredients_are_rejected(self):
+        player = PlayerService(
+            self.database,
+            str(self.player_path),
+        )
+        undiscovered = next(
+            ingredient
+            for ingredient in self.database.get_all()
+            if not player.pedia.is_discovered(ingredient.id)
+        )
+        with self.assertRaisesRegex(ValueError, "not discovered"):
+            player.add_to_pool(undiscovered.id)
+        with self.assertRaisesRegex(ValueError, "Unknown ingredient"):
+            player.add_to_pool("ingredient_unknown")
+
+    def test_capacity_is_ten_and_removed_slots_can_be_reused(self):
+        player = PlayerService(
+            self.database,
+            str(self.player_path),
+        )
+        for ingredient in self.database.get_all():
+            if player.pool.contains(ingredient.id):
+                continue
+            player.discover(ingredient.id)
+            player.add_to_pool(ingredient.id)
+            if len(player.pool.get_all()) == player.pool.MAX_CAPACITY:
+                break
+
+        self.assertEqual(len(player.pool.get_all()), 10)
+        additional = next(
+            ingredient
+            for ingredient in self.database.get_all()
+            if not player.pool.contains(ingredient.id)
+        )
+        player.discover(additional.id)
+        with self.assertRaisesRegex(ValueError, "maximum capacity"):
+            player.add_to_pool(additional.id)
+
+        removed = player.pool.get_all()[0]
+        player.remove_from_pool(removed.id)
+        self.assertTrue(player.pedia.is_discovered(removed.id))
+        player.add_to_pool(additional.id)
+
+        self.assertEqual(len(player.pool.get_all()), 10)
+        reloaded = PlayerService(
+            self.database,
+            str(self.player_path),
+        )
+        self.assertTrue(reloaded.pedia.is_discovered(removed.id))
+        self.assertTrue(reloaded.pool.contains(additional.id))
+
+    def test_legacy_pool_is_migrated_to_ten_without_clearing_pedia(self):
+        ingredient_ids = [
+            f"ingredient_{index}"
+            for index in range(12)
+        ]
+        self.player_path.write_text(
+            json.dumps(
+                {
+                    "player_id": "single_player",
+                    "pool": ingredient_ids,
+                    "pedia": [
+                        {
+                            "ingredient_id": ingredient_id,
+                            "discovered_at": "2026-01-01T00:00:00+00:00",
+                        }
+                        for ingredient_id in ingredient_ids
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        player = PlayerService(
+            self.database,
+            str(self.player_path),
+        )
+
+        self.assertEqual(
+            [item.id for item in player.pool.get_all()],
+            ingredient_ids[:10],
+        )
+        self.assertEqual(len(player.pedia.get_all_discovered()), 12)
+        saved = json.loads(self.player_path.read_text(encoding="utf-8"))
+        self.assertEqual(saved["pool"], ingredient_ids[:10])
+        self.assertEqual(len(saved["pedia"]), 12)
 
     def test_existing_empty_pool_is_not_reinitialized(self):
         player = PlayerService(

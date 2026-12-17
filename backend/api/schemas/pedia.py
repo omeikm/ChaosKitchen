@@ -8,6 +8,7 @@ class PediaEntryResponse(BaseModel):
 
     ingredient: IngredientResponse
     discovered_at: str
+    in_pool: bool
 
 
 class PediaResponse(BaseModel):

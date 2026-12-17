@@ -6,7 +6,7 @@ from services.ingredient_database import IngredientDatabase
 
 
 class IngredientPool:
-    MAX_CAPACITY = 20
+    MAX_CAPACITY = 10
     INITIAL_SIZE = 5
     POOL_SIZE = MAX_CAPACITY
 
@@ -26,21 +26,21 @@ class IngredientPool:
         ingredients: list[Ingredient] = []
         seen: set[str] = set()
         for ingredient_id in ingredient_ids:
+            if len(ingredients) >= self.MAX_CAPACITY:
+                break
             if ingredient_id in seen:
                 continue
             ingredient = self.database.get_by_id(ingredient_id)
             if ingredient is not None:
                 ingredients.append(ingredient)
                 seen.add(ingredient_id)
-        if len(ingredients) > self.MAX_CAPACITY:
-            raise RuntimeError("Saved Pool exceeds maximum capacity")
         self.ingredients = ingredients
 
     def add(self, ingredient: Ingredient) -> None:
-        if len(self.ingredients) >= self.MAX_CAPACITY:
-            raise ValueError("Player Pool is already at maximum capacity")
         if any(item.id == ingredient.id for item in self.ingredients):
             raise ValueError("Ingredient is already in Player Pool")
+        if len(self.ingredients) >= self.MAX_CAPACITY:
+            raise ValueError("Player Pool is already at maximum capacity")
         self.ingredients.append(ingredient)
 
     def remove(self, ingredient_id: str) -> None:

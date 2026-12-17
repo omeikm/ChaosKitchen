@@ -105,6 +105,13 @@ export function getPlayerPool() {
   return request("/api/pool");
 }
 
+export function addPoolIngredient(ingredientId) {
+  return request("/api/pool", {
+    method: "POST",
+    body: JSON.stringify({ ingredient_id: ingredientId }),
+  });
+}
+
 export function removePoolIngredient(ingredientId) {
   return request(`/api/pool/${encodeURIComponent(ingredientId)}`, {
     method: "DELETE",
