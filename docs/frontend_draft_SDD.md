@@ -125,7 +125,7 @@ Mobile layout:
 - Do not display ingredient tags.
 - Do not display internal ingredient IDs.
 - Do not display internal implementation details.
-- Do not display `is_fantasy` unless it becomes an explicit gameplay feature.
+- Do not display `is_rare` unless it becomes an explicit gameplay feature.
 - Ingredient name and description must be visible.
 
 Ingredient images are optional and should not block implementation.
@@ -251,7 +251,7 @@ The frontend should support the following response structure:
         "appearance_golden",
         "effect_energy_boost"
       ],
-      "is_fantasy": false
+      "is_rare": false
     },
     "source": "collection"
   },

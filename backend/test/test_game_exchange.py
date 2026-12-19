@@ -1,6 +1,6 @@
 
 import unittest
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 from models.customer import CustomerRequest
 from models.game import GamePhase
@@ -16,7 +16,7 @@ def make_ingredients(count: int, prefix: str = "ingredient") -> list[Ingredient]
             name=f"{prefix.capitalize()} {i}",
             description=f"Test ingredient {i}",
             tags=["origin_vegetable"],
-            is_fantasy=False,
+            is_rare=False,
         )
         for i in range(count)
     ]
@@ -83,6 +83,30 @@ class TestGameExchange(unittest.IsolatedAsyncioTestCase):
         )
         self.assertTrue(self.session.exchange_used)
         self.assertEqual(self.session.phase, GamePhase.COOKING)
+
+    async def test_exchange_offer_does_not_unlock_pedia_immediately(self):
+        candidate = next(
+            ingredient
+            for ingredient in self.service.database.get_all()
+            if not self.service.player.pedia.is_discovered(ingredient.id)
+        )
+        with patch.object(
+            self.service.database,
+            "get_random_one",
+            return_value=candidate,
+        ):
+            await self.service.start_exchange(self.session.id)
+        candidate = self.session.exchange_offers[2].ingredient
+
+        with patch.object(self.service.player, "discover") as discover:
+            self.service.exchange_ingredient(
+                session_id=self.session.id,
+                offer_index=2,
+                selected_index=0,
+            )
+
+        discover.assert_not_called()
+        self.assertFalse(self.service.player.pedia.is_discovered(candidate.id))
 
     async def test_skip_exchange(self):
         self.service.skip_exchange(self.session.id)

@@ -10,6 +10,7 @@ class IngredientOutput(BaseModel):
     name: str
     description: str
     tags: list[str]
+    is_rare: bool
 
     @field_validator("name", "description")
     @classmethod
@@ -39,6 +40,7 @@ class IngredientBatchOutput(BaseModel):
 
     ingredients: list[IngredientOutput]
 
+
 INGREDIENT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -61,9 +63,17 @@ INGREDIENT_SCHEMA = {
                         },
                         "minItems": 1,
                         "maxItems": 2
+                    },
+                    "is_rare": {
+                        "type": "boolean"
                     }
                 },
-                "required": ["name", "description", "tags"],
+                "required": [
+                    "name",
+                    "description",
+                    "tags",
+                    "is_rare"
+                ],
                 "additionalProperties": False
             }
         }
@@ -71,3 +81,4 @@ INGREDIENT_SCHEMA = {
     "required": ["ingredients"],
     "additionalProperties": False
 }
+

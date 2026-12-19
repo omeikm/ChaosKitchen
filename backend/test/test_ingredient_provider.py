@@ -14,7 +14,7 @@ def make_ingredient(id: str, name: str) -> Ingredient:
         name=name,
         description=f"Test ingredient: {name}",
         tags=["origin_vegetable"],
-        is_fantasy=False,
+        is_rare=False,
     )
 
 

@@ -1,0 +1,216 @@
+{
+  "player_id": "single_player",
+  "pool": [
+    "ingredient_c645c24107cf45a1a80b40fcbe6504e8",
+    "ingredient_b9d2d995466f49b98e258e909dfa8ba8",
+    "ingredient_092266d9394c4481b42b9fda7d59c23d",
+    "ingredient_f636a1433f5d48dba309c53b52c4a8f8",
+    "ingredient_0b89d98b8ea24ea68c93c990f5b52d73"
+  ],
+  "pedia": [
+    {
+      "ingredient_id": "ingredient_0f7d729ea3ff43e298204cc540a97818",
+      "discovered_at": "2026-12-19T15:10:55.723232+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_18a404f63c244afa8b9a7b4add0534dc",
+      "discovered_at": "2026-12-19T15:10:55.724230+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_0b89d98b8ea24ea68c93c990f5b52d73",
+      "discovered_at": "2026-12-19T15:10:55.734326+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_dce738c5b2894ed48e813dd390f6c0c4",
+      "discovered_at": "2026-12-19T15:12:40.395686+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_637e633368f74c9cbe88b0d9629b12f1",
+      "discovered_at": "2026-12-19T15:12:40.396686+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_96b5fa8b57214fdbb5b4543ea9111621",
+      "discovered_at": "2026-12-19T15:13:45.346402+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_dd7353d846564ec5a0d4c45231b5a4f0",
+      "discovered_at": "2026-12-19T15:13:45.347402+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_092266d9394c4481b42b9fda7d59c23d",
+      "discovered_at": "2026-12-19T15:13:45.348401+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_4093fb47178749999f0c232901fb43c9",
+      "discovered_at": "2026-12-19T15:14:53.807513+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_860a490d115d47fca2b66a6cb8bf3067",
+      "discovered_at": "2026-12-19T15:14:53.809515+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_f2b46f5f80624075812aecc1491fd402",
+      "discovered_at": "2026-12-19T15:14:53.810515+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_a6e8ac502b084ddea2376812af3e24b1",
+      "discovered_at": "2026-12-19T15:16:17.875829+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_b64c3cb44dd746219ee2660a4ba7c995",
+      "discovered_at": "2026-12-19T15:16:17.876830+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_a1641be85b3e4ee59d5da047359e41d1",
+      "discovered_at": "2026-12-19T15:16:17.878835+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_f636a1433f5d48dba309c53b52c4a8f8",
+      "discovered_at": "2026-12-19T15:19:28.073750+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_fd44cf90acd74baab0fa8d72f2357240",
+      "discovered_at": "2026-12-19T15:19:28.074750+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_8011c384ca2748928c8130f5de2a30bf",
+      "discovered_at": "2026-12-19T15:21:07.072625+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_ee38b38bb77c47e29c1405135a6abc13",
+      "discovered_at": "2026-12-19T15:21:07.073625+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_b9d2d995466f49b98e258e909dfa8ba8",
+      "discovered_at": "2026-12-19T15:23:51.635269+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_c645c24107cf45a1a80b40fcbe6504e8",
+      "discovered_at": "2026-12-19T15:27:40.855025+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_dc75f162d9224805bbeff5f8d2eb6bad",
+      "discovered_at": "2026-12-19T15:27:40.857028+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_9d9d260a84794459869874cebc55869e",
+      "discovered_at": "2026-12-19T15:33:29.453013+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_c9a307d3bb114a2b97512f1b99c79d99",
+      "discovered_at": "2026-12-19T15:34:15.393166+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_7f85254cf3944bf8b9bf07f679381d25",
+      "discovered_at": "2026-12-19T15:34:15.394171+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_44c3d95c40854e398f58fd8d5f3f5fc3",
+      "discovered_at": "2026-12-19T15:34:15.395171+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_03c0070327014836b1dc1de1db2b802d",
+      "discovered_at": "2026-12-19T15:53:07.017308+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_b3b8732f55e346d8951da862d9ae79c8",
+      "discovered_at": "2026-12-19T15:53:58.638061+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_8eb2f978f2704beaab8409d3d0cade50",
+      "discovered_at": "2026-12-19T15:56:56.743589+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_a281bcf9c8e24dd1ba2c79bf8667872c",
+      "discovered_at": "2026-12-19T15:56:56.746590+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_3daeaa15ced54a03b0307667358717af",
+      "discovered_at": "2026-12-19T15:58:54.771930+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_f645154722ab4e6dadf4b0176a7b0b6e",
+      "discovered_at": "2026-12-19T15:58:54.772930+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_98d2bb778d494f4f8ea704631e137403",
+      "discovered_at": "2026-12-19T15:58:54.774930+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_345ea5ee4b684fcd94bd45153ab30cfa",
+      "discovered_at": "2026-12-19T15:59:48.170719+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_861e3fc43b684985986283578b1205ed",
+      "discovered_at": "2026-12-19T15:59:48.171719+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_eb28514fd8b642349d33daa6c8b23452",
+      "discovered_at": "2026-12-19T16:01:08.259331+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_970017b448384ff8883f4fb60c1eb216",
+      "discovered_at": "2026-12-19T16:01:08.260331+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_20fc09e690d44fe78cf45c7c42762756",
+      "discovered_at": "2026-12-19T16:01:57.195182+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_eb8b1c189ba24216b3e35f0b3819a637",
+      "discovered_at": "2026-12-19T16:06:22.671530+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_50668a6b5d914fee824ef9fe38b9908a",
+      "discovered_at": "2026-12-19T16:07:24.336668+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_93be8b638ba34a9cba5db717460ad7c5",
+      "discovered_at": "2026-12-19T16:07:24.337664+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_4cbdff352f1143389f1eac263b148a07",
+      "discovered_at": "2026-12-19T16:15:50.456292+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_2bd0aec1c69645f8818d801f8c3909ba",
+      "discovered_at": "2026-12-19T16:15:50.457291+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_31c2794aa09f43b5ae5f240fbd8e7f44",
+      "discovered_at": "2026-12-19T16:37:30.411339+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_00afb84c424a4002b16fb9d5dd8837ad",
+      "discovered_at": "2026-12-19T16:37:30.413337+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_9cfe2f42d15c4939a2bcc3e2c973f664",
+      "discovered_at": "2026-12-19T16:39:09.369781+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_83a649f673e440e08d7278844d6c7be7",
+      "discovered_at": "2026-12-19T16:41:25.245525+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_385518f993eb4ae0b78ff162ddae27e6",
+      "discovered_at": "2026-12-19T16:41:25.246522+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_b0571d8d17814737a5a4b41b64e9aa78",
+      "discovered_at": "2026-12-19T16:44:17.659070+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_66783718f148401d8fadf43ba217fbe0",
+      "discovered_at": "2026-12-19T16:44:17.660070+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_598e30c366fc408a99605a3011f8ab08",
+      "discovered_at": "2026-12-19T16:49:24.709735+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_49b84331e3854639b887ee8a22767407",
+      "discovered_at": "2026-12-19T16:49:24.710732+00:00"
+    }
+  ]
+}

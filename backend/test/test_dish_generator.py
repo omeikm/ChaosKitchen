@@ -14,7 +14,7 @@ class TestDishGenerator(unittest.IsolatedAsyncioTestCase):
         self.generator = DishGenerator()
 
         self.request = CustomerRequest(
-            description="A black seafood dish",
+            description="A dark soup.",
             required_ingredient_count=2,
         )
 
@@ -24,14 +24,14 @@ class TestDishGenerator(unittest.IsolatedAsyncioTestCase):
                 name="Glowing Cinderfish",
                 description="A glowing fish with a smoky flavor.",
                 tags=["origin_seafood", "appearance_glowing"],
-                is_fantasy=False,
+                is_rare=False,
             ),
             Ingredient(
                 id="ingredient_2",
                 name="Midnight Inkroot",
                 description="A black root vegetable.",
                 tags=["origin_vegetable", "appearance_black"],
-                is_fantasy=False,
+                is_rare=False,
             ),
         ]
 

@@ -15,14 +15,16 @@ router = APIRouter(
 
 game_service = GameService()
 
+import traceback
+
 @router.post("", response_model=GameResponse, status_code=201)
 async def create_game():
     try:
         session = await game_service.create_session()
-
         return to_game_response(session)
 
     except Exception as e:
+        traceback.print_exc()
         raise HTTPException(
             status_code=500,
             detail=str(e),

@@ -16,7 +16,7 @@ async def main():
         print(f"Name: {ingredient.name}")
         print(f"Description: {ingredient.description}")
         print(f"Tags: {ingredient.tags}")
-        print(f"Fantasy: {ingredient.is_fantasy}")
+        print(f"Fantasy: {ingredient.is_rare}")
 
     second_batch = await generator.generate(
         count=5,
@@ -30,7 +30,7 @@ async def main():
         print(f"Name: {ingredient.name}")
         print(f"Description: {ingredient.description}")
         print(f"Tags: {ingredient.tags}")
-        print(f"Fantasy: {ingredient.is_fantasy}")
+        print(f"Fantasy: {ingredient.is_rare}")
 
 
 if __name__ == "__main__":

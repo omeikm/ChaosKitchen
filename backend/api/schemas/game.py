@@ -15,7 +15,8 @@ class IngredientResponse(BaseModel):
     name: str
     description: str
     tags: list[str]
-    is_fantasy: bool
+    is_rare: bool
+    image_path: str | None = None
 
 
 class IngredientOfferResponse(BaseModel):
@@ -31,6 +32,7 @@ class DishResponse(BaseModel):
     name: str
     description: str
     cooking_steps: list[str]
+    image_path: str | None = None
 
 
 class EvaluationResponse(BaseModel):

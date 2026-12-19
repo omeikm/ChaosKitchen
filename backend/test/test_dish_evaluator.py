@@ -15,7 +15,7 @@ class TestDishEvaluator(unittest.IsolatedAsyncioTestCase):
         self.evaluator = DishEvaluator()
 
         self.request = CustomerRequest(
-            description="A black seafood dish that makes me sleep until tomorrow noon.",
+            description="A calming hot soup.",
             required_ingredient_count=3,
         )
 
@@ -25,21 +25,21 @@ class TestDishEvaluator(unittest.IsolatedAsyncioTestCase):
                 name="Glowing Cinderfish",
                 description="A fish with glowing amber flesh.",
                 tags=["origin_seafood", "appearance_glowing"],
-                is_fantasy=False,
+                is_rare=False,
             ),
             Ingredient(
                 id="ingredient_2",
                 name="Midnight Inkroot",
                 description="A dark root vegetable.",
                 tags=["appearance_black", "origin_vegetable"],
-                is_fantasy=False,
+                is_rare=False,
             ),
             Ingredient(
                 id="ingredient_3",
                 name="Drowsy Moon Jelly",
                 description="A jelly that induces deep sleep.",
                 tags=["effect_sleep_inducing", "texture_gelatinous"],
-                is_fantasy=True,
+                is_rare=True,
             ),
         ]
 

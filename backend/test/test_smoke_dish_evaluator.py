@@ -12,8 +12,7 @@ async def main():
 
     request = CustomerRequest(
         description=(
-            "A black seafood dish that makes the eater "
-            "sleep until tomorrow noon."
+            "A calming hot soup."
         ),
         required_ingredient_count=3,
     )
@@ -27,7 +26,7 @@ async def main():
                 "tasting of briny sea with a faint smoky aftertaste."
             ),
             tags=["origin_seafood", "appearance_glowing"],
-            is_fantasy=False,
+            is_rare=False,
         ),
         Ingredient(
             id="ingredient_2",
@@ -36,7 +35,7 @@ async def main():
                 "A dark root vegetable with a rich earthy flavor."
             ),
             tags=["appearance_black", "origin_vegetable"],
-            is_fantasy=False,
+            is_rare=False,
         ),
         Ingredient(
             id="ingredient_3",
@@ -46,7 +45,7 @@ async def main():
                 "until the following noon."
             ),
             tags=["effect_sleep_inducing", "texture_gelatinous"],
-            is_fantasy=True,
+            is_rare=True,
         ),
     ]
 

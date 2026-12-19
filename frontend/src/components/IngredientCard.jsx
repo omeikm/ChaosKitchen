@@ -1,3 +1,5 @@
+import IngredientArtwork from "./IngredientArtwork";
+
 const IngredientCard = ({ ingredient }) => {
   if (!ingredient) {
     return (
@@ -10,8 +12,12 @@ const IngredientCard = ({ ingredient }) => {
 
   return (
     <article className="cauldron-card">
+      <IngredientArtwork
+        imagePath={ingredient.image_path}
+        name={ingredient.name}
+        className="draft-ingredient-artwork"
+      />
       <div className="card-decoration" aria-hidden="true">✧</div>
-      <div className="ingredient-symbol" aria-hidden="true">✦</div>
       <div className="section-label">神秘材料</div>
       <h3>{ingredient.name}</h3>
       <p>{ingredient.description}</p>

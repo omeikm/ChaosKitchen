@@ -17,7 +17,7 @@ def make_ingredients(count: int, prefix: str) -> list[Ingredient]:
             name=f"{prefix} {i}",
             description=f"Test ingredient {i}",
             tags=["origin_vegetable"],
-            is_fantasy=False,
+            is_rare=False,
         )
         for i in range(count)
     ]
@@ -27,6 +27,9 @@ class TestGameEvaluation(unittest.IsolatedAsyncioTestCase):
 
     async def asyncSetUp(self):
         self.service = GameService()
+        self.service.dish_image_generator.generate = AsyncMock(
+            return_value=None
+        )
 
         self.service.generator.generate = AsyncMock(
             side_effect=[

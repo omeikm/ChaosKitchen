@@ -17,7 +17,7 @@ def make_ingredient(index: int) -> Ingredient:
         name=f"Ingredient {index}",
         description=f"Test ingredient {index}",
         tags=["origin_vegetable"],
-        is_fantasy=False,
+        is_rare=False,
     )
 
 
@@ -42,7 +42,7 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
         )
 
         self.request = CustomerRequest(
-            description="A black seafood dish that induces sleep.",
+            description="A calming soup.",
             required_ingredient_count=3,
         )
         self.service.customer_request_generator.generate = AsyncMock(
@@ -73,6 +73,9 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
 
         self.service.dish_generator.generate = AsyncMock(
             return_value=self.expected_dish
+        )
+        self.service.dish_image_generator.generate = AsyncMock(
+            return_value="/assets/dishes/full-game.png"
         )
 
         # Mock Evaluation
@@ -138,6 +141,10 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(session.phase, GamePhase.EVALUATION)
         self.assertEqual(session.dish, self.expected_dish)
+        self.assertEqual(
+            session.dish.image_path,
+            "/assets/dishes/full-game.png",
+        )
 
         self.service.dish_generator.generate.assert_awaited_once_with(
             customer_request=self.request,
@@ -164,11 +171,11 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
         self.assertIsNotNone(session.dish)
         self.assertIsNotNone(session.evaluation)
 
-        # All 15 offers should have been consumed:
-        # 10 for Draft + 5 for Exchange
+        # Three Draft offers were consumed; Exchange uses the database
+        # directly and produces five candidates.
         self.assertEqual(
             self.service.providers[self.session.id].provide.await_count,
-            8,
+            3,
         )
 
 

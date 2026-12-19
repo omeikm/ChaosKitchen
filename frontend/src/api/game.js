@@ -100,3 +100,30 @@ export function evaluateGame(gameId) {
     method: "POST",
   });
 }
+
+export function getPlayerPool() {
+  return request("/api/pool");
+}
+
+export function addPoolIngredient(ingredientId) {
+  return request("/api/pool", {
+    method: "POST",
+    body: JSON.stringify({ ingredient_id: ingredientId }),
+  });
+}
+
+export function removePoolIngredient(ingredientId) {
+  return request(`/api/pool/${encodeURIComponent(ingredientId)}`, {
+    method: "DELETE",
+  });
+}
+
+export function getPedia() {
+  return request("/api/pedia");
+}
+
+export function resetPedia() {
+  return request("/api/pedia", {
+    method: "DELETE",
+  });
+}

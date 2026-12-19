@@ -11,6 +11,11 @@ import {
   cookGame,
   getGame,
   evaluateGame,
+  getPlayerPool,
+  addPoolIngredient,
+  removePoolIngredient,
+  getPedia,
+  resetPedia,
 } from "./api/game";
 import HomePage from "./pages/HomePage";
 import DraftPage from "./pages/DraftPage";
@@ -19,12 +24,14 @@ import CookingPage from "./pages/CookingPage";
 import EvaluationPage from "./pages/EvaluationPage";
 import GameHeader from "./components/GameHeader";
 import SharedBackground from "./components/SharedBackground";
+import CollectionPage from "./pages/CollectionPage";
 import "./App.css";
 
 function App() {
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [collectionView, setCollectionView] = useState(null);
   const exchangeStartedFor = useRef(null);
   const cookingStartedFor = useRef(null);
   const evaluationStartedFor = useRef(null);
@@ -145,7 +152,37 @@ function App() {
       <SharedBackground />
       <GameHeader />
 
-      {!game ? (
+      <nav className="collection-nav" aria-label="食材收藏導覽">
+        {collectionView ? (
+          <button
+            type="button"
+            className="collection-nav-button"
+            onClick={() => setCollectionView(null)}
+          >
+            返回遊戲
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="collection-nav-button"
+            onClick={() => setCollectionView("pool")}
+          >
+            食材收藏
+          </button>
+        )}
+      </nav>
+
+      {collectionView ? (
+        <CollectionPage
+          initialTab={collectionView === "pedia" ? "pedia" : "pool"}
+          getPlayerPool={getPlayerPool}
+          addPoolIngredient={addPoolIngredient}
+          removePoolIngredient={removePoolIngredient}
+          getPedia={getPedia}
+          resetPedia={resetPedia}
+          onReturn={() => setCollectionView(null)}
+        />
+      ) : !game ? (
         <HomePage
           onStart={handleCreateGame}
           loading={loading}

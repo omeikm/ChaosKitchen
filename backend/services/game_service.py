@@ -1,12 +1,16 @@
 
 from uuid import uuid4
+from pathlib import Path
 
 from models.customer import CustomerRequest
 from models.game import GameSession, GamePhase
+from models.ingredient_offer import IngredientOffer, IngredientSource
 from services.ingredient_collection import IngredientCollection
-from services.ingredient_generator import IngredientGenerator
+from services.ingredient_database import IngredientDatabase
 from services.ingredient_provider import IngredientProvider
+from services.player_service import PlayerService
 from services.dish_generator import DishGenerator
+from services.dish_image_generator import DishImageGenerator
 from services.dish_evaluator import DishEvaluator
 from services.customer_request_generator import CustomerRequestGenerator
 
@@ -14,9 +18,37 @@ class GameService:
     DRAFT_OFFER_COUNT = 10
 
     def __init__(self):
-        self.generator = IngredientGenerator()
-        self.customer_request_generator = CustomerRequestGenerator()
+        backend_dir = Path(__file__).resolve().parent.parent
+        self.database = IngredientDatabase(
+            str(backend_dir / "data" / "ingredients.json")
+        )
+        self.player = PlayerService(
+            self.database,
+            str(backend_dir / "data" / "player.json"),
+        )
+        self.generator = type(
+            "_GameplayGeneratorDisabled",
+            (),
+            {
+                "generate": staticmethod(
+                    lambda *args, **kwargs: (
+                        (_ for _ in ()).throw(
+                            RuntimeError(
+                                "Runtime ingredient generation is disabled"
+                            )
+                        )
+                    )
+                )
+            },
+        )()
+        self.customer_request_generator = CustomerRequestGenerator(
+            ingredient_names=[
+                ingredient.name
+                for ingredient in self.database.get_all()
+            ]
+        )
         self.dish_generator = DishGenerator()
+        self.dish_image_generator = DishImageGenerator()
         self.dish_evaluator = DishEvaluator()
 
         self.sessions: dict[str, GameSession] = {}
@@ -34,16 +66,13 @@ class GameService:
                 f"1 and 5"
             )
 
-        # Initialize player's collection with 5 ingredients.
+        # Reuse the persisted Player Pool for this game session.
         collection = IngredientCollection()
-        initial_ingredients = await self.generator.generate(
-            count=collection.INITIAL_SIZE
-        )
-        collection.initialize(initial_ingredients)
+        collection.initialize(self.player.pool.get_all())
 
         provider = IngredientProvider(
             collection=collection,
-            generator=self.generator,
+            database=self.database,
         )
 
         session = GameSession(
@@ -132,7 +161,9 @@ class GameService:
             raise RuntimeError("Draft ended without enough ingredients")
 
         provider = self.providers[session.id]
-        offer = await provider.provide()
+        offer = await provider.provide(
+            exclude_ids=set(session.seen_ingredients)
+        )
 
         session.current_offer = offer
         session.seen_ingredients.append(offer.ingredient.id)
@@ -163,12 +194,15 @@ class GameService:
         if session.exchange_offers:
             raise ValueError("Exchange offers have already been generated")
 
-        provider = self.providers[session.id]
-
         offers = []
         for _ in range(5):
-            offer = await provider.provide()
-            offers.append(offer)
+            ingredient = self.database.get_random_one()
+            offers.append(
+                IngredientOffer(
+                    ingredient=ingredient,
+                    source=IngredientSource.DATABASE,
+                )
+            )
 
         session.exchange_offers = offers
 
@@ -240,6 +274,14 @@ class GameService:
             customer_request=session.customer_request,
             ingredients=ingredients,
         )
+        dish.image_path = await self.dish_image_generator.generate(
+            dish=dish,
+            ingredients=ingredients,
+        )
+
+        for ingredient in ingredients:
+            if self.database.get_by_id(ingredient.id) is not None:
+                self.player.discover(ingredient.id)
 
         session.dish = dish
         session.phase = GamePhase.EVALUATION
