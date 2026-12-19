@@ -13,13 +13,7 @@ from models.ingredient import Ingredient
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = BACKEND_DIR.parent
-IMAGE_DIRECTORY = (
-    PROJECT_ROOT
-    / "frontend"
-    / "public"
-    / "assets"
-    / "dishes"
-)
+IMAGE_DIRECTORY = BACKEND_DIR / "assets" / "dishes"
 IMAGE_URL_PREFIX = "/assets/dishes"
 MODEL = "gpt-image-2.6-flare"
 IMAGE_SIZE = "1024x1024"

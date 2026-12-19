@@ -4,7 +4,9 @@ function IngredientArtwork({ imagePath, name, className = "" }) {
   const [failed, setFailed] = useState(false);
 
   const resolvedImagePath = imagePath
-    ? `${import.meta.env.BASE_URL}${imagePath.replace(/^\//, "")}`
+    ? imagePath.startsWith("/assets/dishes/")
+      ? `${import.meta.env.VITE_API_BASE_URL}${imagePath}`
+      : `${import.meta.env.BASE_URL}${imagePath.replace(/^\//, "")}`
     : null;
 
   if (!resolvedImagePath || failed) {
