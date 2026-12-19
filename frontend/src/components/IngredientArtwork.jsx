@@ -3,7 +3,11 @@ import { useState } from "react";
 function IngredientArtwork({ imagePath, name, className = "" }) {
   const [failed, setFailed] = useState(false);
 
-  if (!imagePath || failed) {
+  const resolvedImagePath = imagePath
+    ? `${import.meta.env.BASE_URL}${imagePath.replace(/^\//, "")}`
+    : null;
+
+  if (!resolvedImagePath || failed) {
     return (
       <div
         className={`ingredient-artwork ingredient-artwork-fallback ${className}`}
@@ -19,7 +23,7 @@ function IngredientArtwork({ imagePath, name, className = "" }) {
   return (
     <div className={`ingredient-artwork ${className}`}>
       <img
-        src={imagePath}
+        src={resolvedImagePath}
         alt={name}
         loading="lazy"
         onError={() => setFailed(true)}
