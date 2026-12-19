@@ -28,6 +28,15 @@ def get_pedia():
     )
 
 
+@router.delete("", response_model=PediaResponse)
+def reset_pedia():
+    game_service.player.reset_pedia()
+    return PediaResponse(
+        entries=[],
+        total_count=len(game_service.database.get_all()),
+    )
+
+
 @router.get("/{ingredient_id}", response_model=PediaEntryResponse)
 def get_pedia_entry(ingredient_id: str):
     pedia = game_service.player.pedia

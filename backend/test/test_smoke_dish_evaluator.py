@@ -12,8 +12,7 @@ async def main():
 
     request = CustomerRequest(
         description=(
-            "A black seafood dish that makes the eater "
-            "sleep until tomorrow noon."
+            "A calming hot soup."
         ),
         required_ingredient_count=3,
     )

@@ -14,7 +14,7 @@ class TestDishGenerator(unittest.IsolatedAsyncioTestCase):
         self.generator = DishGenerator()
 
         self.request = CustomerRequest(
-            description="A black seafood dish",
+            description="A dark soup.",
             required_ingredient_count=2,
         )
 

@@ -31,15 +31,15 @@ class TestPlayerPoolAndPedia(unittest.TestCase):
         self.player_path = self.directory / "player.json"
         self.database = IngredientDatabase(str(self.database_path))
 
-    def test_initial_pool_and_pedia(self):
+    def test_initial_pool_does_not_unlock_pedia(self):
         player = PlayerService(
             self.database,
             str(self.player_path),
         )
         self.assertEqual(len(player.pool.get_all()), 5)
-        self.assertEqual(len(player.pedia.get_all_discovered()), 5)
+        self.assertEqual(len(player.pedia.get_all_discovered()), 0)
         for ingredient in player.pool.get_all():
-            self.assertTrue(player.pedia.is_discovered(ingredient.id))
+            self.assertFalse(player.pedia.is_discovered(ingredient.id))
 
     def test_existing_player_is_not_reset_and_pedia_is_independent(self):
         player = PlayerService(
@@ -47,6 +47,7 @@ class TestPlayerPoolAndPedia(unittest.TestCase):
             str(self.player_path),
         )
         ids = [ingredient.id for ingredient in player.pool.get_all()]
+        player.discover(ids[0])
         player.remove_from_pool(ids[0])
         self.assertTrue(player.pedia.is_discovered(ids[0]))
 
@@ -66,6 +67,7 @@ class TestPlayerPoolAndPedia(unittest.TestCase):
             str(self.player_path),
         )
         first = player.pool.get_all()[0]
+        player.discover(first.id)
         with self.assertRaisesRegex(ValueError, "already in Player Pool"):
             player.add_to_pool(first.id)
 
@@ -108,6 +110,7 @@ class TestPlayerPoolAndPedia(unittest.TestCase):
             player.add_to_pool(additional.id)
 
         removed = player.pool.get_all()[0]
+        player.discover(removed.id)
         player.remove_from_pool(removed.id)
         self.assertTrue(player.pedia.is_discovered(removed.id))
         player.add_to_pool(additional.id)
@@ -169,6 +172,25 @@ class TestPlayerPoolAndPedia(unittest.TestCase):
             str(self.player_path),
         )
         self.assertEqual(reloaded.pool.get_all(), [])
+
+    def test_reset_pedia_preserves_pool_and_persists(self):
+        player = PlayerService(self.database, str(self.player_path))
+        pool_ids = [ingredient.id for ingredient in player.pool.get_all()]
+        player.discover(pool_ids[0])
+        player.reset_pedia()
+
+        self.assertEqual(player.pedia.get_all_discovered(), [])
+        self.assertEqual(
+            [ingredient.id for ingredient in player.pool.get_all()],
+            pool_ids,
+        )
+
+        reloaded = PlayerService(self.database, str(self.player_path))
+        self.assertEqual(reloaded.pedia.get_all_discovered(), [])
+        self.assertEqual(
+            [ingredient.id for ingredient in reloaded.pool.get_all()],
+            pool_ids,
+        )
 
 
 if __name__ == "__main__":

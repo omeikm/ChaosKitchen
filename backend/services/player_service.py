@@ -40,9 +40,6 @@ class PlayerService:
                 for ingredient in self.pool.get_all()
             ]
 
-            for ingredient in self.pool.get_all():
-                self.pedia.discover(ingredient.id)
-            self.profile.pedia = self.pedia.get_all_discovered()
             self._save_profile()
         elif saved_pool_exceeded_capacity:
             logger.warning(
@@ -146,4 +143,8 @@ class PlayerService:
 
     def discover(self, ingredient_id: str) -> None:
         self.pedia.discover(ingredient_id)
+        self._save_profile()
+
+    def reset_pedia(self) -> None:
+        self.pedia.reset()
         self._save_profile()

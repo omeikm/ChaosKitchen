@@ -15,6 +15,7 @@ import {
   addPoolIngredient,
   removePoolIngredient,
   getPedia,
+  resetPedia,
 } from "./api/game";
 import HomePage from "./pages/HomePage";
 import DraftPage from "./pages/DraftPage";
@@ -178,6 +179,7 @@ function App() {
           addPoolIngredient={addPoolIngredient}
           removePoolIngredient={removePoolIngredient}
           getPedia={getPedia}
+          resetPedia={resetPedia}
           onReturn={() => setCollectionView(null)}
         />
       ) : !game ? (

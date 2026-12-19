@@ -56,6 +56,25 @@ class TestPoolPediaApi(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.json()["in_pool"])
 
+    def test_reset_pedia_clears_only_discovery_records(self):
+        player = game_service.player
+        pool_ids = [ingredient.id for ingredient in player.pool.get_all()]
+
+        with patch.object(player, "reset_pedia") as reset:
+            response = self.client.delete("/api/pedia")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["entries"], [])
+        self.assertEqual(
+            response.json()["total_count"],
+            len(game_service.database.get_all()),
+        )
+        reset.assert_called_once_with()
+        self.assertEqual(
+            [ingredient.id for ingredient in player.pool.get_all()],
+            pool_ids,
+        )
+
     def test_add_pool_route_returns_current_pool(self):
         with patch.object(game_service.player, "add_to_pool") as add_to_pool:
             response = self.client.post(

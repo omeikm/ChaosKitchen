@@ -41,7 +41,12 @@ class GameService:
                 )
             },
         )()
-        self.customer_request_generator = CustomerRequestGenerator()
+        self.customer_request_generator = CustomerRequestGenerator(
+            ingredient_names=[
+                ingredient.name
+                for ingredient in self.database.get_all()
+            ]
+        )
         self.dish_generator = DishGenerator()
         self.dish_image_generator = DishImageGenerator()
         self.dish_evaluator = DishEvaluator()
@@ -105,13 +110,6 @@ class GameService:
         self._validate_current_offer(session)
 
         session.selected_ingredients.append(session.current_offer)
-        if (
-            session.current_offer.source == session.current_offer.source.DATABASE
-            and self.database.get_by_id(
-                session.current_offer.ingredient.id
-            ) is not None
-        ):
-            self.player.discover(session.current_offer.ingredient.id)
         session.current_offer = None
         session.draft_remaining -= 1
 
@@ -238,8 +236,6 @@ class GameService:
         # Replace the selected ingredient.
         new_offer = session.exchange_offers[offer_index]
         session.selected_ingredients[selected_index] = new_offer
-        if self.database.get_by_id(new_offer.ingredient.id) is not None:
-            self.player.discover(new_offer.ingredient.id)
 
         session.exchange_used = True
         session.phase = GamePhase.COOKING
@@ -282,6 +278,10 @@ class GameService:
             dish=dish,
             ingredients=ingredients,
         )
+
+        for ingredient in ingredients:
+            if self.database.get_by_id(ingredient.id) is not None:
+                self.player.discover(ingredient.id)
 
         session.dish = dish
         session.phase = GamePhase.EVALUATION

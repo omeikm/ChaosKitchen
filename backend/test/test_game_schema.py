@@ -31,7 +31,7 @@ class TestGameSchema(unittest.TestCase):
         self.session = GameSession(
             id="game_123",
             customer_request=CustomerRequest(
-                description="A black seafood dish.",
+                description="A dark soup.",
                 required_ingredient_count=3,
             ),
             phase=GamePhase.FINISHED,
@@ -59,7 +59,7 @@ class TestGameSchema(unittest.TestCase):
         response = to_game_response(self.session)
 
         self.assertEqual(response.id, "game_123")
-        self.assertEqual(response.customer_request, "A black seafood dish.")
+        self.assertEqual(response.customer_request, "A dark soup.")
         self.assertEqual(response.required_ingredient_count, 3)
         self.assertEqual(response.phase, GamePhase.FINISHED)
 

@@ -42,7 +42,7 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
         )
 
         self.request = CustomerRequest(
-            description="A black seafood dish that induces sleep.",
+            description="A calming soup.",
             required_ingredient_count=3,
         )
         self.service.customer_request_generator.generate = AsyncMock(

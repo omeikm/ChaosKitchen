@@ -33,6 +33,9 @@ class PediaService:
     def is_discovered(self, ingredient_id: str) -> bool:
         return ingredient_id in self.entries
 
+    def reset(self) -> None:
+        self.entries.clear()
+
     def get_all_discovered(self) -> list[PediaEntry]:
         return sorted(
             self.entries.values(),

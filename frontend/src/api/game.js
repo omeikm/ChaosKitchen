@@ -121,3 +121,9 @@ export function removePoolIngredient(ingredientId) {
 export function getPedia() {
   return request("/api/pedia");
 }
+
+export function resetPedia() {
+  return request("/api/pedia", {
+    method: "DELETE",
+  });
+}

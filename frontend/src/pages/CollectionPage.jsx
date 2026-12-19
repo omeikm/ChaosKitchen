@@ -8,6 +8,7 @@ function CollectionPage({
   addPoolIngredient,
   removePoolIngredient,
   getPedia,
+  resetPedia,
   onReturn,
 }) {
   const [tab, setTab] = useState(initialTab);
@@ -18,6 +19,7 @@ function CollectionPage({
   const [feedback, setFeedback] = useState("");
   const [addingId, setAddingId] = useState("");
   const [removingId, setRemovingId] = useState("");
+  const [resettingPedia, setResettingPedia] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -114,12 +116,36 @@ function CollectionPage({
     }
   }
 
+  async function handleResetPedia() {
+    const confirmed = window.confirm(
+      "確定要清空所有已解鎖的圖鑑紀錄嗎？此操作不會移除 Pool 材料或影響進行中的遊戲。",
+    );
+    if (!confirmed) return;
+
+    setResettingPedia(true);
+    setError("");
+    setFeedback("");
+    try {
+      const nextPedia = await resetPedia();
+      setPedia(nextPedia);
+      setFeedback("圖鑑紀錄已重置。");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "無法重置圖鑑。",
+      );
+    } finally {
+      setResettingPedia(false);
+    }
+  }
+
   const pediaEntries = pedia?.entries || [];
   const lockedCount = Math.max(
     0,
     (pedia?.total_count || 0) - pediaEntries.length,
   );
-  const poolActionPending = Boolean(addingId || removingId);
+  const poolActionPending = Boolean(addingId || removingId || resettingPedia);
   const poolFull = Boolean(pool && pool.count >= pool.capacity);
 
   return (
@@ -176,6 +202,20 @@ function CollectionPage({
           {error}
         </div>
       )}
+      {tab === "pedia" && (
+        <div className="collection-pedia-actions">
+          <button
+            type="button"
+            className="skip-button danger-button"
+            onClick={handleResetPedia}
+            disabled={
+              loading || poolActionPending || pediaEntries.length === 0
+            }
+          >
+            {resettingPedia ? "重置中……" : "重置圖鑑"}
+          </button>
+        </div>
+      )}
 
       {loading ? (
         <div className="collection-loading" role="status">
@@ -224,7 +264,7 @@ function CollectionPage({
         <div className="collection-empty">
           <span aria-hidden="true">◇</span>
           <h3>圖鑑尚未記錄任何材料</h3>
-          <p>完成選材或交換後，新的發現會永久保存在此。</p>
+          <p>完成料理後，實際選用的材料會永久記錄在此。</p>
         </div>
       )}
     </section>

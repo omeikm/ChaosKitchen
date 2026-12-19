@@ -349,6 +349,16 @@ p,
   font-size: 15px;
 }
 
+.customer-panel {
+  position: sticky;
+  top: 16px;
+  z-index: 3;
+  background:
+    linear-gradient(145deg, rgba(193, 138, 255, 0.07), transparent 48%),
+    rgba(25, 17, 38, 0.96);
+  backdrop-filter: blur(12px);
+}
+
 .ingredient-count {
   display: flex;
   align-items: baseline;
@@ -1400,6 +1410,17 @@ p,
     border-radius: 8px;
   }
 
+  .collection-pedia-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin: -8px 0 18px;
+  }
+
+  .collection-pedia-actions button {
+    min-height: 42px;
+    padding: 9px 16px;
+  }
+
   .collection-loading {
     min-height: 260px;
     display: grid;
@@ -1693,6 +1714,15 @@ p,
   .game-layout {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .game-layout .sidebar {
+    display: contents;
+  }
+
+  .game-layout .customer-panel {
+    top: 8px;
+    padding: 14px;
   }
 
   .game-header {

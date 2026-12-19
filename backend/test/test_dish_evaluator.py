@@ -15,7 +15,7 @@ class TestDishEvaluator(unittest.IsolatedAsyncioTestCase):
         self.evaluator = DishEvaluator()
 
         self.request = CustomerRequest(
-            description="A black seafood dish that makes me sleep until tomorrow noon.",
+            description="A calming hot soup.",
             required_ingredient_count=3,
         )
 

@@ -16,7 +16,7 @@ class TestGameCookingApi(unittest.TestCase):
         self.session = GameSession(
             id="game_cooking_api",
             customer_request=CustomerRequest(
-                description="A moonlit mushroom pie.",
+                description="A moonlit pie.",
                 required_ingredient_count=2,
             ),
             phase=GamePhase.EVALUATION,
