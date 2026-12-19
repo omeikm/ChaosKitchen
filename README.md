@@ -63,7 +63,7 @@
 
 ```bash
 git clone <repository-url>
-cd StrangeKitchen
+cd ChaosKitchen
 ```
 
 ### 2. 啟動 Backend
