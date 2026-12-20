@@ -211,6 +211,10 @@
     {
       "ingredient_id": "ingredient_49b84331e3854639b887ee8a22767407",
       "discovered_at": "2026-12-19T16:49:24.710732+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_859d047dfcb94380bfe3a983edc06f88",
+      "discovered_at": "2026-12-20T12:11:01.561740+00:00"
     }
   ]
 }
