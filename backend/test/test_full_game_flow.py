@@ -1,5 +1,7 @@
 
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import AsyncMock
 
 from models.customer import CustomerRequest
@@ -9,6 +11,7 @@ from models.game import GamePhase
 from models.ingredient import Ingredient
 from models.ingredient_offer import IngredientOffer, IngredientSource
 from services.game_service import GameService
+from services.gai_log import GAILog
 
 
 def make_ingredient(index: int) -> Ingredient:
@@ -32,6 +35,10 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
 
     async def asyncSetUp(self):
         self.service = GameService()
+        self.log_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.log_directory.cleanup)
+        self.log_path = Path(self.log_directory.name) / "gai.log"
+        self.service.gai_log = GAILog(self.log_path)
 
         # Mock initial collection generation
         self.service.generator.generate = AsyncMock(
@@ -176,6 +183,16 @@ class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(
             self.service.providers[self.session.id].provide.await_count,
             3,
+        )
+        self.assertEqual(
+            self.log_path.read_text(encoding="utf-8").splitlines(),
+            [
+                "[顧客需求] A calming soup.",
+                "[料理方法] Prepare all ingredients.",
+                "[料理方法] Cook everything into a dark soup.",
+                "[評分理由] The dish fulfills the customer's request.",
+                "[顧客回饋] Wonderful! Exactly what I wanted!",
+            ],
         )
 
 

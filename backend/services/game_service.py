@@ -13,12 +13,14 @@ from services.dish_generator import DishGenerator
 from services.dish_image_generator import DishImageGenerator
 from services.dish_evaluator import DishEvaluator
 from services.customer_request_generator import CustomerRequestGenerator
+from services.gai_log import GAILog
 
 class GameService:
     DRAFT_OFFER_COUNT = 10
 
     def __init__(self):
         backend_dir = Path(__file__).resolve().parent.parent
+        self.gai_log = GAILog(backend_dir / "data" / "gai.log")
         self.database = IngredientDatabase(
             str(backend_dir / "data" / "ingredients.json")
         )
@@ -58,6 +60,10 @@ class GameService:
         """Create a new game session and initialize collection."""
 
         customer_request = await self.customer_request_generator.generate()
+        customer_request.description = self.gai_log.record(
+            "顧客需求",
+            customer_request.description,
+        )
         required_count = customer_request.required_ingredient_count
 
         if not 1 <= required_count <= 5:
@@ -278,6 +284,9 @@ class GameService:
             dish=dish,
             ingredients=ingredients,
         )
+        dish.cooking_steps = self.gai_log.record_many(
+            [("料理方法", step) for step in dish.cooking_steps]
+        )
 
         for ingredient in ingredients:
             if self.database.get_by_id(ingredient.id) is not None:
@@ -308,6 +317,12 @@ class GameService:
             customer_request=session.customer_request,
             dish=session.dish,
             ingredients=ingredients,
+        )
+        evaluation.reason, evaluation.feedback = self.gai_log.record_many(
+            [
+                ("評分理由", evaluation.reason),
+                ("顧客回饋", evaluation.feedback),
+            ]
         )
 
         session.evaluation = evaluation
