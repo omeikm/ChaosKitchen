@@ -1,6 +1,9 @@
 
+import asyncio
+import tempfile
 import unittest
 from unittest.mock import AsyncMock
+from pathlib import Path
 
 from models.customer import CustomerRequest
 from models.game import GamePhase
@@ -25,7 +28,11 @@ def make_ingredients(count: int) -> list[Ingredient]:
 class TestGameService(unittest.IsolatedAsyncioTestCase):
 
     async def asyncSetUp(self):
-        self.service = GameService()
+        self.data_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.data_directory.cleanup)
+        self.service = GameService(
+            data_directory=Path(self.data_directory.name)
+        )
 
         # Mock the generator.
         self.service.generator.generate = AsyncMock(
@@ -56,6 +63,64 @@ class TestGameService(unittest.IsolatedAsyncioTestCase):
         provider = self.service.providers[session.id]
         self.assertEqual(len(provider.collection.ingredients), 5)
 
+    async def test_sessions_and_players_are_isolated(self):
+        player_a = "123e4567-e89b-42d3-a456-426614174000"
+        player_b = "123e4567-e89b-42d3-a456-426614174001"
+        session_a, session_b = await asyncio.gather(
+            self.service.create_session(player_a),
+            self.service.create_session(player_b),
+        )
+
+        self.assertNotEqual(session_a.id, session_b.id)
+        self.assertEqual(session_a.owner_id, player_a)
+        self.assertEqual(session_b.owner_id, player_b)
+        self.assertIs(
+            self.service.get_owned_session(session_a.id, player_a),
+            session_a,
+        )
+        with self.assertRaisesRegex(ValueError, "Session not found"):
+            self.service.get_owned_session(session_a.id, player_b)
+
+        profile_a = self.service.get_player_service(player_a)
+        profile_b = self.service.get_player_service(player_b)
+        ingredient = next(
+            item
+            for item in self.service.database.get_all()
+            if not profile_b.pool.contains(item.id)
+        )
+
+        profile_b.discover(ingredient.id)
+        profile_b.add_to_pool(ingredient.id)
+
+        self.assertFalse(profile_a.pedia.is_discovered(ingredient.id))
+        self.assertFalse(profile_a.pool.contains(ingredient.id))
+        self.assertTrue(profile_b.pedia.is_discovered(ingredient.id))
+        self.assertTrue(profile_b.pool.contains(ingredient.id))
+        self.assertNotEqual(profile_a.file_path, profile_b.file_path)
+
+    async def test_legacy_profile_is_not_assigned_to_new_player(self):
+        legacy_path = self.service.data_directory / "player.json"
+        legacy_path.parent.mkdir(parents=True, exist_ok=True)
+        legacy_data = (
+            '{"player_id":"single_player","pool":["old-item"],"pedia":[]}'
+        )
+        legacy_path.write_text(legacy_data, encoding="utf-8")
+        player_id = "123e4567-e89b-42d3-a456-426614174002"
+
+        player = self.service.get_player_service(player_id)
+
+        self.assertEqual(
+            legacy_path.read_text(encoding="utf-8"),
+            legacy_data,
+        )
+        self.assertEqual(player.profile.player_id, player_id)
+        self.assertEqual(
+            player.file_path,
+            self.service.data_directory
+            / "player_profiles"
+            / f"{player_id}.json",
+        )
+
     async def test_pool_changes_do_not_reset_active_session_inventory(self):
         session = await self.service.create_session()
         provider = self.service.providers[session.id]
@@ -63,12 +128,15 @@ class TestGameService(unittest.IsolatedAsyncioTestCase):
         additional = next(
             ingredient
             for ingredient in self.service.database.get_all()
-            if not self.service.player.pool.contains(ingredient.id)
+            if not self.service.get_player_service(
+                session.owner_id
+            ).pool.contains(ingredient.id)
         )
 
-        self.service.player.discover(additional.id)
-        self.service.player.add_to_pool(additional.id)
-        self.service.player.remove_from_pool(additional.id)
+        player = self.service.get_player_service(session.owner_id)
+        player.discover(additional.id)
+        player.add_to_pool(additional.id)
+        player.remove_from_pool(additional.id)
 
         self.assertEqual(
             provider.collection.ingredients,

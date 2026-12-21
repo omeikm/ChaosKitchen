@@ -1,5 +1,8 @@
 
+import asyncio
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import AsyncMock
 
 from models.customer import CustomerRequest
@@ -26,7 +29,11 @@ def make_ingredients(count: int, prefix: str) -> list[Ingredient]:
 class TestGameEvaluation(unittest.IsolatedAsyncioTestCase):
 
     async def asyncSetUp(self):
-        self.service = GameService()
+        self.data_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.data_directory.cleanup)
+        self.service = GameService(
+            data_directory=Path(self.data_directory.name)
+        )
         self.service.dish_image_generator.generate = AsyncMock(
             return_value=None
         )
@@ -111,6 +118,33 @@ class TestGameEvaluation(unittest.IsolatedAsyncioTestCase):
 
         with self.assertRaises(ValueError):
             await self.service.evaluate(self.session.id)
+
+    async def test_concurrent_evaluation_runs_only_once(self):
+        entered = asyncio.Event()
+        release = asyncio.Event()
+
+        async def evaluate_dish(**kwargs):
+            entered.set()
+            await release.wait()
+            return EvaluationOutput(
+                satisfied=True,
+                score=90,
+                reason="Evaluated once.",
+                feedback="Thank you.",
+            )
+
+        self.service.dish_evaluator.evaluate.side_effect = evaluate_dish
+        first = asyncio.create_task(self.service.evaluate(self.session.id))
+        await entered.wait()
+        second = asyncio.create_task(self.service.evaluate(self.session.id))
+        await asyncio.sleep(0)
+
+        self.assertEqual(self.service.dish_evaluator.evaluate.await_count, 1)
+        release.set()
+        results = await asyncio.gather(first, second, return_exceptions=True)
+
+        self.assertEqual(self.service.dish_evaluator.evaluate.await_count, 1)
+        self.assertEqual(sum(isinstance(item, ValueError) for item in results), 1)
 
     async def test_evaluation_failure_keeps_phase(self):
         self.service.dish_evaluator.evaluate.side_effect = RuntimeError(

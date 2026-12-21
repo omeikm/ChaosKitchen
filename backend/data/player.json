@@ -99,6 +99,22 @@
     {
       "ingredient_id": "ingredient_9fc9a5fadbf04ca29ffb5ef2567d8f75",
       "discovered_at": "2026-12-21T19:26:25.079368+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_a6e8ac502b084ddea2376812af3e24b1",
+      "discovered_at": "2026-12-21T19:31:42.882269+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_03c0070327014836b1dc1de1db2b802d",
+      "discovered_at": "2026-12-21T19:31:42.883269+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_eb28514fd8b642349d33daa6c8b23452",
+      "discovered_at": "2026-12-21T19:31:42.884269+00:00"
+    },
+    {
+      "ingredient_id": "ingredient_18a404f63c244afa8b9a7b4add0534dc",
+      "discovered_at": "2026-12-21T19:32:52.428823+00:00"
     }
   ]
 }

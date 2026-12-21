@@ -11,7 +11,6 @@ from models.game import GamePhase
 from models.ingredient import Ingredient
 from models.ingredient_offer import IngredientOffer, IngredientSource
 from services.game_service import GameService
-from services.gai_log import GAILog
 
 
 def make_ingredient(index: int) -> Ingredient:
@@ -34,11 +33,12 @@ def make_offer(index: int) -> IngredientOffer:
 class TestFullGameFlow(unittest.IsolatedAsyncioTestCase):
 
     async def asyncSetUp(self):
-        self.service = GameService()
         self.log_directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.log_directory.cleanup)
         self.log_path = Path(self.log_directory.name) / "gai.log"
-        self.service.gai_log = GAILog(self.log_path)
+        self.service = GameService(
+            data_directory=Path(self.log_directory.name)
+        )
 
         # Mock initial collection generation
         self.service.generator.generate = AsyncMock(

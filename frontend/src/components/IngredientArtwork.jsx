@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getPlayerId } from "../api/playerId";
 
 function IngredientArtwork({ imagePath, name, className = "" }) {
   const [failedPath, setFailedPath] = useState(null);
@@ -22,7 +23,10 @@ function IngredientArtwork({ imagePath, name, className = "" }) {
     async function loadDishArtwork() {
       try {
         const response = await fetch(resolvedImagePath, {
-          headers: { "ngrok-skip-browser-warning": "true" },
+          headers: {
+            "ngrok-skip-browser-warning": "true",
+            "X-Player-ID": getPlayerId(),
+          },
           signal: controller.signal,
         });
 

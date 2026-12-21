@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from services.ingredient_database import IngredientDatabase
@@ -40,6 +41,58 @@ class TestPlayerPoolAndPedia(unittest.TestCase):
         self.assertEqual(len(player.pedia.get_all_discovered()), 0)
         for ingredient in player.pool.get_all():
             self.assertFalse(player.pedia.is_discovered(ingredient.id))
+
+    def test_player_profiles_are_isolated_and_persisted_separately(self):
+        player_a_id = "123e4567-e89b-42d3-a456-426614174000"
+        player_b_id = "123e4567-e89b-42d3-a456-426614174001"
+        player_a = PlayerService(
+            self.database,
+            str(self.directory / f"{player_a_id}.json"),
+            player_id=player_a_id,
+        )
+        player_b = PlayerService(
+            self.database,
+            str(self.directory / f"{player_b_id}.json"),
+            player_id=player_b_id,
+        )
+        ingredient = next(
+            item
+            for item in self.database.get_all()
+            if not player_a.pool.contains(item.id)
+            and not player_b.pool.contains(item.id)
+        )
+
+        player_b.discover(ingredient.id)
+        player_b.add_to_pool(ingredient.id)
+
+        self.assertFalse(player_a.pedia.is_discovered(ingredient.id))
+        self.assertFalse(player_a.pool.contains(ingredient.id))
+        self.assertTrue(player_b.pedia.is_discovered(ingredient.id))
+        self.assertTrue(player_b.pool.contains(ingredient.id))
+        self.assertTrue((self.directory / f"{player_a_id}.json").exists())
+        self.assertTrue((self.directory / f"{player_b_id}.json").exists())
+
+    def test_concurrent_discovery_writes_preserve_all_entries(self):
+        player = PlayerService(
+            self.database,
+            str(self.player_path),
+        )
+        ingredient_ids = [
+            item.id
+            for item in self.database.get_all()[:8]
+        ]
+
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            list(executor.map(player.discover, ingredient_ids))
+
+        reloaded = PlayerService(
+            self.database,
+            str(self.player_path),
+        )
+        self.assertEqual(
+            {entry.ingredient_id for entry in reloaded.get_pedia()},
+            set(ingredient_ids),
+        )
 
     def test_existing_player_is_not_reset_and_pedia_is_independent(self):
         player = PlayerService(

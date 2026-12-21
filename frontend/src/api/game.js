@@ -1,17 +1,22 @@
 
+import { getPlayerId } from "./playerId";
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 async function request(endpoint, options = {}) {
   let response;
+  const playerId = getPlayerId();
+  const requestHeaders = new Headers({
+    "Content-Type": "application/json",
+    "ngrok-skip-browser-warning": "true",
+    ...options.headers,
+  });
+  requestHeaders.set("X-Player-ID", playerId);
 
   try {
     response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      headers: {
-        "Content-Type": "application/json",
-        "ngrok-skip-browser-warning": "true",
-        ...options.headers,
-      },
       ...options,
+      headers: requestHeaders,
     });
   } catch {
     throw new Error("無法連線到廚房伺服器。");

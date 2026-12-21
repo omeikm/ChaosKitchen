@@ -18,6 +18,7 @@ class GamePhase(Enum):
 class GameSession:
     id: str
     customer_request: CustomerRequest
+    owner_id: str = "single_player"
 
     phase: GamePhase = GamePhase.DRAFT
 

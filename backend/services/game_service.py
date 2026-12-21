@@ -1,6 +1,8 @@
 
+import asyncio
 from uuid import uuid4
 from pathlib import Path
+from threading import Lock
 
 from models.customer import CustomerRequest
 from models.game import GameSession, GamePhase
@@ -18,16 +20,15 @@ from services.gai_log import GAILog
 class GameService:
     DRAFT_OFFER_COUNT = 10
 
-    def __init__(self):
+    def __init__(self, data_directory: Path | None = None):
         backend_dir = Path(__file__).resolve().parent.parent
-        self.gai_log = GAILog(backend_dir / "data" / "gai.log")
+        self.data_directory = data_directory or backend_dir / "data"
+        self.gai_log = GAILog(self.data_directory / "gai.log")
         self.database = IngredientDatabase(
             str(backend_dir / "data" / "ingredients.json")
         )
-        self.player = PlayerService(
-            self.database,
-            str(backend_dir / "data" / "player.json"),
-        )
+        self.players: dict[str, PlayerService] = {}
+        self._players_lock = Lock()
         self.generator = type(
             "_GameplayGeneratorDisabled",
             (),
@@ -55,10 +56,35 @@ class GameService:
 
         self.sessions: dict[str, GameSession] = {}
         self.providers: dict[str, IngredientProvider] = {}
+        self._session_locks: dict[str, asyncio.Lock] = {}
 
-    async def create_session(self) -> GameSession:
+    def get_player_service(self, player_id: str) -> PlayerService:
+        with self._players_lock:
+            player = self.players.get(player_id)
+            if player is None:
+                if player_id == "single_player":
+                    profile_path = self.data_directory / "player.json"
+                else:
+                    profile_path = (
+                        self.data_directory
+                        / "player_profiles"
+                        / f"{player_id}.json"
+                    )
+                player = PlayerService(
+                    self.database,
+                    str(profile_path),
+                    player_id=player_id,
+                )
+                self.players[player_id] = player
+            return player
+
+    async def create_session(
+        self,
+        player_id: str = "single_player",
+    ) -> GameSession:
         """Create a new game session and initialize collection."""
 
+        player = self.get_player_service(player_id)
         customer_request = await self.customer_request_generator.generate()
         customer_request.description = self.gai_log.record(
             "顧客需求",
@@ -72,9 +98,9 @@ class GameService:
                 f"1 and 5"
             )
 
-        # Reuse the persisted Player Pool for this game session.
+        # Snapshot this player's Pool for the lifetime of the game.
         collection = IngredientCollection()
-        collection.initialize(self.player.pool.get_all())
+        collection.initialize(player.get_pool())
 
         provider = IngredientProvider(
             collection=collection,
@@ -84,10 +110,12 @@ class GameService:
         session = GameSession(
             id=f"game_{uuid4().hex}",
             customer_request=customer_request,
+            owner_id=player_id,
             draft_remaining=self.DRAFT_OFFER_COUNT,
         )
 
         self.sessions[session.id] = session
+        self._session_locks[session.id] = asyncio.Lock()
 
         # Keep the provider for this session.
         self.providers[session.id] = provider
@@ -182,6 +210,20 @@ class GameService:
 
         return session
 
+    def get_owned_session(
+        self,
+        session_id: str,
+        player_id: str,
+    ) -> GameSession:
+        session = self.sessions.get(session_id)
+        if session is None or session.owner_id != player_id:
+            raise ValueError(f"Session not found: {session_id}")
+        return session
+
+    def _get_session_lock(self, session_id: str) -> asyncio.Lock:
+        self._get_session(session_id)
+        return self._session_locks[session_id]
+
     def _validate_current_offer(self, session: GameSession) -> None:
         if session.phase != GamePhase.DRAFT:
             raise ValueError("Game is not in draft phase")
@@ -263,69 +305,72 @@ class GameService:
     async def cook(self, session_id: str) -> GameSession:
         """Generate a dish using the player's selected ingredients."""
 
-        session = self._get_session(session_id)
+        async with self._get_session_lock(session_id):
+            session = self._get_session(session_id)
 
-        if session.phase != GamePhase.COOKING:
-            raise ValueError("Game is not in cooking phase")
+            if session.phase != GamePhase.COOKING:
+                raise ValueError("Game is not in cooking phase")
 
-        if session.dish is not None:
-            raise ValueError("Dish has already been generated")
+            if session.dish is not None:
+                raise ValueError("Dish has already been generated")
 
-        ingredients = [
-            offer.ingredient
-            for offer in session.selected_ingredients
-        ]
+            ingredients = [
+                offer.ingredient
+                for offer in session.selected_ingredients
+            ]
 
-        dish = await self.dish_generator.generate(
-            customer_request=session.customer_request,
-            ingredients=ingredients,
-        )
-        dish.image_path = await self.dish_image_generator.generate(
-            dish=dish,
-            ingredients=ingredients,
-        )
-        dish.cooking_steps = self.gai_log.record_many(
-            [("料理方法", step) for step in dish.cooking_steps]
-        )
+            dish = await self.dish_generator.generate(
+                customer_request=session.customer_request,
+                ingredients=ingredients,
+            )
+            dish.image_path = await self.dish_image_generator.generate(
+                dish=dish,
+                ingredients=ingredients,
+            )
+            dish.cooking_steps = self.gai_log.record_many(
+                [("料理方法", step) for step in dish.cooking_steps]
+            )
 
-        for ingredient in ingredients:
-            if self.database.get_by_id(ingredient.id) is not None:
-                self.player.discover(ingredient.id)
+            player = self.get_player_service(session.owner_id)
+            for ingredient in ingredients:
+                if self.database.get_by_id(ingredient.id) is not None:
+                    player.discover(ingredient.id)
 
-        session.dish = dish
-        session.phase = GamePhase.EVALUATION
+            session.dish = dish
+            session.phase = GamePhase.EVALUATION
 
-        return session
+            return session
 
     async def evaluate(self, session_id: str) -> GameSession:
         """Evaluate whether the generated dish satisfies the customer."""
 
-        session = self._get_session(session_id)
+        async with self._get_session_lock(session_id):
+            session = self._get_session(session_id)
 
-        if session.phase != GamePhase.EVALUATION:
-            raise ValueError("Game is not in evaluation phase")
+            if session.phase != GamePhase.EVALUATION:
+                raise ValueError("Game is not in evaluation phase")
 
-        if session.dish is None:
-            raise ValueError("Dish has not been generated")
+            if session.dish is None:
+                raise ValueError("Dish has not been generated")
 
-        ingredients = [
-            offer.ingredient
-            for offer in session.selected_ingredients
-        ]
-
-        evaluation = await self.dish_evaluator.evaluate(
-            customer_request=session.customer_request,
-            dish=session.dish,
-            ingredients=ingredients,
-        )
-        evaluation.reason, evaluation.feedback = self.gai_log.record_many(
-            [
-                ("評分理由", evaluation.reason),
-                ("顧客回饋", evaluation.feedback),
+            ingredients = [
+                offer.ingredient
+                for offer in session.selected_ingredients
             ]
-        )
 
-        session.evaluation = evaluation
-        session.phase = GamePhase.FINISHED
+            evaluation = await self.dish_evaluator.evaluate(
+                customer_request=session.customer_request,
+                dish=session.dish,
+                ingredients=ingredients,
+            )
+            evaluation.reason, evaluation.feedback = self.gai_log.record_many(
+                [
+                    ("評分理由", evaluation.reason),
+                    ("顧客回饋", evaluation.feedback),
+                ]
+            )
 
-        return session
+            session.evaluation = evaluation
+            session.phase = GamePhase.FINISHED
+
+            return session
