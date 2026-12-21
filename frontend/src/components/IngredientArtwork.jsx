@@ -1,15 +1,67 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function IngredientArtwork({ imagePath, name, className = "" }) {
-  const [failed, setFailed] = useState(false);
+  const [failedPath, setFailedPath] = useState(null);
+  const [dishArtwork, setDishArtwork] = useState(null);
 
   const resolvedImagePath = imagePath
     ? imagePath.startsWith("/assets/dishes/")
       ? `${import.meta.env.VITE_API_BASE_URL}${imagePath}`
       : `${import.meta.env.BASE_URL}${imagePath.replace(/^\//, "")}`
     : null;
+  const isDishImage = imagePath?.startsWith("/assets/dishes/");
 
-  if (!resolvedImagePath || failed) {
+  useEffect(() => {
+    if (!isDishImage || !resolvedImagePath) {
+      return;
+    }
+
+    const controller = new AbortController();
+    let objectUrl;
+
+    async function loadDishArtwork() {
+      try {
+        const response = await fetch(resolvedImagePath, {
+          headers: { "ngrok-skip-browser-warning": "true" },
+          signal: controller.signal,
+        });
+
+        const contentType = response.headers.get("Content-Type") ?? "";
+        if (!response.ok || !contentType.toLowerCase().startsWith("image/")) {
+          throw new Error("Dish image response is not a successful image.");
+        }
+
+        const blob = await response.blob();
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        objectUrl = URL.createObjectURL(blob);
+        setDishArtwork({ path: resolvedImagePath, url: objectUrl });
+      } catch {
+        if (!controller.signal.aborted) {
+          setFailedPath(resolvedImagePath);
+        }
+      }
+    }
+
+    loadDishArtwork();
+
+    return () => {
+      controller.abort();
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    };
+  }, [isDishImage, resolvedImagePath]);
+
+  const imageSource = isDishImage
+    ? dishArtwork?.path === resolvedImagePath
+      ? dishArtwork.url
+      : null
+    : resolvedImagePath;
+
+  if (!resolvedImagePath || failedPath === resolvedImagePath) {
     return (
       <div
         className={`ingredient-artwork ingredient-artwork-fallback ${className}`}
@@ -24,12 +76,14 @@ function IngredientArtwork({ imagePath, name, className = "" }) {
 
   return (
     <div className={`ingredient-artwork ${className}`}>
-      <img
-        src={resolvedImagePath}
-        alt={name}
-        loading="lazy"
-        onError={() => setFailed(true)}
-      />
+      {imageSource && (
+        <img
+          src={imageSource}
+          alt={name}
+          loading="lazy"
+          onError={() => setFailedPath(resolvedImagePath)}
+        />
+      )}
     </div>
   );
 }
